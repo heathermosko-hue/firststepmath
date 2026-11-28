@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://firststepmath.com/sitemap.xml
