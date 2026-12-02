@@ -181,6 +181,7 @@
   <div class="ws-hero">
     <h1>📄 Free Printable Worksheets</h1>
     <p>Download and print homework-ready worksheets for every topic — Common Core aligned, Pre-K through Grade 1.</p>
+    <p style="margin-top:18px"><a href="teacher-kit.html" style="display:inline-block;font-family:'Fredoka One',cursive;font-size:1.1rem;background:#FF6B35;color:#fff;border-radius:50px;padding:14px 28px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,0.18)">🧰 Kindergarten Teacher Kit: worksheets, slide shows, anchor charts for every topic</a></p>
     <button onclick="downloadAllWS(this)" style="margin-top:20px;font-family:'Fredoka One',cursive;font-size:1.1rem;background:#fff;color:#FF6B35;border:none;border-radius:50px;padding:14px 32px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.18);transition:transform 0.15s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
       📦 Download All Worksheets (ZIP)
     </button>
@@ -202,7 +203,7 @@
     <div class="ws-grid">
       <div class="ws-card"><div class="ws-card-icon">🔢</div><div class="ws-card-title">Counting to 5</div><div class="ws-card-desc">Count objects, trace numbers 1–5, match groups to numerals.</div><div class="ws-card-meta">PK.NS.1–3 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-counting5')">📄 Preview &amp; Print</button></div>
       <div class="ws-card"><div class="ws-card-icon">🔟</div><div class="ws-card-title">Counting to 10</div><div class="ws-card-desc">Count ten-frame dots, fill in missing numbers, circle groups.</div><div class="ws-card-meta">PK.NS.1–2 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-counting10')">📄 Preview &amp; Print</button></div>
-      <div class="ws-card"><div class="ws-card-icon">⚖️</div><div class="ws-card-title">More &amp; Fewer</div><div class="ws-card-desc">Circle the group with more, cross out the group with fewer.</div><div class="ws-card-meta">PK.NS.4 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-compare')">📄 Preview &amp; Print</button></div>
+      <div class="ws-card"><div class="ws-card-icon">⚖️</div><div class="ws-card-title">More &amp; Less</div><div class="ws-card-desc">Circle the group with more, cross out the group with less.</div><div class="ws-card-meta">PK.NS.4 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-compare')">📄 Preview &amp; Print</button></div>
       <div class="ws-card"><div class="ws-card-icon">🎨</div><div class="ws-card-title">Patterns</div><div class="ws-card-desc">Extend AB and ABB patterns with shapes and pictures.</div><div class="ws-card-meta">PK.AF.1–2 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-patterns')">📄 Preview &amp; Print</button></div>
       <div class="ws-card"><div class="ws-card-icon">🔷</div><div class="ws-card-title">2D Shapes</div><div class="ws-card-desc">Name shapes, count sides and corners, match real-world objects.</div><div class="ws-card-meta">PK.G.1 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-shapes2d')">📄 Preview &amp; Print</button></div>
       <div class="ws-card"><div class="ws-card-icon">🎱</div><div class="ws-card-title">3D Shapes</div><div class="ws-card-desc">Identify cubes, spheres, cylinders, and cones in real objects.</div><div class="ws-card-meta">PK.G.2 · 8 problems</div><button class="ws-btn" onclick="openWS('prek-shapes3d')">📄 Preview &amp; Print</button></div>
@@ -313,16 +314,16 @@
       ]
     },
     'prek-compare': {
-      title:'More & Fewer', grade:'Pre-K', standard:'PK.NS.4',
+      title:'More & Less', grade:'Pre-K', standard:'PK.NS.4',
       instructions:'Circle the correct answer.',
       problems:[
         { type:'compare', a:'🍎🍎 (2)', b:'🍎🍎🍎🍎 (4)', q:'Which is MORE?' },
-        { type:'compare', a:'⭐⭐⭐ (3)', b:'⭐⭐ (2)', q:'Which is FEWER?' },
+        { type:'compare', a:'⭐⭐⭐ (3)', b:'⭐⭐ (2)', q:'Which is LESS?' },
         { type:'fill', eq:'5 is ___ than 3.  (more / less)', label:'Circle: more or less.' },
         { type:'fill', eq:'2 is ___ than 7.  (more / less)', label:'Circle: more or less.' },
         { type:'fill', eq:'4 = 4. They are _____.', label:'Write: equal.' },
         { type:'fill', eq:'9 is the ___ number.  (6, 7, 8, 9)', label:'Circle the greatest.' },
-        { type:'compare', a:'🐶🐶🐶 (3)', b:'🐶🐶🐶🐶🐶 (5)', q:'Which group has FEWER?' },
+        { type:'compare', a:'🐶🐶🐶 (3)', b:'🐶🐶🐶🐶🐶 (5)', q:'Which group has LESS?' },
         { type:'fill', eq:'1 is ___ than 10.  (more / less)', label:'Circle: more or less.' },
       ]
     },
@@ -842,7 +843,7 @@
         { type:'fill', eq:'Favorite Pets: Dogs=8, Cats=5\nHow many MORE dogs than cats? ___', label:'' },
         { type:'fill', eq:'Favorite Colors: Red=4, Blue=6, Green=2\nHow many children voted in all? ___', label:'' },
         { type:'fill', eq:'Tally chart: |||| = how many? ___', label:'' },
-        { type:'fill', eq:'Weather: Sunny=6, Rainy=4, Snowy=2\nHow many FEWER snowy days than sunny days? ___', label:'' },
+        { type:'fill', eq:'Weather: Sunny=6, Rainy=4, Snowy=2\nHow many more sunny days than snowy days? ___', label:'' },
         { type:'fill', eq:'A bar graph\'s tallest bar shows 9.\nThe shortest shows 3.\nWhat is the difference? ___', label:'' },
         { type:'fill', eq:'5 kids chose pizza, 3 chose tacos, 4 chose salad.\nHow many kids voted in all? ___', label:'' },
       ]
