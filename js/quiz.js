@@ -562,6 +562,33 @@ function shuffle(arr) {
   return a;
 }
 
+/* No-repeat rule: questions come from a shuffle-without-replacement bag (reshuffled only when every question has been used),
+   a round never holds the same question twice, and the same correct answer never appears twice in a row (also across Play Again). */
+var _bag = [], _lastCorrect = null;
+function drawRound() {
+  const n = Math.min(10, allQuestions.length), out = [];
+  while (out.length < n) {
+    let k = _bag.findIndex(q => out.indexOf(q) < 0);
+    if (k < 0) { _bag = shuffle(allQuestions); k = _bag.findIndex(q => out.indexOf(q) < 0); }
+    out.push(_bag.splice(k, 1)[0]);
+  }
+  /* order the round so no correct answer follows itself (also across Play Again); backtracking, best effort if impossible */
+  const used = new Array(n).fill(false), seq = [];
+  function place(last) {
+    if (seq.length === n) return true;
+    for (let i = 0; i < n; i++) {
+      if (used[i] || String(out[i].correct) === last) continue;
+      used[i] = true; seq.push(out[i]);
+      if (place(String(out[i].correct))) return true;
+      seq.pop(); used[i] = false;
+    }
+    return false;
+  }
+  if (!place(_lastCorrect)) { seq.length = 0; used.fill(false); if (!place(null)) { out.forEach(q => seq.push(q)); } }
+  _lastCorrect = String(seq[seq.length - 1].correct);
+  return seq;
+}
+
 /* ============================================================
    INIT & QUESTION DISPLAY
    ============================================================ */
@@ -573,7 +600,7 @@ function init() {
   if (!topicData) { window.location.href = 'index.html'; return; }
   document.getElementById('topicTitle').textContent = topicData.title;
   allQuestions = topicData.questions;
-  questions    = shuffle(allQuestions).slice(0, Math.min(10, allQuestions.length));
+  questions    = drawRound();
   showQuestion();
 }
 
@@ -848,7 +875,7 @@ function retry() {
   currentIndex = 0; score = 0;
   document.getElementById('endScreen').style.display = 'none';
   document.getElementById('currentScore').textContent = '0';
-  questions = shuffle(allQuestions).slice(0, Math.min(10, allQuestions.length));
+  questions = drawRound();
   showQuestion();
 }
 
