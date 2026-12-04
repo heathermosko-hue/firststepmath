@@ -23,7 +23,7 @@
   if (/\/tools\/?$/.test(location.pathname)) here = 'tools/index.html';
   function loadIndex(cb) {
     if (window.FSM_INDEX) return cb();
-    var x = document.createElement('script'); x.src = P + 'js/search-index.js?v=2'; x.onload = cb; document.head.appendChild(x);
+    var x = document.createElement('script'); x.src = P + 'js/search-index.js?v=3'; x.onload = cb; document.head.appendChild(x);
   }
   function build() {
     if (document.getElementById('topicsBtn')) return;
