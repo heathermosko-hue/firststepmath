@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online US Money Tool: Count Coins and Bills, Make an Amount | FirstStepMath</title>
+<meta name="description" content="Free interactive US money tool for kindergarten to grade 2. Drag play coins and bills (penny, nickel, dime, quarter, $1, $5, $10) to a tray, see the running total, and try count-the-money and make-an-amount challenges. No ads, no login.">
+<link rel="canonical" href="https://firststepmath.com/tools/money.html">
+<link rel="stylesheet" href="tools.css?v=2">
+<style>
+.pal{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;margin:8px 0}
+.it{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid #cfd8f0;border-radius:16px;padding:8px 8px 4px;cursor:grab;touch-action:none;min-width:84px;user-select:none}
+.it:active{border-color:#1e6edc}
+.it small{font-weight:700;font-size:.95rem}
+.tray{min-height:170px;background:#fff9d6;border:5px dashed #0f1e64;border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.tray.empty:before{content:"Drag or tap money here";font-size:1.3rem;color:#66719a}
+.tray .it{border:none;background:transparent;padding:0;min-width:0;cursor:pointer}
+.ghost{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%);opacity:.9}
+.tot{font-size:clamp(2rem,8vw,3.6rem);font-weight:700;text-align:center}
+.q{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:700;text-align:center;margin:8px 0}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.opts .btn{font-size:1.6rem;min-width:110px}
+.msg{text-align:center;font-size:1.6rem;font-weight:700;min-height:1.5em}
+.good{color:#1c9a5b}.bad{color:#e12323}
+</style></head><body>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Math Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
+<main class="tw">
+<p class="crumb"><a href="index.html">← Online Math Tools</a></p>
+<h1>💰 US Money</h1>
+<p class="lead">Play money only. Drag or tap coins and bills into the tray and watch the total grow.</p>
+<div class="panel">
+ <div class="bar"><span class="lab">Level:</span><button class="btn on" data-lv="1">Pennies, nickels, dimes</button><button class="btn" data-lv="2">+ Quarters</button><button class="btn" data-lv="3">+ Dollar bills</button></div>
+ <div class="bar"><span class="lab">Activity:</span><button class="btn on" data-m="free">Free play</button><button class="btn" data-m="count">Count the money</button><button class="btn" data-m="make">Make the amount</button></div>
+ <div id="chal"></div>
+ <div id="play">
+  <div class="pal" id="pal"></div>
+  <div class="tray empty" id="tray" aria-live="polite"></div>
+  <div class="tot" id="tot">0&cent;</div>
+  <div class="bar" style="justify-content:center"><button class="btn red" id="clr">Clear tray</button></div>
+ </div>
+ <div class="msg" id="msg"></div>
+</div>
+<p class="foot"><span class="std">K.MD.A.1</span><span class="std">1.MD.C.3</span><span class="std">2.MD.C.8</span> These are our own drawings of play money, not real currency. Free, no ads, no login, nothing is saved. <a href="../teacher-kit.html">Teacher Kit</a></p>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',C='¢';
+var FONT="font-family=\"Comic Sans MS,cursive\"";
+var D={penny:{v:1,n:'penny',lab:'1'+C,a:'#c9783c',b:'#8a4a1d',r:30},nickel:{v:5,n:'nickel',lab:'5'+C,a:'#cfd6e0',b:'#7c8696',r:34},dime:{v:10,n:'dime',lab:'10'+C,a:'#e3e8f0',b:'#7c8696',r:27},quarter:{v:25,n:'quarter',lab:'25'+C,a:'#dde3ec',b:'#6e788a',r:40,ridge:1},
+ b1:{v:100,n:'$1 bill',lab:'$1',bill:1,c:'#bfe3b8'},b5:{v:500,n:'$5 bill',lab:'$5',bill:1,c:'#c9e0f5'},b10:{v:1000,n:'$10 bill',lab:'$10',bill:1,c:'#ffe3b3'}};
+var LV={1:['penny','nickel','dime'],2:['penny','nickel','dime','quarter'],3:['penny','nickel','dime','quarter','b1','b5','b10']};
+var lv=1,mode='free',tray=[],target=0;
+function f(c){return c<100?c+C:'$'+(c/100).toFixed(2)}
+function T(x,y,size,txt,extra){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="700" '+(extra||'')+' '+FONT+'>'+txt+'</text>'}
+function art(k,sc){var d=D[k],w,h;
+ if(d.bill){w=150*sc;h=70*sc;return '<svg xmlns="'+NS+'" width="'+w+'" height="'+h+'" viewBox="0 0 150 70"><rect x="3" y="3" width="144" height="64" rx="8" fill="'+d.c+'" stroke="#2f6b3b" stroke-width="4"/><rect x="12" y="11" width="126" height="48" rx="5" fill="none" stroke="#2f6b3b" stroke-width="2" stroke-dasharray="5 4"/><circle cx="75" cy="35" r="16" fill="#fff" fill-opacity=".55" stroke="#2f6b3b" stroke-width="2"/>'+T(75,42,20,d.lab,'text-anchor="middle" fill="#14452a"')+T(20,27,15,d.lab,'fill="#14452a"')+T(130,56,15,d.lab,'text-anchor="end" fill="#14452a"')+T(75,67,7,'PLAY MONEY','text-anchor="middle" fill="#14452a"')+'</svg>'}
+ var r=d.r*sc,sz=r*2+8,m=sz/2;
+ return '<svg xmlns="'+NS+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'"><circle cx="'+m+'" cy="'+m+'" r="'+r+'" fill="'+d.a+'" stroke="'+d.b+'" stroke-width="'+(d.ridge?5:4)+'"'+(d.ridge?' stroke-dasharray="3 2"':'')+'/><circle cx="'+m+'" cy="'+m+'" r="'+(r-7*sc)+'" fill="none" stroke="'+d.b+'" stroke-width="2" opacity=".6"/>'+T(m,m+7*sc,r*.72,d.lab,'text-anchor="middle" fill="#2b1a0a"')+T(m,m+r*.62,r*.2,'PLAY','text-anchor="middle" fill="#2b1a0a"')+'</svg>'}
+function item(k,small){var e=document.createElement('div');e.className='it';e.innerHTML=art(k,small?.8:1)+(small?'':'<small>'+D[k].n+'</small>');e.setAttribute('role','button');e.setAttribute('aria-label',D[k].n);return e}
+function palette(){var p=document.getElementById('pal');p.innerHTML='';LV[lv].forEach(function(k){var e=item(k,false);p.appendChild(e);
+ e.addEventListener('pointerdown',function(ev){var g=document.createElement('div');g.className='ghost';g.innerHTML=art(k,1);document.body.appendChild(g);var moved=false;
+  function mv(x){moved=true;g.style.left=x.clientX+'px';g.style.top=x.clientY+'px'}
+  function up(x){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);g.remove();
+   if(!moved){add(k)}else{var t=document.elementFromPoint(x.clientX,x.clientY);if(t&&t.closest&&t.closest('#tray'))add(k)}}
+  g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);ev.preventDefault()})})}
+function add(k){if(tray.length>=40)return;tray.push(k);paint()}
+function sum(a){return a.reduce(function(s,k){return s+D[k].v},0)}
+function msg(t,c){var m=document.getElementById('msg');m.textContent=t;m.className='msg '+(c||'')}
+function paint(){var t=document.getElementById('tray');t.innerHTML='';t.classList.toggle('empty',!tray.length);
+ tray.forEach(function(k,i){var e=item(k,true);e.title='Tap to remove';e.onclick=function(){tray.splice(i,1);paint()};t.appendChild(e)});
+ var s=sum(tray);document.getElementById('tot').textContent=f(s);
+ if(mode==='make'){if(s===target)msg('🎉 Yes! '+f(target),'good');else if(s>target)msg('Too much. Tap a coin to take it away.','bad');else msg(s?'Keep going: '+f(target-s)+' more':'','')}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function newChal(){var c=document.getElementById('chal'),play=document.getElementById('play');msg('','');tray=[];c.innerHTML='';play.style.display='';var set=LV[lv];
+ if(mode==='make'){target=lv==3?rnd(1,15)*100+[0,5,10,25,50,75][rnd(0,5)]:rnd(3,lv==1?30:99);
+  c.innerHTML='<div class="q">Make <b>'+f(target)+'</b> with the money below.</div><div class="bar" style="justify-content:center"><button class="btn go" id="nx">New amount</button></div>';document.getElementById('nx').onclick=newChal;paint()}
+ else{var n=rnd(2,lv==1?6:8),shown=[];for(var i=0;i<n;i++)shown.push(set[rnd(0,set.length-1)]);var tot=sum(shown);
+  var opts=[tot];while(opts.length<3){var o=tot+[-10,-5,-1,1,5,10,-25,25][rnd(0,7)];if(o>0&&opts.indexOf(o)<0)opts.push(o)}opts.sort(function(){return Math.random()-.5});
+  c.innerHTML='<div class="q">How much money is this?</div><div class="tray" id="disp"></div><div class="opts" id="opts"></div>';play.style.display='none';
+  var dp=document.getElementById('disp');shown.forEach(function(k){var e=item(k,true);e.style.cursor='default';dp.appendChild(e)});
+  var od=document.getElementById('opts');opts.forEach(function(o){var b=document.createElement('button');b.className='btn';b.textContent=f(o);b.onclick=function(){if(o===tot){msg('🎉 Yes! '+f(tot),'good');od.innerHTML='<button class="btn go" id="nx">Next</button>';document.getElementById('nx').onclick=newChal}else msg('Try again.','bad')};od.appendChild(b)})}}
+function setMode(m){mode=m;tray=[];if(m==='free'){document.getElementById('chal').innerHTML='';document.getElementById('play').style.display='';msg('','');paint()}else newChal()}
+Array.prototype.forEach.call(document.querySelectorAll('[data-lv]'),function(b){b.onclick=function(){lv=+b.dataset.lv;Array.prototype.forEach.call(document.querySelectorAll('[data-lv]'),function(x){x.classList.toggle('on',x===b)});palette();setMode(mode)}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){b.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(x){x.classList.toggle('on',x===b)});setMode(b.dataset.m)}});
+document.getElementById('clr').onclick=function(){tray=[];paint()};
+palette();paint();
+})();
+</script></body></html>

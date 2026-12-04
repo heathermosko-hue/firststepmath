@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Fractions Tool: Halves, Thirds, Fourths, Eighths, Compare and Name | FirstStepMath</title>
+<meta name="description" content="Free interactive fractions tool for kindergarten to grade 2. Tap to shade circles and bars cut into halves, thirds, fourths and eighths, compare two fractions, and practice naming the fraction. No ads, no login.">
+<link rel="canonical" href="https://firststepmath.com/tools/fractions.html">
+<link rel="stylesheet" href="tools.css?v=2">
+<style>
+.shp{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;margin:10px 0}
+.one{text-align:center;width:min(92vw,320px)}
+.one svg{width:100%;height:auto;display:block;touch-action:manipulation;cursor:pointer}
+.fr{display:inline-block;text-align:center;font-weight:700;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.05;margin:6px 10px}
+.fr b{display:block;border-bottom:6px solid #0f1e64;padding:0 12px}
+.nm{font-size:1.4rem;font-weight:700;min-height:1.6em;text-align:center}
+.cmp{font-size:clamp(3rem,12vw,5rem);font-weight:700;align-self:center}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.opts .btn{font-size:1.8rem;min-width:100px}
+.msg{text-align:center;font-size:1.6rem;font-weight:700;min-height:1.5em}
+.good{color:#1c9a5b}.bad{color:#e12323}
+.q{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:700;text-align:center;margin:8px 0}
+</style></head><body>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Math Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
+<main class="tw">
+<p class="crumb"><a href="index.html">← Online Math Tools</a></p>
+<h1>🍕 Fractions</h1>
+<p class="lead">Tap the equal parts to shade them. Read the fraction. Then compare or play Name It.</p>
+<div class="panel">
+ <div class="bar"><span class="lab">Shape:</span><button class="btn on" data-k="circle">⭕ Circle</button><button class="btn" data-k="bar">▬ Bar</button>
+  <span class="lab" style="margin-left:10px">Parts:</span><button class="btn" data-d="2">Halves</button><button class="btn on" data-d="4">Fourths</button><button class="btn" data-d="3">Thirds</button><button class="btn" data-d="8">Eighths</button></div>
+ <div class="bar"><span class="lab">Activity:</span><button class="btn on" data-m="explore">Explore</button><button class="btn" data-m="compare">Compare two</button><button class="btn" data-m="name">Name it</button>
+  <button class="btn red" id="clr">Clear</button></div>
+ <div id="area"></div>
+ <div class="msg" id="msg"></div>
+</div>
+<p class="foot"><span class="std">K.G.A.3</span><span class="std">1.G.A.3</span><span class="std">2.G.A.3</span><span class="std">3.NF.A.1</span> Equal parts: halves are 2 equal parts, thirds are 3, fourths (quarters) are 4, eighths are 8. Free, no ads, no login, nothing is saved. <a href="../teacher-kit.html">Teacher Kit</a></p>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',kind='circle',den=4,mode='explore';
+var NAMES={2:['half','halves'],3:['third','thirds'],4:['fourth','fourths'],8:['eighth','eighths']};
+var NUM=['zero','one','two','three','four','five','six','seven','eight'];
+var COL=['#ff8c32','#58b4ff'];
+var st={a:{d:4,s:{}},b:{d:2,s:{}}};
+function fname(n,d){if(n==0)return 'zero';if(d==2&&n==1)return 'one half';return NUM[n]+' '+NAMES[d][n==1?0:1]}
+function cnt(o){var c=0;for(var k in o.s)if(o.s[k])c++;return c}
+function svgOf(o,color,onTap){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 300 300');var d=o.d,i;
+ function sl(i,path){var p=document.createElementNS(NS,'path');p.setAttribute('d',path);p.setAttribute('fill',o.s[i]?color:'#fff');p.setAttribute('stroke','#0f1e64');p.setAttribute('stroke-width','5');p.setAttribute('stroke-linejoin','round');p.onclick=function(){o.s[i]=!o.s[i];onTap()};s.appendChild(p)}
+ if(kind==='circle'){var cx=150,cy=150,r=135;for(i=0;i<d;i++){var a0=-Math.PI/2+2*Math.PI*i/d,a1=-Math.PI/2+2*Math.PI*(i+1)/d;
+   if(d==2&&false){}
+   sl(i,'M'+cx+','+cy+' L'+(cx+r*Math.cos(a0))+','+(cy+r*Math.sin(a0))+' A'+r+','+r+' 0 '+((a1-a0)>Math.PI?1:0)+' 1 '+(cx+r*Math.cos(a1))+','+(cy+r*Math.sin(a1))+' Z')}}
+ else{var w=270/d;for(i=0;i<d;i++){var x=15+w*i;sl(i,'M'+x+',95 L'+(x+w)+',95 L'+(x+w)+',205 L'+x+',205 Z')}}
+ return s}
+function fracHtml(n,d){return '<span class="fr"><b>'+n+'</b>'+d+'</span>'}
+function paintExplore(){var a=document.getElementById('area');a.innerHTML='<div class="shp"><div class="one" id="o1"></div></div><div style="text-align:center" id="fr"></div><div class="nm" id="nm"></div>';
+ function upd(){var n=cnt(st.a),d=st.a.d;document.getElementById('fr').innerHTML=fracHtml(n,d);document.getElementById('nm').textContent=n+' of '+d+' equal parts: '+fname(n,d)}
+ function draw(){var o=document.getElementById('o1');o.innerHTML='';o.appendChild(svgOf(st.a,COL[0],function(){draw();upd()}))}
+ draw();upd()}
+function paintCompare(){var a=document.getElementById('area');a.innerHTML='<div class="shp"><div class="one" id="o1"></div><div class="cmp" id="cm">?</div><div class="one" id="o2"></div></div><div style="text-align:center"><span id="f1"></span><span id="f2"></span></div><div class="nm" id="nm"></div>'+
+ '<div class="bar" style="justify-content:center"><span class="lab">Right shape parts:</span><button class="btn soft" data-dd="2">2</button><button class="btn soft" data-dd="3">3</button><button class="btn soft" data-dd="4">4</button><button class="btn soft" data-dd="8">8</button></div>';
+ function val(o){return cnt(o)/o.d}
+ function draw(){var o1=document.getElementById('o1'),o2=document.getElementById('o2');o1.innerHTML='';o2.innerHTML='';o1.appendChild(svgOf(st.a,COL[0],draw));o2.appendChild(svgOf(st.b,COL[1],draw));
+  var x=val(st.a),y=val(st.b),sym=Math.abs(x-y)<1e-9?'=':(x>y?'>':'<');document.getElementById('cm').textContent=sym;
+  document.getElementById('f1').innerHTML=fracHtml(cnt(st.a),st.a.d);document.getElementById('f2').innerHTML=fracHtml(cnt(st.b),st.b.d);
+  document.getElementById('nm').textContent=sym=='='?'These fractions are equal.':(sym=='>'?'The left shape is bigger.':'The right shape is bigger.')}
+ Array.prototype.forEach.call(a.querySelectorAll('[data-dd]'),function(b){b.onclick=function(){st.b={d:+b.dataset.dd,s:{}};draw()}});draw()}
+var target;
+function paintName(){var a=document.getElementById('area'),m=document.getElementById('msg');m.textContent='';m.className='msg';
+ var d=[2,3,4,8][Math.floor(Math.random()*4)],n=1+Math.floor(Math.random()*(d-1)),o={d:d,s:{}},idx=[];for(var i=0;i<d;i++)idx.push(i);idx.sort(function(){return Math.random()-.5});for(i=0;i<n;i++)o.s[idx[i]]=true;
+ var opts=[n+'/'+d];while(opts.length<4){var dd=[2,3,4,8][Math.floor(Math.random()*4)],nn=1+Math.floor(Math.random()*(dd-1)),t=nn+'/'+dd;if(opts.indexOf(t)<0)opts.push(t)}opts.sort(function(){return Math.random()-.5});
+ a.innerHTML='<div class="q">What fraction is shaded?</div><div class="shp"><div class="one" id="o1"></div></div><div class="opts" id="opts"></div>';
+ var sv=svgOf(o,COL[0],function(){});sv.style.cursor='default';Array.prototype.forEach.call(sv.querySelectorAll('path'),function(p){p.onclick=null});document.getElementById('o1').appendChild(sv);
+ var od=document.getElementById('opts');opts.forEach(function(t){var p=t.split('/'),b=document.createElement('button');b.className='btn';b.innerHTML=fracHtml(p[0],p[1]).replace('class="fr"','class="fr" style="font-size:2rem;margin:0"');
+  b.onclick=function(){if(t===n+'/'+d){m.textContent='🎉 Yes! '+fname(n,d)+'.';m.className='msg good';od.innerHTML='<button class="btn go" id="nx">Next</button>';document.getElementById('nx').onclick=paintName}else{m.textContent='Try again. Count the shaded parts, then all the parts.';m.className='msg bad'}};od.appendChild(b)})}
+function show(){document.getElementById('msg').textContent='';if(mode==='explore')paintExplore();else if(mode==='compare')paintCompare();else paintName()}
+function sync(sel,k){Array.prototype.forEach.call(document.querySelectorAll(sel),function(x){x.classList.toggle('on',x.dataset[k]==={k:kind,d:String(den),m:mode}[k])})}
+Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){kind=b.dataset.k;st.a.s={};st.b.s={};sync('[data-k]','k');show()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-d]'),function(b){b.onclick=function(){den=+b.dataset.d;st.a={d:den,s:{}};sync('[data-d]','d');show()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){b.onclick=function(){mode=b.dataset.m;sync('[data-m]','m');show()}});
+document.getElementById('clr').onclick=function(){st.a.s={};st.b.s={};show()};
+sync('[data-d]','d');show();
+})();
+</script></body></html>

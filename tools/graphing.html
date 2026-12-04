@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Graphing Tool: Picture Graph, Bar Graph and Tally Chart | FirstStepMath</title>
+<meta name="description" content="Free online graphing tool for kindergarten to grade 2. Type in survey results, then build a picture graph, bar graph and tally chart. Add a title and labels, and practice reading the graph with questions. No ads, no login.">
+<link rel="canonical" href="https://firststepmath.com/tools/graphing.html">
+<link rel="stylesheet" href="tools.css?v=2">
+<style>
+.two{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two>.panel{order:2}}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding-bottom:8px;border-bottom:2px solid #eaf2ff}
+.row input[type=text]{flex:1 1 150px;min-width:0;font-size:1.1rem;padding:8px;border:3px solid #1e6edc;border-radius:12px;font-family:inherit;color:#0f1e64}
+.row .n{font-size:1.5rem;font-weight:700;min-width:34px;text-align:center}
+.mini{min-width:48px;min-height:48px;padding:0 10px;font-size:1.5rem}
+.ttl{width:100%;font-size:1.3rem;padding:10px;border:3px solid #1e6edc;border-radius:12px;font-family:inherit;color:#0f1e64;margin:4px 0}
+.chart{background:#fff;border:3px solid #cfd8f0;border-radius:18px;padding:10px;overflow-x:auto}
+.chart h2{text-align:center;margin:4px 0 8px;font-size:clamp(1.3rem,4vw,2rem)}
+.pg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.pg .nm{font-weight:700;font-size:1.2rem;text-align:right;padding-right:8px;border-right:5px solid #0f1e64}
+.pg .ic{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.15;cursor:pointer;min-height:46px;display:flex;flex-wrap:wrap;align-items:center}
+.key{text-align:center;font-weight:700;margin-top:6px}
+.tl{width:100%;border-collapse:collapse;font-size:1.3rem}
+.tl td,.tl th{border:3px solid #0f1e64;padding:8px 12px;text-align:left}
+.tl th{background:#ffe228}
+.tly{font-size:2rem;letter-spacing:2px;font-weight:700}
+.q{font-size:clamp(1.2rem,4vw,1.8rem);font-weight:700;margin:8px 0;text-align:center}
+.opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.opts .btn{font-size:1.4rem;min-width:90px}
+.msg{text-align:center;font-size:1.5rem;font-weight:700;min-height:1.5em}
+.good{color:#1c9a5b}.bad{color:#e12323}
+</style></head><body>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Math Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
+<main class="tw">
+<p class="crumb"><a href="index.html">← Online Math Tools</a></p>
+<h1>📊 Graphing</h1>
+<p class="lead">Type in your class survey, then see it as a picture graph, bar graph and tally chart. Then read the graph!</p>
+<div class="two">
+ <div class="panel" style="margin:0">
+  <div class="lab">Graph title</div><input class="ttl" id="ttl" type="text" value="Our Favorite Fruit" maxlength="40" aria-label="Graph title">
+  <div class="lab">Choices and votes</div>
+  <div id="rows"></div>
+  <div class="bar"><button class="btn soft" id="addrow">+ Add choice</button><button class="btn red" id="zero">Zero votes</button></div>
+ </div>
+ <div>
+  <div class="bar"><button class="btn on" data-v="pic">🖼️ Picture graph</button><button class="btn" data-v="bar">📊 Bar graph</button><button class="btn" data-v="tally">✏️ Tally chart</button><button class="btn" data-v="read">❓ Read the graph</button></div>
+  <div class="chart" id="chart"></div>
+  <div class="msg" id="msg"></div>
+ </div>
+</div>
+<p class="foot"><span class="std">K.MD.B.3</span><span class="std">1.MD.C.4</span><span class="std">2.MD.D.10</span> Tip: tap a picture row or a bar to add one more vote; tap the small picture button to change a picture. Free, no ads, no login, nothing is saved. <a href="../teacher-kit.html">Teacher Kit</a></p>
+</main>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+var data=[{n:'Apple',v:5,e:'🍎'},{n:'Banana',v:3,e:'🍌'},{n:'Grapes',v:6,e:'🍇'},{n:'Orange',v:2,e:'🍊'}];
+var COLS=['#e12323','#ffd23f','#9b59d0','#ff8c32','#1c9a5b','#1e6edc','#ff7aa8','#58c4c4'];
+var EM=['🍎','🍌','🍇','🍊','⭐','❤️','🐶','🐱','⚽','🚗','🌸','🍕'],view='pic';
+function rows(){var r=document.getElementById('rows');r.innerHTML='';data.forEach(function(d,i){var w=document.createElement('div');w.className='row';
+ var ic=document.createElement('button');ic.className='btn mini soft';ic.textContent=d.e;ic.setAttribute('aria-label','change picture');ic.onclick=function(){d.e=EM[(EM.indexOf(d.e)+1)%EM.length];ic.textContent=d.e;draw()};
+ var t=document.createElement('input');t.type='text';t.value=d.n;t.maxLength=14;t.setAttribute('aria-label','choice '+(i+1));t.oninput=function(){d.n=t.value;draw()};
+ var m=document.createElement('button');m.className='btn mini';m.textContent='−';m.setAttribute('aria-label','one less');m.onclick=function(){if(d.v>0){d.v--;n.textContent=d.v;draw()}};
+ var n=document.createElement('span');n.className='n';n.textContent=d.v;
+ var p=document.createElement('button');p.className='btn mini go';p.textContent='+';p.setAttribute('aria-label','one more');p.onclick=function(){if(d.v<20){d.v++;n.textContent=d.v;draw()}};
+ var x=document.createElement('button');x.className='btn mini soft';x.textContent='✕';x.setAttribute('aria-label','remove choice');x.onclick=function(){if(data.length>2){data.splice(i,1);rows();draw()}};
+ [ic,t,m,n,p,x].forEach(function(e){w.appendChild(e)});r.appendChild(w)})}
+function bump(i){if(data[i].v<20){data[i].v++;rows();draw()}}
+function title(){return document.getElementById('ttl').value||'My Graph'}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function pic(c){var h='<h2>'+esc(title())+'</h2><div class="pg">';data.forEach(function(d,i){h+='<div class="nm">'+esc(d.n||'?')+'</div><div class="ic" data-i="'+i+'">'+(d.e+' ').repeat(d.v)+'</div>'});h+='</div><div class="key">Each picture = 1 vote</div>';c.innerHTML=h;Array.prototype.forEach.call(c.querySelectorAll('.ic'),function(e){e.onclick=function(){bump(+e.dataset.i)}})}
+function bar(c){var W=640,H=380,L=70,B=60,T=20,mx=Math.max(5,Math.max.apply(null,data.map(function(d){return d.v}))),top=mx%2?mx+1:mx;
+ var h='<h2>'+esc(title())+'</h2><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:420px;height:auto" role="img" aria-label="Bar graph">';
+ var ph=H-T-B,bw=(W-L-10)/data.length;
+ for(var v=0;v<=top;v+=top>10?2:1){var y=T+ph-ph*v/top;h+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-5)+'" y2="'+y+'" stroke="#cfd8f0" stroke-width="2"/><text x="'+(L-10)+'" y="'+(y+6)+'" text-anchor="end" font-size="18" font-weight="700" fill="#0f1e64" font-family="Comic Sans MS,cursive">'+v+'</text>'}
+ h+='<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'" stroke="#0f1e64" stroke-width="5"/><line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-5)+'" y2="'+(T+ph)+'" stroke="#0f1e64" stroke-width="5"/>';
+ data.forEach(function(d,i){var x=L+bw*i+bw*.12,w=bw*.76,y=T+ph-ph*d.v/top;h+='<rect data-i="'+i+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+(ph*d.v/top)+'" fill="'+COLS[i%8]+'" stroke="#0f1e64" stroke-width="3" style="cursor:pointer"/><text x="'+(x+w/2)+'" y="'+(T+ph+26)+'" text-anchor="middle" font-size="'+(data.length>6?14:18)+'" font-weight="700" fill="#0f1e64" font-family="Comic Sans MS,cursive">'+esc(d.n||'?')+'</text>'});
+ h+='<text x="18" y="'+(T+ph/2)+'" transform="rotate(-90 18 '+(T+ph/2)+')" text-anchor="middle" font-size="18" font-weight="700" fill="#0f1e64" font-family="Comic Sans MS,cursive">Number of votes</text></svg>';c.innerHTML=h;
+ Array.prototype.forEach.call(c.querySelectorAll('rect[data-i]'),function(e){e.onclick=function(){bump(+e.dataset.i)}})}
+function tally(c){var h='<h2>'+esc(title())+'</h2><table class="tl"><tr><th>Choice</th><th>Tally</th><th>Total</th></tr>';data.forEach(function(d){var t='',f=Math.floor(d.v/5),r=d.v%5,i;for(i=0;i<f;i++)t+='<span style="text-decoration:line-through;text-decoration-thickness:4px">||||</span> ';t+='|'.repeat(r);h+='<tr><td>'+esc(d.n||'?')+'</td><td class="tly">'+t+'</td><td><b>'+d.v+'</b></td></tr>'});h+='</table>';c.innerHTML=h}
+var ans,qn=0;
+function read(c){var m=document.getElementById('msg');m.textContent='';m.className='msg';var tot=data.reduce(function(s,d){return s+d.v},0),i=Math.floor(Math.random()*data.length),j=(i+1+Math.floor(Math.random()*(data.length-1)))%data.length;
+ var mx=Math.max.apply(null,data.map(function(d){return d.v})),mn=Math.min.apply(null,data.map(function(d){return d.v}));
+ var kinds=['most','least','howmany','more','total'];var k=kinds[qn++%kinds.length],q,right,opts,type='name';
+ var nm=function(x){return data[x].n||'?'};
+ if(k=='most'){q='Which choice got the MOST votes?';right=data.filter(function(d){return d.v==mx}).length==1?nm(data.findIndex(function(d){return d.v==mx})):null}
+ else if(k=='least'){q='Which choice got the FEWEST votes?';right=data.filter(function(d){return d.v==mn}).length==1?nm(data.findIndex(function(d){return d.v==mn})):null}
+ if((k=='most'||k=='least')&&right===null){k='howmany'}
+ if(k=='howmany'){q='How many votes did '+nm(i)+' get?';right=data[i].v;type='num'}
+ else if(k=='more'){var a=data[i].v>=data[j].v?i:j,b=a==i?j:i;if(data[a].v==data[b].v){q='Which has MORE: '+nm(i)+' or '+nm(j)+'? (or are they equal?)';right='Equal';opts=[nm(i),nm(j),'Equal']}else{q='How many MORE votes did '+nm(a)+' get than '+nm(b)+'?';right=data[a].v-data[b].v;type='num'}}
+ else if(k=='total'){q='How many votes in all?';right=tot;type='num'}
+ if(type=='name'&&!opts)opts=data.map(function(d,x){return nm(x)});
+ if(type=='num'){opts=[right];var tries=0;while(opts.length<4&&tries++<50){var o=right+Math.floor(Math.random()*7)-3;if(o>=0&&opts.indexOf(o)<0)opts.push(o)}opts.sort(function(a,b){return a-b})}
+ var h='<h2>'+esc(title())+'</h2><div class="q">'+esc(q)+'</div><div class="opts" id="opts"></div><div style="margin-top:12px" id="gr"></div>';c.innerHTML=h;
+ var od=document.getElementById('opts');opts.forEach(function(o){var b=document.createElement('button');b.className='btn';b.textContent=o;b.onclick=function(){if(String(o)===String(right)){m.textContent='🎉 Yes!';m.className='msg good';od.innerHTML='<button class="btn go" id="nx">Next question</button>';document.getElementById('nx').onclick=function(){read(c)}}else{m.textContent='Look at the graph and try again.';m.className='msg bad'}};od.appendChild(b)});
+ var g=document.getElementById('gr');var tmp=document.createElement('div');bar(tmp);g.innerHTML=tmp.innerHTML.replace(/<h2>.*?<\/h2>/,'');}
+function draw(){var c=document.getElementById('chart');if(view=='pic')pic(c);else if(view=='bar')bar(c);else if(view=='tally')tally(c);else read(c)}
+Array.prototype.forEach.call(document.querySelectorAll('[data-v]'),function(b){b.onclick=function(){view=b.dataset.v;Array.prototype.forEach.call(document.querySelectorAll('[data-v]'),function(x){x.classList.toggle('on',x===b)});document.getElementById('msg').textContent='';draw()}});
+document.getElementById('ttl').oninput=draw;
+document.getElementById('addrow').onclick=function(){if(data.length<8){data.push({n:'Choice '+(data.length+1),v:1,e:EM[data.length%EM.length]});rows();draw()}};
+document.getElementById('zero').onclick=function(){data.forEach(function(d){d.v=0});rows();draw()};
+rows();draw();
+})();
+</script></body></html>

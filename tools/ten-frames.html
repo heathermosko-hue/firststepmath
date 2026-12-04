@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Ten Frames: Drag Counters, Two-Color Counters, Make Ten | FirstStepMath</title>
+<meta name="description" content="Free interactive ten frames for kindergarten to grade 2. Drag or tap red and yellow counters, use 1 or 2 frames, show the number and the make-ten partner. Big touch-friendly buttons. No ads, no login.">
+<link rel="canonical" href="https://firststepmath.com/tools/ten-frames.html">
+<link rel="stylesheet" href="tools.css?v=2">
+<style>
+.frames{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:10px 0}
+.fr{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:6px solid #0f1e64;background:#0f1e64;width:min(92vw,480px)}
+.fr.two{width:min(92vw,420px)}
+.c{aspect-ratio:1;background:#fff;border:3px solid #0f1e64;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation}
+.c.hl{background:#fff6b8}
+.dot{width:78%;aspect-ratio:1;border-radius:50%;border:4px solid #0f1e64;background:var(--k)}
+.bin{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
+.src{width:76px;height:76px;border-radius:50%;border:5px solid #0f1e64;background:var(--k);cursor:grab;touch-action:none;position:relative}
+.src.sel{outline:6px solid #1e6edc;outline-offset:3px}
+.ghost{position:fixed;width:70px;height:70px;border-radius:50%;border:5px solid #0f1e64;pointer-events:none;z-index:99;transform:translate(-50%,-50%)}
+.info{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:clamp(1.5rem,5vw,2.4rem);font-weight:700;margin:10px 0;text-align:center}
+.info div{background:#eaf2ff;border-radius:16px;padding:8px 18px}
+</style></head><body>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Math Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
+<main class="tw">
+<p class="crumb"><a href="index.html">← Online Math Tools</a></p>
+<h1>🔟 Ten Frames</h1>
+<p class="lead">Drag a counter into the frame, or choose a colour and tap a box. Tap a counter to take it away.</p>
+<div class="panel">
+ <div class="bar"><span class="lab">Frames:</span><button class="btn on" data-f="1">1 frame</button><button class="btn" data-f="2">2 frames</button>
+  <span class="lab" style="margin-left:10px">Show:</span><button class="btn soft" id="shnum">Number</button><button class="btn soft" id="shten">Make ten</button></div>
+ <div class="bin"><span class="lab">Counters:</span>
+  <div class="src sel" data-k="#e12323" style="--k:#e12323" aria-label="red counter"></div>
+  <div class="src" data-k="#ffd23f" style="--k:#ffd23f" aria-label="yellow counter"></div>
+  <button class="btn soft" id="fillrow">Fill top row</button><button class="btn red" id="clr">Clear</button></div>
+ <div class="frames" id="frames"></div>
+ <div class="info" id="info"></div>
+</div>
+<p class="foot"><span class="std">K.CC.B.4</span><span class="std">K.OA.A.4</span><span class="std">K.NBT.A.1</span><span class="std">1.OA.C.6</span> Use red for one number and yellow for the other to show number bonds. Free, no ads, no login, nothing is saved. <a href="../teacher-kit.html">Teacher Kit</a></p>
+</main>
+<script>
+(function(){
+var nf=1,col='#e12323',cells=[],showNum=false,showTen=false;/* cells: array of null | colour, length nf*10 */
+var fr=document.getElementById('frames'),info=document.getElementById('info');
+function mk(){cells=[];for(var i=0;i<nf*10;i++)cells.push(null);build()}
+function build(){fr.innerHTML='';for(var f=0;f<nf;f++){var d=document.createElement('div');d.className='fr'+(nf==2?' two':'');
+ for(var i=0;i<10;i++){(function(idx){var b=document.createElement('button');b.className='c';b.dataset.i=idx;b.setAttribute('aria-label','box '+(idx+1));
+  b.onclick=function(){cells[idx]=cells[idx]?null:col;paint()};d.appendChild(b)})(f*10+i)}fr.appendChild(d)}paint()}
+function paint(){var bs=fr.querySelectorAll('.c');Array.prototype.forEach.call(bs,function(b){var v=cells[+b.dataset.i];b.innerHTML=v?'<span class="dot" style="--k:'+v+'"></span>':'';b.classList.remove('hl')});
+ var n=cells.filter(Boolean).length,red=cells.filter(function(c){return c==='#e12323'}).length,yel=n-red,h='';
+ var tgt=nf==2?20:10;
+ if(showNum){h+='<div>'+n+(red&&yel?' = '+red+' + '+yel:'')+'</div>'}
+ if(showTen){var need=(n<=10?10:20)-n;h+='<div>'+(n==10||n==20?'Full! '+n:n+' + '+need+' = '+(n<=10?10:20))+'</div>'}
+ info.innerHTML=h}
+Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){nf=+b.dataset.f;Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(x){x.classList.toggle('on',x===b)});mk()}});
+document.getElementById('shnum').onclick=function(){showNum=!showNum;this.classList.toggle('on',showNum);paint()};
+document.getElementById('shten').onclick=function(){showTen=!showTen;this.classList.toggle('on',showTen);paint()};
+document.getElementById('clr').onclick=mk;
+document.getElementById('fillrow').onclick=function(){for(var i=0;i<5;i++)cells[i]=col;paint()};
+/* choose colour + drag */
+Array.prototype.forEach.call(document.querySelectorAll('.src'),function(s){
+ s.addEventListener('pointerdown',function(e){col=s.dataset.k;Array.prototype.forEach.call(document.querySelectorAll('.src'),function(x){x.classList.toggle('sel',x===s)});
+  var g=document.createElement('div');g.className='ghost';g.style.background=col;document.body.appendChild(g);var moved=false;
+  function mv(ev){moved=true;g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'}
+  function up(ev){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);g.remove();
+   if(moved){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('.c');if(t){var i=+t.dataset.i;if(!cells[i]){cells[i]=col;paint()}else{/* occupied: use next empty */var j=cells.indexOf(null);if(j>-1){cells[j]=col;paint()}}}}}
+  g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);e.preventDefault()})});
+mk();
+})();
+</script></body></html>
