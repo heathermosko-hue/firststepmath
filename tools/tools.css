@@ -29,3 +29,5 @@ h1{font-size:clamp(1.7rem,5.5vw,2.6rem);margin:6px 0 6px}
 @media (max-width:600px){.hd nav a{padding:8px 10px;font-size:.95rem}.btn{font-size:1rem;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .btn.soft.on{background:#1e6edc;color:#fff}
+
+@media (max-width:640px){.hd{gap:6px 8px}.hd nav{order:3;flex-basis:100%;margin-left:0;justify-content:center}.hd .fsr-btn{margin-left:auto!important}}
