@@ -97,7 +97,7 @@ function renderNumberLine(min, max, mark) {
     svg += `<line x1="${x}" y1="${lineY-7}" x2="${x}" y2="${lineY+7}" stroke="${isMark?'#FF6B35':'#333'}" stroke-width="${isMark?3:1.5}"/>`;
     if (isMark) {
       svg += `<circle cx="${x}" cy="${lineY}" r="13" fill="#FF6B35"/>`;
-      svg += `<text x="${x}" y="${lineY+5}" text-anchor="middle" font-size="12" fill="white" font-family="Fredoka One,cursive">${n}</text>`;
+      svg += `<text x="${x}" y="${lineY+5}" text-anchor="middle" font-size="12" fill="white" font-family="Fredoka One,sans-serif">${n}</text>`;
     } else {
       svg += `<text x="${x}" y="${lineY+21}" text-anchor="middle" font-size="11" fill="#333" font-family="Nunito,sans-serif">${n}</text>`;
     }
@@ -205,7 +205,7 @@ function renderCompare(compType, items) {
     var fs = isLarge ? '4.2rem' : '2rem';
     return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:80px">'
          + '<span style="font-size:' + fs + ';line-height:1;display:block">' + item.emoji + '</span>'
-         + '<span style="font-size:0.85rem;font-family:\'Fredoka One\',cursive;color:#333;text-align:center">' + item.label + '</span>'
+         + '<span style="font-size:0.85rem;font-family:\'Fredoka One\',sans-serif;color:#333;text-align:center">' + item.label + '</span>'
          + '</div>';
   }).join('');
   return '<div style="display:flex;align-items:flex-end;justify-content:center;gap:32px;padding:18px 12px 10px;background:#f5f7ff;border-radius:16px;border:2px solid #dde3ff">' + cells + '</div>';
@@ -604,7 +604,7 @@ function setSoundBtn() {
     if (document.getElementById('soundBtn')) return;
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'soundBtn';
-    b.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:900;min-height:44px;padding:0 14px;border-radius:50px;border:3px solid #0f1e64;background:#fff;color:#0f1e64;font:700 .95rem "Comic Sans MS","Comic Sans",Chalkboard SE,cursive;box-shadow:0 3px 0 #0f1e64;cursor:pointer;touch-action:manipulation';
+    b.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:900;min-height:44px;padding:0 14px;border-radius:50px;border:3px solid #0f1e64;background:#fff;color:#0f1e64;font:700 .95rem "Comic Sans MS","Comic Sans",Chalkboard SE,sans-serif;box-shadow:0 3px 0 #0f1e64;cursor:pointer;touch-action:manipulation';
     b.addEventListener('click', () => {
       soundOn = !soundOn;
       try { localStorage.setItem('fsmSound', soundOn ? 'on' : 'off'); } catch (e) {}

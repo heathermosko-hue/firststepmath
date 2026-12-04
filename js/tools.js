@@ -359,7 +359,7 @@ window.Tools = (function () {
     let nums = '', ticks = '';
     for (let i = 1; i <= 12; i++) {
       const a = toRad((i / 12) * 360 - 90);
-      nums += `<text x="${cx + 66*Math.cos(a)}" y="${cy + 66*Math.sin(a) + 5}" text-anchor="middle" font-size="12" font-family="Fredoka One,cursive" fill="#1a1a2e">${i}</text>`;
+      nums += `<text x="${cx + 66*Math.cos(a)}" y="${cy + 66*Math.sin(a) + 5}" text-anchor="middle" font-size="12" font-family="Fredoka One,sans-serif" fill="#1a1a2e">${i}</text>`;
     }
     for (let i = 0; i < 60; i++) {
       const a = toRad((i / 60) * 360 - 90);

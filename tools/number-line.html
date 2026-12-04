@@ -8,7 +8,7 @@
 svg{width:100%;height:auto;display:block;background:#fff;border-radius:16px;touch-action:manipulation;cursor:pointer}
 .eq{font-size:clamp(1.6rem,6vw,2.8rem);font-weight:700;text-align:center;min-height:1.4em;margin:8px 0;overflow-wrap:anywhere}
 </style></head><body>
-<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Teaching Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav><style>.fsr-btn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-left:12px;border-radius:50px;background:#FF6B35;color:#fff!important;font-family:'Comic Sans MS','Comic Sans',Chalkboard SE,cursive;font-weight:700;font-size:1rem;text-decoration:none;border:3px solid #0f1e64;box-shadow:0 3px 0 #0f1e64;touch-action:manipulation}.fsr-btn:hover,.fsr-btn:active{background:#e5541f}@media(max-width:768px){.fsr-btn{margin-left:8px;padding:0 11px;font-size:.88rem;min-height:40px;border-width:2px;box-shadow:0 2px 0 #0f1e64}.fsr-btn{margin-left:auto}.hamburger~.fsr-btn{margin-left:8px}}</style><a class="fsr-btn" href="https://www.firststepreading.com">FirstStepReading</a></header>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Teaching Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav><style>.fsr-btn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-left:12px;border-radius:50px;background:#FF6B35;color:#fff!important;font-family:'Comic Sans MS','Comic Sans',Chalkboard SE,sans-serif;font-weight:700;font-size:1rem;text-decoration:none;border:3px solid #0f1e64;box-shadow:0 3px 0 #0f1e64;touch-action:manipulation}.fsr-btn:hover,.fsr-btn:active{background:#e5541f}@media(max-width:768px){.fsr-btn{margin-left:8px;padding:0 11px;font-size:.88rem;min-height:40px;border-width:2px;box-shadow:0 2px 0 #0f1e64}.fsr-btn{margin-left:auto}.hamburger~.fsr-btn{margin-left:8px}}</style><a class="fsr-btn" href="https://www.firststepreading.com">FirstStepReading</a></header>
 <main class="tw">
 <p class="crumb"><a href="index.html">← Online Math Tools</a></p>
 <h1>↔️ Interactive Number Line</h1>
@@ -34,15 +34,15 @@ function draw(){svg.innerHTML='';svg.setAttribute('viewBox','0 0 '+W+' 330');
  el('line',{x1:X0-20,y1:Y,x2:X1+20,y2:Y,stroke:'#0f1e64','stroke-width':8,'stroke-linecap':'round'});
  var lab=max==100?10:(max==20?1:1),fs=max==10?34:(max==20?26:26);
  for(var i=0;i<=max;i++){var big=(max==100?i%10==0:true);el('line',{x1:x(i),y1:Y-(big?22:11),x2:x(i),y2:Y+(big?22:11),stroke:'#0f1e64','stroke-width':big?5:3});
-  if(max==100?i%10==0:(max==20&&W<700?i%2==0:true))el('text',{x:x(i),y:Y+62,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#0f1e64','font-family':'Comic Sans MS,cursive'},i)}
+  if(max==100?i%10==0:(max==20&&W<700?i%2==0:true))el('text',{x:x(i),y:Y+62,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#0f1e64','font-family':'Comic Sans MS,sans-serif'},i)}
  var p=start,cols=['#1c9a5b','#e12323'];
  hops.forEach(function(h){var a=x(p),b=x(p+h),m=(a+b)/2,hgt=Math.min(150,40+Math.abs(b-a)*.35);
   el('path',{d:'M'+a+','+(Y-6)+' Q'+m+','+(Y-6-hgt*2)+' '+b+','+(Y-6),fill:'none',stroke:cols[h>0?0:1],'stroke-width':7,'stroke-linecap':'round'});
   el('path',{d:'M'+(b-(h>0?16:-16))+','+(Y-34)+' L'+b+','+(Y-6)+' L'+(b-(h>0?-6:6))+','+(Y-38),fill:'none',stroke:cols[h>0?0:1],'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round'});
-  el('text',{x:m,y:Y-hgt-14,'text-anchor':'middle','font-size':34,'font-weight':700,fill:cols[h>0?0:1],'font-family':'Comic Sans MS,cursive'},(h>0?'+':'−')+Math.abs(h));p+=h});
+  el('text',{x:m,y:Y-hgt-14,'text-anchor':'middle','font-size':34,'font-weight':700,fill:cols[h>0?0:1],'font-family':'Comic Sans MS,sans-serif'},(h>0?'+':'−')+Math.abs(h));p+=h});
  el('circle',{cx:x(start),cy:Y,r:15,fill:'#1c9a5b',stroke:'#0f1e64','stroke-width':4});
- el('text',{x:x(start),y:Y-30,'text-anchor':'middle','font-size':26,fill:'#1c9a5b','font-weight':700,'font-family':'Comic Sans MS,cursive'},'start');
- if(hops.length){el('text',{x:x(p),y:Y+110,'text-anchor':'middle','font-size':40,'font-weight':700,fill:'#e12323','font-family':'Comic Sans MS,cursive'},'🐸');}
+ el('text',{x:x(start),y:Y-30,'text-anchor':'middle','font-size':26,fill:'#1c9a5b','font-weight':700,'font-family':'Comic Sans MS,sans-serif'},'start');
+ if(hops.length){el('text',{x:x(p),y:Y+110,'text-anchor':'middle','font-size':40,'font-weight':700,fill:'#e12323','font-family':'Comic Sans MS,sans-serif'},'🐸');}
  var eq=start+'';hops.forEach(function(h){eq+=(h>0?' + ':' − ')+Math.abs(h)});if(hops.length)eq+=' = '+p;
  document.getElementById('eq').textContent=eq}
 function step(d){var h=d*hop,p=pos()+h;if(p<0||p>max)return;hops.push(h);draw()}

@@ -1,7 +1,7 @@
 /* FirstStepMath online teaching tools: shared look. Comic Sans, big touch targets, no external requests. */
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Comic Sans MS','Comic Sans',Chalkboard SE,cursive;color:#0f1e64;background:#f4f8ff;-webkit-tap-highlight-color:transparent}
+body{font-family:'Comic Sans MS','Comic Sans',Chalkboard SE,sans-serif;color:#0f1e64;background:#f4f8ff;-webkit-tap-highlight-color:transparent}
 button,input,select{font-family:inherit}
 .hd{background:#fff;border-bottom:4px solid #ffe228;display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
 .hd a.logo img{height:44px;display:block}
