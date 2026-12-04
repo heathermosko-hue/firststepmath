@@ -535,14 +535,87 @@ function onActivityAnswer(selected, correct) {
 /* ============================================================
    TTS
    ============================================================ */
-function speakText(text) {
+/* ---- Clara voice clips (pre-recorded mp3s) with fallback to the browser voice ---- */
+let claraIds = null, claraAudio = null, claraSeq = 0;
+let soundOn = true;
+try { soundOn = localStorage.getItem('fsmSound') !== 'off'; } catch (e) {}
+fetch('audio/clara/manifest.json').then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.ids) { claraIds = new Set(j.ids); }
+}).catch(() => {});
+function claraSay(t) {
+  return String(t).replace(/\+/g, ' plus ').replace(/[−–]/g, ' minus ').replace(/=/g, ' equals ')
+    .replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/\s+/g, ' ').trim();
+}
+function claraId(t) {
+  const n = claraSay(t).replace(/['’]/g, '').toLowerCase().replace(/[^\w\s]/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  const sl = n.replace(/ /g, '-');
+  if (sl.length <= 60) return sl || 'blank';
+  let h = 0x811c9dc5;
+  for (let i = 0; i < n.length; i++) { h ^= n.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return sl.slice(0, 50) + '-' + h.toString(16).padStart(8, '0');
+}
+function stopSpeech() {
+  claraSeq++;
+  if (claraAudio) { try { claraAudio.pause(); } catch (e) {} claraAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+function browserSpeak(text) {
   if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
   const utt = new SpeechSynthesisUtterance(text);
   utt.rate = 0.88;
   utt.pitch = 1.0;
   window.speechSynthesis.speak(utt);
 }
+/* parts: a string, or an array of strings spoken one after the other */
+function speakText(parts) {
+  if (!Array.isArray(parts)) parts = [parts];
+  stopSpeech();
+  if (!soundOn) return;
+  const ids = parts.map(claraId);
+  const joined = parts.join(' ');
+  if (!claraIds || !ids.every(id => claraIds.has(id))) { browserSpeak(joined); return; }
+  const my = claraSeq;
+  let i = 0;
+  const next = () => {
+    if (my !== claraSeq || i >= ids.length) return;
+    const a = new Audio('audio/clara/' + ids[i] + '.mp3');
+    claraAudio = a;
+    let failed = false;
+    const fail = () => {
+      if (failed || my !== claraSeq) return;
+      failed = true;
+      browserSpeak(parts.slice(i).join(' '));
+    };
+    a.addEventListener('error', fail);
+    a.addEventListener('ended', () => { i++; next(); });
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(fail);
+  };
+  next();
+}
+function setSoundBtn() {
+  const b = document.getElementById('soundBtn');
+  if (!b) return;
+  b.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+  b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+}
+(function () {
+  const mk = () => {
+    if (document.getElementById('soundBtn')) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'soundBtn';
+    b.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:900;min-height:44px;padding:0 14px;border-radius:50px;border:3px solid #0f1e64;background:#fff;color:#0f1e64;font:700 .95rem "Comic Sans MS","Comic Sans",Chalkboard SE,cursive;box-shadow:0 3px 0 #0f1e64;cursor:pointer;touch-action:manipulation';
+    b.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem('fsmSound', soundOn ? 'on' : 'off'); } catch (e) {}
+      if (!soundOn) stopSpeech();
+      setSoundBtn();
+    });
+    document.body.appendChild(b);
+    setSoundBtn();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
+})();
 
 function speakQuestion() {
   const q = questions[currentIndex];
@@ -729,7 +802,7 @@ function showFeedback(isCorrect, correct) {
     emoji.textContent = '🤔';
     msg.innerHTML = `${WRONG_MSG[Math.floor(Math.random() * WRONG_MSG.length)]}<br><span style="font-size:0.9rem;color:#555;font-family:'Nunito',sans-serif">The answer is <strong>${correct}</strong></span>`;
     overlay.style.background = 'rgba(100,0,0,0.25)';
-    speakText(`The answer is ${correct}`);
+    speakText(['The answer is', String(correct)]);
   }
 
   nextBtn.textContent = currentIndex + 1 >= questions.length ? 'See Results! 🎊' : 'Next →';
@@ -737,7 +810,7 @@ function showFeedback(isCorrect, correct) {
 }
 
 function nextQuestion() {
-  window.speechSynthesis.cancel();
+  stopSpeech();
   document.getElementById('feedbackOverlay').classList.remove('show');
   currentIndex++;
   showQuestion();
