@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Interactive 100 Chart and 120 Chart: Skip Counting, Mystery Numbers | FirstStepMath</title>
+<meta name="description" content="Free interactive hundred chart and 120 chart. Tap to colour or cover numbers, show skip counting patterns (2s, 3s, 5s, 10s), hide numbers for mystery number games. Big and touch-friendly. No ads, no login.">
+<link rel="canonical" href="https://firststepmath.com/tools/hundred-chart.html">
+<link rel="stylesheet" href="tools.css?v=1">
+<style>
+.panel{display:flex;flex-direction:column}.grid{display:grid;gap:4px;width:100%;max-width:min(96vw,calc(100vh - 150px),900px);margin:4px auto 10px;order:-1}
+.cell{aspect-ratio:1;border:2px solid #0f1e64;border-radius:8px;background:#fff;font-size:clamp(.7rem,2.8vw,1.7rem);font-weight:700;color:#0f1e64;display:grid;place-items:center;cursor:pointer;padding:0;touch-action:manipulation;user-select:none}
+.cell.cover{background:#8a93b5;color:#8a93b5}
+.cell.hid{background:#fff;color:#fff;background-image:repeating-linear-gradient(45deg,#eaf2ff 0 8px,#fff 8px 16px)}
+.cell.sh{outline:4px solid #e12323}
+.sw{width:52px;height:52px;border-radius:50%;border:4px solid #0f1e64;cursor:pointer;padding:0}
+.sw.on{outline:5px solid #e12323;outline-offset:2px}
+</style></head><body>
+<header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Math Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
+<main class="tw">
+<p class="crumb"><a href="index.html">← Online Math Tools</a></p>
+<h1>💯 Interactive 100 Chart</h1>
+<p class="lead">Tap a number to colour it. Try skip counting, or hide numbers and find the mystery ones.</p>
+<div class="panel">
+ <div class="bar"><span class="lab">Chart:</span><button class="btn on" data-size="100">1-100</button><button class="btn" data-size="120">1-120</button>
+  <span class="lab" style="margin-left:10px">Tap to:</span><button class="btn on" data-tool="colour">🎨 Colour</button><button class="btn" data-tool="cover">⬜ Cover</button></div>
+ <div class="bar" id="sws"><span class="lab">Colour:</span></div>
+ <div class="bar"><span class="lab">Skip count:</span><button class="btn soft" data-skip="2">2s</button><button class="btn soft" data-skip="3">3s</button><button class="btn soft" data-skip="5">5s</button><button class="btn soft" data-skip="10">10s</button><button class="btn soft" data-skip="0">Start at: <span id="st">1</span></button></div>
+ <div class="bar"><span class="lab">Hide:</span><button class="btn soft" id="hide10">❓ Hide 10 mystery numbers</button><button class="btn soft" id="hideall">Hide all</button><button class="btn soft" id="showall">Show all</button><button class="btn red" id="reset">Reset</button></div>
+ <div class="grid" id="grid"></div>
+</div>
+<p class="foot"><span class="std">K.CC.A.1</span><span class="std">K.CC.A.2</span><span class="std">1.NBT.A.1</span><span class="std">2.NBT.A.2</span> Hidden numbers: tap one to reveal it. Nothing is saved. Free, no ads, no login. <a href="../teacher-kit.html">Teacher Kit</a></p>
+</main>
+<script>
+(function(){
+var size=100,tool='colour',col='#ffd23f',cells={},hid={},start=1;
+var COLS=['#ffd23f','#ff8c32','#ff7aa8','#6fd08c','#58b4ff','#b58cf0'];
+var g=document.getElementById('grid'),sws=document.getElementById('sws');
+COLS.forEach(function(c,i){var b=document.createElement('button');b.className='sw'+(i==0?' on':'');b.style.background=c;b.setAttribute('aria-label','colour '+(i+1));b.onclick=function(){col=c;tool='colour';sync();Array.prototype.forEach.call(sws.querySelectorAll('.sw'),function(x){x.classList.toggle('on',x===b)})};sws.appendChild(b)});
+function sync(){Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'),function(x){x.classList.toggle('on',x.dataset.tool===tool)})}
+function build(){g.innerHTML='';g.style.gridTemplateColumns='repeat(10,1fr)';
+ for(var i=1;i<=size;i++){(function(i){var b=document.createElement('button');b.className='cell';b.textContent=i;b.dataset.n=i;b.onclick=function(){tap(i)};g.appendChild(b)})(i)}
+ paint()}
+function paint(){Array.prototype.forEach.call(g.children,function(b){var i=+b.dataset.n,v=cells[i];b.className='cell';b.style.background='';
+ if(hid[i]){b.classList.add('hid')}else if(v==='cover'){b.classList.add('cover')}else if(v){b.style.background=v}})}
+function tap(i){if(hid[i]){hid[i]=false;paint();return}
+ if(tool==='cover'){cells[i]=cells[i]==='cover'?null:'cover'}else{cells[i]=cells[i]===col?null:col}paint()}
+Array.prototype.forEach.call(document.querySelectorAll('[data-size]'),function(b){b.onclick=function(){size=+b.dataset.size;Array.prototype.forEach.call(document.querySelectorAll('[data-size]'),function(x){x.classList.toggle('on',x===b)});cells={};hid={};build()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'),function(b){b.onclick=function(){tool=b.dataset.tool;sync()}});
+Array.prototype.forEach.call(document.querySelectorAll('[data-skip]'),function(b){b.onclick=function(){var k=+b.dataset.skip;
+ if(k===0){start=start===1?0:1;document.getElementById('st').textContent=start;return}
+ var all=true,list=[];for(var i=start===0?0:k;i<=size;i+=k){if(i>=1)list.push(i)}
+ list.forEach(function(i){if(cells[i]!==col)all=false});
+ list.forEach(function(i){cells[i]=all?null:col});paint()}});
+document.getElementById('hide10').onclick=function(){var pool=[];for(var i=1;i<=size;i++)if(!hid[i])pool.push(i);for(var k=0;k<10&&pool.length;k++){var j=Math.floor(Math.random()*pool.length);hid[pool.splice(j,1)[0]]=true}paint()};
+document.getElementById('hideall').onclick=function(){for(var i=1;i<=size;i++)hid[i]=true;paint()};
+document.getElementById('showall').onclick=function(){hid={};paint()};
+document.getElementById('reset').onclick=function(){cells={};hid={};paint()};
+build();
+})();
+</script></body></html>
