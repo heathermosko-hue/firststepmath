@@ -13,6 +13,7 @@ svg{width:100%;height:auto;display:block;background:#fff;border-radius:16px;touc
 <p class="crumb"><a href="index.html">← Online Math Tools</a></p>
 <h1>↔️ Interactive Number Line</h1>
 <p class="lead">Tap the line to put the green start dot on a number. Then hop forward to add or back to subtract.</p>
+<p><a class="btn soft" style="text-decoration:none;display:inline-flex;align-items:center" href="workspace.html#add=numberline">🧩 Add the number line to the Math Workspace</a></p>
 <div class="panel">
  <div class="bar"><span class="lab">Line:</span><button class="btn on" data-max="10">0-10</button><button class="btn" data-max="20">0-20</button><button class="btn" data-max="100">0-100</button></div>
  <div class="bar"><span class="lab">Hop size:</span><button class="btn on" data-h="1">1</button><button class="btn" data-h="2">2</button><button class="btn" data-h="3">3</button><button class="btn" data-h="5">5</button><button class="btn" data-h="10">10</button></div>
@@ -57,4 +58,4 @@ grp('[data-mode]','mode',function(v){mode=v});
 function syncHop(){Array.prototype.forEach.call(document.querySelectorAll('[data-h]'),function(x){x.classList.toggle('on',+x.dataset.h===hop)})}
 draw();
 })();
-</script><script src="../js/topics.js?v=8" defer></script></body></html>
+</script><script src="../js/topics.js?v=9" defer></script></body></html>
