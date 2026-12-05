@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Math Workspace: Dice, Counters, Tally Marks, Equations and Shapes on One Page | FirstStepMath</title>
-<meta name="description" content="A free blank math page for the smartboard, tablet or phone. Tap Add and drop dice, red and yellow counters, tally marks, an equation writer, shapes, ten frames, a number line, a 100 chart, base-ten blocks and a clock. Move, resize and combine them. No login, no ads.">
+<title>Free Math Workspace: Dice, Counters, Tally Marks, Equations, Shapes, Money and Fractions on One Page | FirstStepMath</title>
+<meta name="description" content="A free blank math page for the smartboard, tablet or phone. Tap Add and drop dice, red and yellow counters, tally marks, an equation writer, shapes, ten frames, a number line, a 100 chart, base-ten blocks, money, fraction circles, number bonds and a clock. Move, resize and combine them. No login, no ads.">
 <link rel="canonical" href="https://firststepmath.com/tools/workspace.html">
 <link rel="stylesheet" href="tools.css?v=3">
 <style>
@@ -93,6 +93,16 @@
 .clk{flex:1;min-height:0;width:100%;touch-action:none}
 .sr{position:absolute;left:-9999px}
 @media (max-width:640px){.b{font-size:.95rem;padding:6px 10px}.wslead{display:none}#board{height:calc(100vh - 185px);min-height:480px}}
+
+/* money, fraction, bond */
+.coin{border:3px solid #0f1e64;border-radius:50%;width:56px;height:56px;font-weight:700;font-size:1rem;color:#0f1e64;cursor:pointer;touch-action:manipulation;padding:0;font-family:inherit;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.coin.p1{background:#d9884a}.coin.p5,.coin.p10,.coin.p25{background:#dfe3ea}.coin.p100{background:#7fd49a;border-radius:10px;width:78px}
+.coin.sm{width:38px;height:38px;font-size:.78rem;box-shadow:none}.coin.p100.sm{width:56px}
+.tray{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow:auto;border:2px dashed #b9c9ee;border-radius:12px;padding:6px;background:#fffdf0}
+.bond{flex:1;min-height:0;position:relative}
+.bond svg{position:absolute;inset:0;width:100%;height:100%}
+.bond input{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:4px solid #0f1e64;text-align:center;font-size:calc(var(--bw)*.11px);font-weight:700;font-family:Andika,'Comic Sans MS',sans-serif;background:#fff;color:#0f1e64;padding:0;min-width:56px}
+.bond input.w{left:35%;top:2%}.bond input.a{left:8%;bottom:4%;background:#ffe9e9}.bond input.b{right:8%;bottom:4%;background:#e6f0ff}
 </style></head><body>
 <header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Teaching Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
 <main class="tw wide">
@@ -285,8 +295,40 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),tx=div('txt');tx.contentEditabl
  tx.oninput=function(){d.s=tx.innerText;k.commit()};tx.onpointerdown=function(e){e.stopPropagation()};
  return {up:function(){},vals:function(){return []}}}};
 
+
+T.money={t:'Money',i:'💰',w:400,h:420,mw:280,mh:280,init:function(d){d.c=[]},
+build:function(it,b,k){var d=it.d,ctl=div('ctl'),tr=div('tray'),inf=div('info');b.append(ctl,tr,inf);
+ [[1,'1¢'],[5,'5¢'],[10,'10¢'],[25,'25¢'],[100,'$1']].forEach(function(c){var x=D.createElement('button');x.type='button';x.className='coin p'+c[0];x.textContent=c[1];x.setAttribute('aria-label','add '+(c[0]==100?'one dollar':c[0]+' cents'));x.onclick=function(){k.snap();d.c.push(c[0]);up();k.commit()};ctl.appendChild(x)});
+ ctl.appendChild(btn('Clear','red',function(){k.snap();d.c=[];up();k.commit()}));
+ function fmt(n){return n>=100?'$'+(n/100).toFixed(2):n+'¢'}
+ function tot(){return d.c.reduce(function(a,c){return a+c},0)}
+ function up(){tr.innerHTML='';d.c.forEach(function(v,i){var x=D.createElement('button');x.type='button';x.className='coin sm p'+v;x.textContent=v==100?'$1':v+'¢';x.setAttribute('aria-label','take away '+x.textContent);x.onclick=function(){k.snap();d.c.splice(i,1);up();k.commit()};tr.appendChild(x)});
+  inf.innerHTML=d.c.length?'<b class="num">'+fmt(tot())+'</b> ('+tot()+' cents)':'Tap coins to add them. Tap a coin in the tray to take it away.'}
+ up();return {up:up,vals:function(){return d.c.length?[['💰',tot(),'cents']]:[]}}}};
+
+T.fraction={t:'Fractions',i:'🍕',w:300,h:360,mw:220,mh:290,init:function(d){d.n=4;d.s=[]},
+build:function(it,b,k){var d=it.d,ctl=div('ctl'),f=div('fld'),inf=div('info');b.append(ctl,f,inf);var bs=[];
+ [2,3,4,6,8].forEach(function(n){var x=btn(n,'',function(){k.snap();d.n=n;d.s=[];up();k.commit()},'split into '+n+' equal parts');bs.push([n,x]);ctl.appendChild(x)});
+ ctl.appendChild(btn('Clear','red',function(){k.snap();d.s=[];up();k.commit()}));
+ var NS='http://www.w3.org/2000/svg';
+ function up(){f.innerHTML='';var sv=D.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 100 100');sv.style.cssText='position:absolute;inset:0;width:100%;height:100%';sv.setAttribute('role','img');sv.setAttribute('aria-label',d.s.length+' of '+d.n+' parts shaded');
+  var n=d.n;for(var i=0;i<n;i++){var a0=-Math.PI/2+i*2*Math.PI/n,a1=-Math.PI/2+(i+1)*2*Math.PI/n,r=46,p=D.createElementNS(NS,'path');
+   p.setAttribute('d','M50 50 L'+(50+r*Math.cos(a0)).toFixed(2)+' '+(50+r*Math.sin(a0)).toFixed(2)+' A'+r+' '+r+' 0 0 1 '+(50+r*Math.cos(a1)).toFixed(2)+' '+(50+r*Math.sin(a1)).toFixed(2)+' Z');
+   p.setAttribute('fill',d.s.indexOf(i)>-1?'#ff8c32':'#fff');p.setAttribute('stroke','#0f1e64');p.setAttribute('stroke-width','2');p.style.cursor='pointer';
+   (function(i){p.addEventListener('click',function(){k.snap();var j=d.s.indexOf(i);if(j>-1)d.s.splice(j,1);else d.s.push(i);up();k.commit()})})(i);sv.appendChild(p)}
+  f.appendChild(sv);bs.forEach(function(x){x[1].classList.toggle('on',x[0]==d.n)});
+  inf.innerHTML='<b class="num">'+d.s.length+'/'+d.n+'</b> shaded'}
+ up();return {up:up,vals:function(){return d.s.length?[['🍕',d.s.length,'shaded parts']]:[]}}}};
+
+T.bond={t:'Number bond',i:'🫧',w:320,h:320,mw:230,mh:240,init:function(d){d.w='';d.a='';d.b=''},
+build:function(it,b,k){var d=it.d,f=div('bond'),inf=div('info');b.append(f,inf);
+ f.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="30" x2="23" y2="72" stroke="#0f1e64" stroke-width="2.5" vector-effect="non-scaling-stroke"/><line x1="50" y1="30" x2="77" y2="72" stroke="#0f1e64" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+ ['w','a','b'].forEach(function(n){var i=D.createElement('input');i.className=n+' num';i.type='text';i.maxLength=3;i.setAttribute('inputmode','numeric');i.setAttribute('aria-label',{w:'whole',a:'first part',b:'second part'}[n]);i.value=d[n];i.addEventListener('input',function(){i.value=i.value.replace(/[^0-9]/g,'');d[n]=i.value;chk();k.commit()});i.addEventListener('focus',function(){k.snap()});f.appendChild(i)});
+ function chk(){var w=d.w,a=d.a,bb=d.b;inf.textContent=(w!==''&&a!==''&&bb!=='')?(+a+ +bb==+w?'✔ '+a+' + '+bb+' = '+w:'✖ '+a+' + '+bb+' is not '+w):'Type the whole on top and the parts below.';inf.style.color=inf.textContent[0]=='✔'?'#14803f':inf.textContent[0]=='✖'?'#c01818':''}
+ chk();return {up:chk,vals:function(){return d.w!==''?[['🫧',+d.w,'bond whole']]:[]}}}};
+
 /* ---------- items ---------- */
-var ORDER=['dice','counters','tally','equation','shape','tenframe','numberline','hundred','baseten','clock','text'];
+var ORDER=['dice','counters','tally','equation','shape','tenframe','numberline','hundred','baseten','money','fraction','bond','clock','text'];
 function bw(){return board.clientWidth}function bh(){return board.clientHeight}
 function ctxK(){return {snap:snap,commit:commit,allVals:allVals}}
 function allVals(skipId){var out=[];items.forEach(function(it){if(it.id==skipId)return;var a=dom[it.id];if(!a||!a.api.vals)return;var v=a.api.vals(),n=items.filter(function(x){return x.type==it.type}).length>1?' '+(items.filter(function(x){return x.type==it.type}).indexOf(it)+1):'';v.forEach(function(x){out.push([x[0],x[1],x[2]+n])})});return out}
