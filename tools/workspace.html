@@ -130,6 +130,7 @@
 </div>
 <p class="foot"><span class="std">K.CC.A</span><span class="std">K.CC.B</span><span class="std">K.OA.A</span><span class="std">1.OA.C.6</span> Mix dice, counters, tally marks and equations on one page. Free. No login, no ads. Your page is saved only in this browser. Arrow keys move a tool when its top bar is selected; hold Shift to resize.</p>
 </main>
+<script src="balance.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -269,6 +270,10 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),tr=div('ctl'),gr=div('grid'),in
   var c=el.closest&&el.closest('.cell');norm();var a=d.c.split(''),i=c?+c.dataset.i:-1,v=col=='r'?'1':'2';if(i<0||a[i]!='0')i=a.indexOf('0');if(i<0)return false;a[i]=v;d.c=a.join('');up();return true};
  up();return {up:up,vals:function(){var r=(d.c.match(/1/g)||[]).length,y=(d.c.match(/2/g)||[]).length;return [['🔟',r+y,'ten frame total']]}}}};
 
+T.balance={t:'Balance scale',i:'<svg class="ic" viewBox="0 0 120 100" aria-hidden="true">'+'<path d="M42 94 L78 94 L72 86 L48 86Z" fill="#8a5a22" stroke="#4a2a10" stroke-width="3" stroke-linejoin="round"/><rect x="56" y="22" width="8" height="66" rx="3" fill="#b47a35" stroke="#4a2a10" stroke-width="2.5"/><g transform="rotate(-12 60 22)"><rect x="14" y="19" width="92" height="7" rx="3.5" fill="#d9a35c" stroke="#4a2a10" stroke-width="2.5"/></g><g><line x1="17" y1="28" x2="6" y2="52" stroke="#4a2a10" stroke-width="2"/><line x1="17" y1="28" x2="28" y2="52" stroke="#4a2a10" stroke-width="2"/><path d="M3 52 H31 Q29 59 17 60 Q5 59 3 52Z" fill="#d9a35c" stroke="#4a2a10" stroke-width="2.5"/><ellipse cx="17" cy="45" rx="9" ry="6" fill="#9aa5b8" stroke="#33405e" stroke-width="2"/><circle cx="10" cy="41" r="4" fill="#9aa5b8" stroke="#33405e" stroke-width="2"/></g><g><line x1="103" y1="16" x2="92" y2="38" stroke="#4a2a10" stroke-width="2"/><line x1="103" y1="16" x2="114" y2="38" stroke="#4a2a10" stroke-width="2"/><path d="M89 38 H117 Q115 45 103 46 Q91 45 89 38Z" fill="#d9a35c" stroke="#4a2a10" stroke-width="2.5"/><path d="M96 36 Q100 24 112 26 Q110 36 96 36Z" fill="#cfe6ff" stroke="#3b6ba8" stroke-width="2"/></g><circle cx="60" cy="22" r="6" fill="#ffd21f" stroke="#4a2a10" stroke-width="2.5"/>'+'</svg>',w:380,h:520,mw:270,mh:420,init:function(d){d.l=[];d.r=[]},
+build:function(it,b,k){var root=div('');root.style.cssText='flex:1;min-height:0;display:flex;flex-direction:column';b.appendChild(root);var d=it.d;
+ var api=FSMBalance.make(root,d,{snap:k.snap,commit:k.commit});return {up:api.up,fit:api.fit,vals:function(){return []}}}};
+
 T.hundred={t:'100 chart',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="2" fill="#fff" stroke="#0f1e64" stroke-width="2"/><g stroke="#0f1e64" stroke-width="1.2"><line x1="11.5" y1="3" x2="11.5" y2="29"/><line x1="20.5" y1="3" x2="20.5" y2="29"/><line x1="3" y1="11.5" x2="29" y2="11.5"/><line x1="3" y1="20.5" x2="29" y2="20.5"/></g><rect x="3" y="3" width="8.5" height="8.5" fill="#ffd21f"/><rect x="11.5" y="11.5" width="9" height="9" fill="#ffd21f"/></svg>',w:440,h:470,mw:280,mh:300,init:function(d){d.c=new Array(101).join('0')},
 build:function(it,b,k){var d=it.d,ctl=div('ctl'),gr=div('grid'),inf=div('info');b.append(ctl,gr,inf);gr.style.gridTemplate='repeat(10,1fr)/repeat(10,1fr)';gr.style.gap='2px';
  ctl.append(btn('Clear colours','red',function(){k.snap();d.c=new Array(101).join('0');up();k.commit()}));
@@ -357,7 +362,7 @@ build:function(it,b,k){var d=it.d,f=div('bond'),inf=div('info');b.append(f,inf);
  chk();return {up:chk,vals:function(){return d.w!==''?[['🫧',+d.w,'bond whole']]:[]}}}};
 
 /* ---------- items ---------- */
-var ORDER=['dice','counters','tally','equation','shape','tenframe','numberline','hundred','baseten','money','fraction','bond','clock','text'];
+var ORDER=['dice','counters','tally','equation','shape','tenframe','numberline','hundred','baseten','money','fraction','bond','balance','clock','text'];
 function bw(){return board.clientWidth}function bh(){return board.clientHeight}
 function ctxK(){return {snap:snap,commit:commit,allVals:allVals}}
 function allVals(skipId){var out=[];items.forEach(function(it){if(it.id==skipId)return;var a=dom[it.id];if(!a||!a.api.vals)return;var v=a.api.vals(),n=items.filter(function(x){return x.type==it.type}).length>1?' '+(items.filter(function(x){return x.type==it.type}).indexOf(it)+1):'';v.forEach(function(x){out.push([x[0],x[1],x[2]+n])})});return out}
@@ -439,4 +444,4 @@ var live=D.createElement('div');live.id='live';live.className='sr';live.setAttri
  undoS=[]})();
 window.FSMWS={add:add,items:function(){return items},state:state};
 })();
-</script><script src="../js/topics.js?v=9" defer></script></body></html>
+</script><script src="../js/topics.js?v=10" defer></script></body></html>
