@@ -35,9 +35,9 @@ feather:'<path d="M18 88 Q4 40 56 12 Q92 2 92 12 Q94 56 40 78 Q28 82 18 88Z" fil
 function artSvg(k,size){return '<svg xmlns="'+NS+'" viewBox="0 0 100 100" width="'+size+'" height="'+size+'" aria-hidden="true">'+ART[k]+'</svg>'}
 /* real pictures, if present */
 var ok={},subs=[];
-ITEMS.forEach(function(i){var im=new Image();im.onload=function(){ok[i.k]=true;subs.forEach(function(f){f()})};im.src='item-'+i.k+'.png?v=1'});
-function picHtml(k,size){return ok[k]?'<img src="item-'+k+'.png?v=1" width="'+size+'" height="'+size+'" alt="" draggable="false" style="object-fit:contain;display:block;pointer-events:none">':artSvg(k,size)}
-function picSvg(k,x,y,size){return ok[k]?'<image href="item-'+k+'.png?v=1" x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" preserveAspectRatio="xMidYMid meet"/>':'<g transform="translate('+x+','+y+') scale('+(size/100)+')">'+ART[k]+'</g>'}
+ITEMS.forEach(function(i){var im=new Image();im.onload=function(){ok[i.k]=true;subs.forEach(function(f){f()})};im.src='item-'+i.k+'.png?v=2'});
+function picHtml(k,size){return ok[k]?'<img src="item-'+k+'.png?v=2" width="'+size+'" height="'+size+'" alt="" draggable="false" style="object-fit:contain;display:block;pointer-events:none">':artSvg(k,size)}
+function picSvg(k,x,y,size){return ok[k]?'<image href="item-'+k+'.png?v=2" x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" preserveAspectRatio="xMidYMid meet"/>':'<g transform="translate('+x+','+y+') scale('+(size/100)+')">'+ART[k]+'</g>'}
 
 function gcd(a,b){return b?gcd(b,a%b):a}
 function ratio(x,y){var l=BY[x].w*BY[y].w/gcd(BY[x].w,BY[y].w);return [l/BY[x].w,l/BY[y].w]}
