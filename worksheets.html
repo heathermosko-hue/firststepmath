@@ -1076,12 +1076,7 @@ ${fonts}
 <body>
 <div class="print-hint">Open in browser · Press <strong>Ctrl+P</strong> (or ⌘+P on Mac) to print or save as PDF</div>
 ${buildWS(key)}
-<script>document.addEventListener('click',function(ev){if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;var a=ev.target.closest&&ev.target.closest('a[href]');if(!a||a.hasAttribute('download'))return;var u;try{u=new URL(a.href,location.href);}catch(e){return;}var m=u.pathname.match(/\/(pdf\/[A-Za-z0-9._-]+\.pdf)$/);if(u.origin!==location.origin||!m)return;ev.preventDefault();location.href='view.html?f='+m[1]+'&p='+(location.pathname.split('/').pop()||'index.html');},true);</script>
-<style>.backbar{max-width:1100px;margin:0 auto;padding:8px 16px 0}.backbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid #e3e7ef;background:#fff;color:#164f95;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer}.backbtn:hover{border-color:#4A90E2;background:#eef5ff}</style>
-<script>(function(){var h=document.querySelector('header');if(!h)return;var a=document.createElement('a');a.className='backbtn';a.href='index.html';a.textContent='← Back';
-a.addEventListener('click',function(ev){var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var same=false;try{var u=new URL(document.referrer);same=u.origin===location.origin&&u.pathname!==location.pathname;}catch(e){}if(same&&history.length>1&&nav.type!=='reload'){ev.preventDefault();history.back();}});
-var d=document.createElement('div');d.className='backbar';d.appendChild(a);h.insertAdjacentElement('afterend',d);})();</script>
-<script src="js/topics.js?v=10" defer></script></body>
+</body>
 </html>`;
     }
 
@@ -1142,5 +1137,48 @@ var d=document.createElement('div');d.className='backbar';d.appendChild(a);h.ins
     </div>
   </footer>
 
+<script>document.addEventListener('click',function(ev){if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;var a=ev.target.closest&&ev.target.closest('a[href]');if(!a||a.hasAttribute('download'))return;var u;try{u=new URL(a.href,location.href);}catch(e){return;}var m=u.pathname.match(/\/(pdf\/[A-Za-z0-9._-]+\.pdf)$/);if(u.origin!==location.origin||!m)return;ev.preventDefault();location.href='view.html?f='+m[1]+'&p='+(location.pathname.split('/').pop()||'index.html');},true);</script>
+<style>.backbar{max-width:1100px;margin:0 auto;padding:8px 16px 0}.backbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:2px solid #e3e7ef;background:#fff;color:#164f95;font:800 16px Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer}.backbtn:hover{border-color:#4A90E2;background:#eef5ff}</style>
+<script>(function(){var h=document.querySelector('header');if(!h)return;var a=document.createElement('a');a.className='backbtn';a.href='index.html';a.textContent='← Back';
+a.addEventListener('click',function(ev){var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var same=false;try{var u=new URL(document.referrer);same=u.origin===location.origin&&u.pathname!==location.pathname;}catch(e){}if(same&&history.length>1&&nav.type!=='reload'){ev.preventDefault();history.back();}});
+var d=document.createElement('div');d.className='backbar';d.appendChild(a);h.insertAdjacentElement('afterend',d);})();</script>
+<script src="js/topics.js?v=11" defer></script>
+<!--WSNAV-->
+<style id="wsnav-css">html{scrollbar-width:auto;scrollbar-color:#1f6fd1 #dbe7fa}::-webkit-scrollbar{width:16px;height:14px}::-webkit-scrollbar-track{background:#dbe7fa}::-webkit-scrollbar-thumb{background:#1f6fd1;border-radius:10px;border:3px solid #dbe7fa}
+.wsnav,.wsnav *,#wstop{font-family:"Comic Sans MS","Comic Sans","Edu NSW ACT Foundation",sans-serif}
+.wsnav{position:sticky;top:var(--hh,80px);z-index:90;background:#fff;border:3px solid #cfe0f7;border-radius:18px;padding:10px 12px;margin:0 0 16px;box-shadow:0 4px 12px rgba(15,30,100,.1)}
+.wsnav .wn-s{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wsnav label{font-weight:800;font-size:18px;color:#0f1e64}
+.wsnav input{flex:1 1 240px;min-height:52px;font-size:20px;padding:8px 14px;border:3px solid #1f6fd1;border-radius:14px;font-family:inherit}
+.wsnav button{min-height:52px;padding:0 18px;font-size:18px;font-weight:800;border:3px solid #1f6fd1;background:#fff;color:#1f6fd1;border-radius:14px;cursor:pointer;font-family:inherit}
+.wsnav .wn-c{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;padding:10px 2px 4px;scrollbar-width:auto}
+.wsnav .wn-c a{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:3px solid #cfe0f7;border-radius:999px;text-decoration:none;font-weight:800;font-size:17px;color:#1d2433;background:#fff}
+.wsnav .wn-c a.on{background:#1f6fd1;border-color:#1f6fd1;color:#fff}
+#wnstat{font-size:17px;color:#3a4560;margin-top:6px;min-height:1.2em}
+#wstop{position:fixed;right:14px;bottom:18px;z-index:95;min-height:56px;min-width:56px;padding:0 16px;border-radius:999px;border:3px solid #fff;background:#1f6fd1;color:#fff;font-weight:800;font-size:18px;cursor:pointer;display:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media (max-width:640px){.wsnav{padding:8px}.wsnav label{position:absolute;left:-9999px}.wsnav input{flex:1 1 0;min-width:0;min-height:48px;font-size:18px}.wsnav button{min-height:48px;padding:0 12px}.wsnav .wn-c{padding-top:8px}#wnstat{font-size:15px;margin-top:2px}}</style>
+<script>(function(){var main=document.querySelector('.ws-main');if(!main)return;
+var secs=[],titles=[].slice.call(main.querySelectorAll('.ws-grade-title'));
+function chipName(t){t=t.replace(/Ages.*$/,'').replace(/^[^A-Za-z0-9]+/,'').trim();if(/^Number Reference/.test(t))return 'Number Reference';if(/^New Kindergarten/.test(t))return 'New Kindergarten';return t.replace(/ Worksheets| Printables/,'')}
+titles.forEach(function(t,i){var box=t.nextElementSibling;t.id='wsec'+i;var items=[].slice.call(box.querySelectorAll('.ws-card'));if(!items.length)items=[].slice.call(box.querySelectorAll('a'));secs.push({t:t,box:box,items:items,name:chipName(t.textContent)})});
+var total=secs.reduce(function(n,s){return n+s.items.length},0);
+var bar=document.createElement('div');bar.className='wsnav';bar.setAttribute('role','search');
+bar.innerHTML='<div class="wn-s"><label for="wnq">Find a worksheet:</label><input id="wnq" type="search" autocomplete="off" placeholder="Try: counting, shapes, add, money" aria-label="Find a worksheet by topic or name"><button type="button" id="wnx" aria-label="Clear search">Clear</button></div><div class="wn-c" id="wnc" aria-label="Jump to a section"></div><div id="wnstat" aria-live="polite"></div>';
+main.insertBefore(bar,main.firstChild);
+var chips=bar.querySelector('#wnc'),stat=bar.querySelector('#wnstat'),q=bar.querySelector('#wnq');
+var hdr=document.querySelector('.header');function hh(){return hdr?hdr.offsetHeight:0}
+function setHH(){document.documentElement.style.setProperty('--hh',hh()+'px')}setHH();addEventListener('resize',setHH);
+secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.t.id;a.textContent=s.name;a.onclick=function(e){e.preventDefault();scrollTo({top:s.t.getBoundingClientRect().top+scrollY-hh()-bar.offsetHeight-12,behavior:'smooth'})};s.a=a;chips.appendChild(a)});
+function mark(){var cur=-1,lim=hh()+bar.offsetHeight+30;secs.forEach(function(s,i){if(s.t.style.display!=='none'&&s.t.getBoundingClientRect().top<=lim)cur=i});secs.forEach(function(s,i){s.a.classList.toggle('on',i===cur);if(i===cur&&chips.scrollWidth>chips.clientWidth)chips.scrollLeft=Math.max(0,s.a.offsetLeft-40)})}
+var top=document.createElement('button');top.id='wstop';top.type='button';top.textContent='↑ Top';top.onclick=function(){scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
+addEventListener('scroll',function(){top.style.display=scrollY>500?'block':'none';mark()},{passive:true});mark();
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+secs.forEach(function(s){s.items.forEach(function(it){it._t=norm(it.textContent+' '+s.name+' '+(it.getAttribute('href')||'').replace(/[-_.\/]/g,' '))})});
+function run(){var v=norm(q.value),ts=v?v.split(' '):[],n=0;
+ secs.forEach(function(s){var any=false;s.items.forEach(function(it){var ok=ts.every(function(w){return it._t.indexOf(w)>-1});it.style.display=ok?'':'none';if(ok){any=true;n++}});s.t.style.display=any?'':'none';s.box.style.display=any?'':'none'});
+ chips.style.display=ts.length?'none':'';stat.textContent=ts.length?(n+' worksheet'+(n==1?'':'s')+' found'+(n?'':'. Try a shorter word.')):total+' worksheets. Pick a section or search.';mark()}
+q.addEventListener('input',run);bar.querySelector('#wnx').onclick=function(){q.value='';run();q.focus()};run();
+window.WSNAV={total:total,sections:secs.length};
+})();</script>
+<!--/WSNAV-->
 </body>
 </html>
