@@ -1177,6 +1177,7 @@ function run(){var v=norm(q.value),ts=v?v.split(' '):[],n=0;
  secs.forEach(function(s){var any=false;s.items.forEach(function(it){var ok=ts.every(function(w){return it._t.indexOf(w)>-1});it.style.display=ok?'':'none';if(ok){any=true;n++}});s.t.style.display=any?'':'none';s.box.style.display=any?'':'none'});
  chips.style.display=ts.length?'none':'';stat.textContent=ts.length?(n+' worksheet'+(n==1?'':'s')+' found'+(n?'':'. Try a shorter word.')):total+' worksheets. Pick a section or search.';mark()}
 q.addEventListener('input',run);bar.querySelector('#wnx').onclick=function(){q.value='';run();q.focus()};run();
+var hm=location.hash.match(/^#(find|sec)=([^&]+)/);if(hm){var hv=decodeURIComponent(hm[2]);setTimeout(function(){if(hm[1]=='find'){q.value=hv;run();scrollTo({top:bar.getBoundingClientRect().top+scrollY-hh()-10})}else if(secs[+hv]){scrollTo({top:secs[+hv].t.getBoundingClientRect().top+scrollY-hh()-bar.offsetHeight-12})}},60)}
 window.WSNAV={total:total,sections:secs.length};
 })();</script>
 <!--/WSNAV-->
