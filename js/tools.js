@@ -182,12 +182,12 @@ window.Tools = (function () {
       const marked = nl.marks.has(i);
       if (marked) {
         ticks += `<circle cx="${x}" cy="${lineY}" r="12" fill="#FF6B35" style="cursor:pointer" onclick="Tools.nlToggle(${i})"/>`;
-        ticks += `<text x="${x}" y="${lineY+4.5}" text-anchor="middle" font-size="9" fill="white" font-family="Nunito" font-weight="800" pointer-events="none">${i}</text>`;
+        ticks += `<text x="${x}" y="${lineY+4.5}" text-anchor="middle" font-size="9" fill="white" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="800" pointer-events="none">${i}</text>`;
       } else {
         const fs = nl.max <= 20 ? 10 : 9;
         ticks += `<line x1="${x}" y1="${lineY-7}" x2="${x}" y2="${lineY+7}" stroke="#888" stroke-width="1.5"/>`;
         ticks += `<rect x="${x-11}" y="${lineY-14}" width="22" height="30" fill="transparent" style="cursor:pointer" onclick="Tools.nlToggle(${i})"/>`;
-        ticks += `<text x="${x}" y="${lineY+22}" text-anchor="middle" font-size="${fs}" fill="#444" font-family="Nunito" style="cursor:pointer;user-select:none">${i}</text>`;
+        ticks += `<text x="${x}" y="${lineY+22}" text-anchor="middle" font-size="${fs}" fill="#444" font-family="Comic Sans MS,Comic Neue,sans-serif" style="cursor:pointer;user-select:none">${i}</text>`;
       }
     }
 
@@ -359,7 +359,7 @@ window.Tools = (function () {
     let nums = '', ticks = '';
     for (let i = 1; i <= 12; i++) {
       const a = toRad((i / 12) * 360 - 90);
-      nums += `<text x="${cx + 66*Math.cos(a)}" y="${cy + 66*Math.sin(a) + 5}" text-anchor="middle" font-size="12" font-family="Fredoka One,sans-serif" fill="#1a1a2e">${i}</text>`;
+      nums += `<text x="${cx + 66*Math.cos(a)}" y="${cy + 66*Math.sin(a) + 5}" text-anchor="middle" font-size="12" font-family="Comic Sans MS,Comic Neue,sans-serif" fill="#1a1a2e">${i}</text>`;
     }
     for (let i = 0; i < 60; i++) {
       const a = toRad((i / 60) * 360 - 90);

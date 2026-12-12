@@ -43,7 +43,7 @@
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:none}
 .ctl .b{min-height:44px;min-width:44px;padding:4px 10px;font-size:1rem}
 .ctl{flex:none}
-.num{font-family:Andika,'Comic Sans MS','Comic Sans',Chalkboard SE,sans-serif;font-weight:700}
+.num{font-family:'Comic Sans MS','Comic Neue',sans-serif;font-weight:700}
 .info{flex:none;text-align:center;font-weight:700;font-size:1.1rem;min-height:1.4em}
 .info b{font-size:1.5rem}
 .fld{flex:1;min-height:0;position:relative}
@@ -67,7 +67,7 @@
 /* equation */
 .eq{width:100%;flex:none;font-size:clamp(1.8rem,calc(var(--bw)*.075px),3.2rem);text-align:center;border:3px solid #0f1e64;border-radius:14px;padding:6px;min-height:64px;background:#fffdf0;color:#0f1e64}
 .pad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:1;min-height:0}
-.pad .b{min-height:44px;min-width:0;padding:2px;font-size:1.4rem;font-family:Andika,'Comic Sans MS',sans-serif}
+.pad .b{min-height:44px;min-width:0;padding:2px;font-size:1.4rem;font-family:'Comic Sans MS','Comic Neue',sans-serif}
 .pad .b.op{background:#ffd23f}.pad .b.eqb{background:#1c9a5b;color:#fff}.pad .b.del{background:#ffd0d0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:none;font-size:.95rem}
 .chips .b{min-height:40px;padding:2px 10px;background:#eaf2ff}
@@ -80,10 +80,10 @@
 .shbar .sw{width:36px;height:36px;border-width:3px}
 /* grids */
 .grid{display:grid;gap:3px;flex:1;min-height:0}
-.cell{border:2px solid #0f1e64;border-radius:8px;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;font-family:Andika,'Comic Sans MS',sans-serif;font-weight:700;color:#0f1e64;min-width:0;min-height:0}
+.cell{border:2px solid #0f1e64;border-radius:8px;background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;font-family:'Comic Sans MS','Comic Neue',sans-serif;font-weight:700;color:#0f1e64;min-width:0;min-height:0}
 .dot{aspect-ratio:1/1;height:78%;max-width:78%;border-radius:50%;border:2px solid #0f1e64;display:block}
 .nl{display:grid;flex:1;min-height:0;align-items:stretch;position:relative}
-.nlc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;font-family:Andika,'Comic Sans MS',sans-serif;font-weight:700;color:#0f1e64;min-width:0}
+.nlc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;font-family:'Comic Sans MS','Comic Neue',sans-serif;font-weight:700;color:#0f1e64;min-width:0}
 .nlc .tick{width:4px;height:26px;background:#0f1e64;margin:4px 0}
 .nlc .bead{width:80%;max-width:34px;aspect-ratio:1;border-radius:50%;background:#e12323;border:3px solid #0f1e64;visibility:hidden;margin-bottom:2px}
 .nlc.m .bead{visibility:visible}
@@ -107,9 +107,9 @@
 .tray{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;overflow:auto;border:2px dashed #b9c9ee;border-radius:12px;padding:6px;background:#fffdf0}
 .bond{flex:1;min-height:0;position:relative}
 .bond svg{position:absolute;inset:0;width:100%;height:100%}
-.bond input{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:4px solid #0f1e64;text-align:center;font-size:calc(var(--bw)*.11px);font-weight:700;font-family:Andika,'Comic Sans MS',sans-serif;background:#fff;color:#0f1e64;padding:0;min-width:56px}
+.bond input{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:4px solid #0f1e64;text-align:center;font-size:calc(var(--bw)*.11px);font-weight:700;font-family:'Comic Sans MS','Comic Neue',sans-serif;background:#fff;color:#0f1e64;padding:0;min-width:56px}
 .bond input.w{left:35%;top:2%}.bond input.a{left:8%;bottom:4%;background:#ffe9e9}.bond input.b{right:8%;bottom:4%;background:#e6f0ff}
-</style><style>.tool-close{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;margin:6px 0;border:3px solid #0f1e64;border-radius:14px;background:#ff6b35;color:#fff!important;font:700 1.05rem "Comic Sans MS","Comic Sans",Chalkboard SE,sans-serif;text-decoration:none;box-shadow:0 3px 0 #0f1e64;touch-action:manipulation}.tool-close:hover{background:#e5541f}</style></head><body>
+</style><style>.tool-close{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;margin:6px 0;border:3px solid #0f1e64;border-radius:14px;background:#ff6b35;color:#fff!important;font:700 1.05rem 'Comic Sans MS','Comic Neue',sans-serif;text-decoration:none;box-shadow:0 3px 0 #0f1e64;touch-action:manipulation}.tool-close:hover{background:#e5541f}</style><style>@font-face{font-family:'Comic Neue';font-style:normal;font-weight:400;font-display:swap;src:url(../css/fonts/comic-neue-400.woff2) format('woff2')}@font-face{font-family:'Comic Neue';font-style:normal;font-weight:700;font-display:swap;src:url(../css/fonts/comic-neue-700.woff2) format('woff2')}</style></head><body>
 <header class="hd"><a class="logo" href="../index.html"><img src="../img/fsm-logo.png" alt="FirstStepMath"></a><nav><a href="index.html">🧮 Teaching Tools</a><a href="../teacher-kit.html">🧰 Teacher Kit</a></nav></header>
 <main class="tw wide">
 <p class="crumb"><a class="tool-close" href="index.html">&#10006; Close &middot; Back to tools</a></p>
@@ -324,14 +324,14 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),wrap=div('fld'),inf=div('info')
  mkface();
  up();return {up:up,vals:function(){return []}}}};
 
-T.text={t:'Text box',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="24" text-anchor="middle" font-family="Comic Sans MS,Andika,sans-serif" font-weight="700" font-size="22" fill="#0f1e64">Aa</text></svg>',w:280,h:190,mw:160,mh:130,init:function(d){d.s='Type here';d.f=28},
+T.text={t:'Text box',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="24" text-anchor="middle" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="700" font-size="22" fill="#0f1e64">Aa</text></svg>',w:280,h:190,mw:160,mh:130,init:function(d){d.s='Type here';d.f=28},
 build:function(it,b,k){var d=it.d,ctl=div('ctl'),tx=div('txt');tx.contentEditable='true';tx.setAttribute('role','textbox');tx.setAttribute('aria-label','Text box');tx.setAttribute('aria-multiline','true');tx.textContent=d.s;tx.style.setProperty('--fs',d.f+'px');b.append(tx,ctl);
  ctl.append(btn('A−','',function(){k.snap();d.f=cl(d.f-4,14,120);tx.style.setProperty('--fs',d.f+'px');k.commit()},'Smaller text'),btn('A+','',function(){k.snap();d.f=cl(d.f+4,14,120);tx.style.setProperty('--fs',d.f+'px');k.commit()},'Bigger text'));
  tx.oninput=function(){d.s=tx.innerText;k.commit()};tx.onpointerdown=function(e){e.stopPropagation()};
  return {up:function(){},vals:function(){return []}}}};
 
 
-T.money={t:'Money',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#d9d9de" stroke="#0f1e64" stroke-width="2.2"/><text x="16" y="21.5" text-anchor="middle" font-family="Comic Sans MS,Andika,sans-serif" font-weight="700" font-size="15" fill="#0f1e64">¢</text></svg>',w:400,h:420,mw:280,mh:280,init:function(d){d.c=[]},
+T.money={t:'Money',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="#d9d9de" stroke="#0f1e64" stroke-width="2.2"/><text x="16" y="21.5" text-anchor="middle" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="700" font-size="15" fill="#0f1e64">¢</text></svg>',w:400,h:420,mw:280,mh:280,init:function(d){d.c=[]},
 build:function(it,b,k){var d=it.d,ctl=div('ctl'),tr=div('tray'),inf=div('info');b.append(ctl,tr,inf);
  [[1,'1¢'],[5,'5¢'],[10,'10¢'],[25,'25¢'],[100,'$1']].forEach(function(c){var x=D.createElement('button');x.type='button';x.className='coin p'+c[0];x.textContent=c[1];x.setAttribute('aria-label','add '+(c[0]==100?'one dollar':c[0]+' cents'));x.onclick=function(){k.snap();d.c.push(c[0]);up();k.commit()};ctl.appendChild(x)});
  ctl.appendChild(btn('Clear','red',function(){k.snap();d.c=[];up();k.commit()}));

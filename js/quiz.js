@@ -97,9 +97,9 @@ function renderNumberLine(min, max, mark) {
     svg += `<line x1="${x}" y1="${lineY-7}" x2="${x}" y2="${lineY+7}" stroke="${isMark?'#FF6B35':'#333'}" stroke-width="${isMark?3:1.5}"/>`;
     if (isMark) {
       svg += `<circle cx="${x}" cy="${lineY}" r="13" fill="#FF6B35"/>`;
-      svg += `<text x="${x}" y="${lineY+5}" text-anchor="middle" font-size="12" fill="white" font-family="Fredoka One,sans-serif">${n}</text>`;
+      svg += `<text x="${x}" y="${lineY+5}" text-anchor="middle" font-size="12" fill="white" font-family="Comic Sans MS,Comic Neue,sans-serif">${n}</text>`;
     } else {
-      svg += `<text x="${x}" y="${lineY+21}" text-anchor="middle" font-size="11" fill="#333" font-family="Nunito,sans-serif">${n}</text>`;
+      svg += `<text x="${x}" y="${lineY+21}" text-anchor="middle" font-size="11" fill="#333" font-family="Comic Sans MS,Comic Neue,sans-serif">${n}</text>`;
     }
   }
   svg += '</svg></div>';
@@ -117,7 +117,7 @@ function renderNumberLineCompare(min, max, a, b) {
     const x = mx + i * stepW;
     const n = min + i;
     svg += `<line x1="${x}" y1="${lineY-6}" x2="${x}" y2="${lineY+6}" stroke="#333" stroke-width="1.5"/>`;
-    svg += `<text x="${x}" y="${lineY+21}" text-anchor="middle" font-size="11" fill="#333" font-family="Nunito,sans-serif">${n}</text>`;
+    svg += `<text x="${x}" y="${lineY+21}" text-anchor="middle" font-size="11" fill="#333" font-family="Comic Sans MS,Comic Neue,sans-serif">${n}</text>`;
     if (n === a) svg += `<circle cx="${x}" cy="${lineY}" r="11" fill="#FF6B35" stroke="#fff" stroke-width="2"/>`;
     if (n === b) svg += `<circle cx="${x}" cy="${lineY}" r="11" fill="#4ECDC4" stroke="#fff" stroke-width="2"/>`;
   }
@@ -137,21 +137,21 @@ function renderNumberLineAdd(min, max, start, jump) {
     const n = min + i;
     const isStart = n === start, isEnd = n === start + jump;
     svg += `<line x1="${x}" y1="${lineY-6}" x2="${x}" y2="${lineY+6}" stroke="#333" stroke-width="1.5"/>`;
-    svg += `<text x="${x}" y="${lineY+20}" text-anchor="middle" font-size="11" fill="#333" font-family="Nunito,sans-serif">${n}</text>`;
+    svg += `<text x="${x}" y="${lineY+20}" text-anchor="middle" font-size="11" fill="#333" font-family="Comic Sans MS,Comic Neue,sans-serif">${n}</text>`;
     if (isStart) {
       svg += `<circle cx="${x}" cy="${lineY}" r="11" fill="#4ECDC4"/>`;
-      svg += `<text x="${x}" y="${lineY+4}" text-anchor="middle" font-size="10" fill="white" font-family="Nunito" font-weight="bold">${n}</text>`;
+      svg += `<text x="${x}" y="${lineY+4}" text-anchor="middle" font-size="10" fill="white" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="bold">${n}</text>`;
     }
     if (isEnd) {
       svg += `<circle cx="${x}" cy="${lineY}" r="11" fill="#FF6B35"/>`;
-      svg += `<text x="${x}" y="${lineY+4}" text-anchor="middle" font-size="10" fill="white" font-family="Nunito" font-weight="bold">${n}</text>`;
+      svg += `<text x="${x}" y="${lineY+4}" text-anchor="middle" font-size="10" fill="white" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="bold">${n}</text>`;
     }
   }
   const x1 = mx + (start - min) * stepW;
   const x2 = mx + (start + jump - min) * stepW;
   const midX = (x1 + x2) / 2;
   svg += `<path d="M${x1},${lineY-12} Q${midX},${lineY-50} ${x2},${lineY-12}" fill="none" stroke="#FF6B35" stroke-width="2.5" stroke-dasharray="5"/>`;
-  svg += `<text x="${midX}" y="${lineY-52}" text-anchor="middle" font-size="12" fill="#FF6B35" font-family="Fredoka One" font-weight="bold">+${jump}</text>`;
+  svg += `<text x="${midX}" y="${lineY-52}" text-anchor="middle" font-size="12" fill="#FF6B35" font-family="Comic Sans MS,Comic Neue,sans-serif" font-weight="bold">+${jump}</text>`;
   svg += '</svg></div>';
   return svg;
 }
@@ -205,7 +205,7 @@ function renderCompare(compType, items) {
     var fs = isLarge ? '4.2rem' : '2rem';
     return '<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:80px">'
          + '<span style="font-size:' + fs + ';line-height:1;display:block">' + item.emoji + '</span>'
-         + '<span style="font-size:0.85rem;font-family:\'Fredoka One\',sans-serif;color:#333;text-align:center">' + item.label + '</span>'
+         + '<span style="font-size:0.85rem;font-family:\'Comic Sans MS\',\'Comic Neue\',sans-serif;color:#333;text-align:center">' + item.label + '</span>'
          + '</div>';
   }).join('');
   return '<div style="display:flex;align-items:flex-end;justify-content:center;gap:32px;padding:18px 12px 10px;background:#f5f7ff;border-radius:16px;border:2px solid #dde3ff">' + cells + '</div>';
@@ -800,7 +800,7 @@ function showFeedback(isCorrect, correct) {
     speakText(pick[0].replace(/[^\w\s!]/g, ''));
   } else {
     emoji.textContent = '🤔';
-    msg.innerHTML = `${WRONG_MSG[Math.floor(Math.random() * WRONG_MSG.length)]}<br><span style="font-size:0.9rem;color:#555;font-family:'Nunito',sans-serif">The answer is <strong>${correct}</strong></span>`;
+    msg.innerHTML = `${WRONG_MSG[Math.floor(Math.random() * WRONG_MSG.length)]}<br><span style="font-size:0.9rem;color:#555;font-family:'Comic Sans MS','Comic Neue',sans-serif">The answer is <strong>${correct}</strong></span>`;
     overlay.style.background = 'rgba(100,0,0,0.25)';
     speakText(['The answer is', String(correct)]);
   }
