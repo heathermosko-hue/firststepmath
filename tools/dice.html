@@ -8,7 +8,7 @@
 .stage{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vw,34px);padding:22px 8px;min-height:240px;align-items:center}
 .die{--s:clamp(110px,24vw,190px);width:var(--s);height:var(--s);background:#fff;border:6px solid #0f1e64;border-radius:26px;box-shadow:0 8px 0 #0f1e64;position:relative;display:grid;place-items:center}
 .die.six{grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));padding:calc(var(--s)*.11);place-items:center}
-.pip{width:80%;height:80%;border-radius:50%;background:#e12323;border:3px solid #0f1e64;place-self:center}
+.pip{position:absolute;transform:translate(-50%,-50%);width:calc(var(--s)*.19);height:calc(var(--s)*.19);border-radius:50%;background:#e12323;border:3px solid #0f1e64;box-sizing:border-box}
 .die .num{font-size:clamp(3rem,13vw,5.5rem);font-weight:700;color:#e12323}
 .die.d10{border-radius:50% 50% 38% 38%/38% 38% 50% 50%;background:#ffd23f}
 .die.d12{border-radius:42%;background:#9be7a8}
@@ -50,7 +50,7 @@ var n=2,t=6,rolling=false,total=0,count=0,hist=[],sound=false,ac=null;
 var stage=document.getElementById('stage');
 var PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
 function face(v){var d=document.createElement('div');d.className='die '+(t==6?'six':'d'+t);
- if(t==6){for(var i=1;i<=9;i++){if(PIPS[v].indexOf(i)>-1){var p=document.createElement('div');p.className='pip';p.style.gridArea=Math.ceil(i/3)+'/'+(((i-1)%3)+1);d.appendChild(p)}}d.setAttribute('aria-label',v+' dots')}
+ if(t==6){for(var i=1;i<=9;i++){if(PIPS[v].indexOf(i)>-1){var p=document.createElement('div');p.className='pip';p.style.top=[24,50,76][Math.floor((i-1)/3)]+'%';p.style.left=[24,50,76][(i-1)%3]+'%';d.appendChild(p)}}d.setAttribute('aria-label',v+' dots')}
  else{var s=document.createElement('span');s.className='num';s.textContent=v;d.appendChild(s);d.setAttribute('aria-label',String(v))}
  return d}
 var vals=[];

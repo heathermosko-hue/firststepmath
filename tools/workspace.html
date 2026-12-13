@@ -51,7 +51,7 @@
 .dstage{flex:1;min-height:60px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
 .die{width:var(--ds,90px);height:var(--ds,90px);background:linear-gradient(145deg,#fff,#f1f1f4);border:3px solid #cfd2dc;border-radius:22%;box-shadow:0 8px 14px rgba(15,30,100,.28),inset 0 -4px 0 rgba(0,0,0,.06);display:grid;place-items:center;position:relative;flex:none}
 .die.six{grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));padding:11%}
-.pip{width:calc(var(--ds,90px)*.22);height:calc(var(--ds,90px)*.22);min-width:6px;min-height:6px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4f7a,#171b3d 70%);place-self:center;box-shadow:inset 0 -2px 2px rgba(0,0,0,.4)}
+.pip{position:absolute;transform:translate(-50%,-50%);width:calc(var(--ds,90px)*.19);height:calc(var(--ds,90px)*.19);min-width:6px;min-height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4f7a,#171b3d 70%);place-self:center;box-shadow:inset 0 -2px 2px rgba(0,0,0,.4)}
 .die .dn{font-size:calc(var(--ds,90px)*.6);color:#171b3d}
 .ic{width:1.45em;height:1.45em;vertical-align:-.3em;flex:none}
 .die.shake{animation:sh .12s infinite}
@@ -170,7 +170,7 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),st=div('dstage'),inf=div('info'
  var PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]},busy=false;
  function face(v,sh){var e=div('die'+(d.m=='dots'?' six':'')+(sh?' shake':''));e.style.setProperty('--n',d.n);
   if(!v){e.innerHTML='<span class="dn num" style="color:#9db8ee">?</span>';e.setAttribute('aria-label','not rolled');return e}
-  if(d.m=='dots'){PIPS[v].forEach(function(p){var q=div('pip');q.style.gridArea=Math.ceil(p/3)+'/'+(((p-1)%3)+1);e.appendChild(q)});e.setAttribute('aria-label',v+' dots')}
+  if(d.m=='dots'){PIPS[v].forEach(function(p){var q=div('pip');q.style.top=[24,50,76][Math.floor((p-1)/3)]+'%';q.style.left=[24,50,76][(p-1)%3]+'%';e.appendChild(q)});e.setAttribute('aria-label',v+' dots')}
   else{e.innerHTML='<span class="dn num">'+v+'</span>';e.setAttribute('aria-label',String(v))}return e}
  function up(vals,sh){vals=vals||d.v;fit();st.innerHTML='';vals.forEach(function(v){st.appendChild(face(v,sh))});
   nb.forEach(function(x,i){x.classList.toggle('on',i+1==d.n)});mb.forEach(function(x,i){x.classList.toggle('on',(i?'num':'dots')==d.m)});
