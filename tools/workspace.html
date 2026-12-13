@@ -184,7 +184,7 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),st=div('dstage'),inf=div('info'
 T.counters={t:'Counters',i:'<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="7.5" fill="#e12323" stroke="#0f1e64" stroke-width="2"/><circle cx="21" cy="20" r="7.5" fill="#ffd21f" stroke="#0f1e64" stroke-width="2"/></svg>',w:340,h:360,mw:230,mh:250,init:function(d){d.m='two';d.n=10;d.c=[]},
 build:function(it,b,k){var d=it.d,ctl=div('ctl'),f=div('fld'),inf=div('info');b.append(ctl,f,inf);
  var mr=btn('🔴 Red','',function(){k.snap();d.m='red';d.c.forEach(function(c){c.c='r'});up();k.commit()},'Red counters only'),
-  mt=btn('🔴🟡 Two colours','',function(){k.snap();d.m='two';up();k.commit()},'Red and yellow counters'),
+  mt=btn('🔴🟡 Two colours','',function(){k.snap();d.m='two';d.c.forEach(function(c){c.c=Math.random()<.5?'y':'r'});up();k.commit()},'Red and yellow counters'),
   mi=btn('−','',function(){chg(-1)},'Fewer counters'),mp=btn('+','',function(){chg(1)},'More counters'),
   nn=div('num','');nn.style.cssText='font-size:1.5rem;min-width:36px;text-align:center';
   var sp=btn(ICO.dice+' Spill!','go',function(){k.snap();spill(true);up(true);k.commit()});
@@ -195,7 +195,7 @@ build:function(it,b,k){var d=it.d,ctl=div('ctl'),f=div('fld'),inf=div('info');b.
    for(var j=0;j<d.c.length;j++){var o=d.c[j];if(o===c||o.x==null)continue;var dx=o.x*W-x,dy=o.y*H-y;if(dx*dx+dy*dy<th*th){ok=false;break}}
    if(ok)break}c.x=x/W;c.y=y/H}
  function spill(all){if(all)d.c=[];while(d.c.length<d.n){var c={c:'r'};d.c.push(c);place(c)}if(all)d.c.forEach(function(c){c.c=d.m=='two'&&Math.random()<.5?'y':'r';place(c)})}
- function chg(v){k.snap();d.n=cl(d.n+v,0,60);if(v<0)d.c.length=Math.min(d.c.length,d.n);else{while(d.c.length<d.n){var c={c:'r'};d.c.push(c);place(c)}}up();k.commit()}
+ function chg(v){k.snap();d.n=cl(d.n+v,0,60);if(v<0)d.c.length=Math.min(d.c.length,d.n);else{while(d.c.length<d.n){var c={c:d.m=='two'&&Math.random()<.5?'y':'r'};d.c.push(c);place(c)}}up();k.commit()}
  function up(anim){f.innerHTML='';var s=size();nn.textContent=d.n;
   d.c.forEach(function(c,i){var e=D.createElement('button');e.type='button';e.className='cnt '+c.c;e.style.width=e.style.height=s+'px';
    e.setAttribute('aria-label',(c.c=='r'?'red':'yellow')+' counter '+(i+1));
