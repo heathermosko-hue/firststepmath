@@ -9,7 +9,7 @@ var cols=[
 var bot=[['About','/about-us/'],['Contact','/contact-us/'],['FAQ','/why-it-works/frequently-asked-questions/'],['Terms','/terms-and-conditions/']];
 function u(h){return h.charAt(0)==='/'?W+h:h}
 var css='.fsrf,.fsrf *{box-sizing:border-box;font-family:"Comic Sans MS","Comic Sans","Comic Neue","Trebuchet MS",Verdana,sans-serif!important;letter-spacing:0}'
-+'.fsrf{background:#17365D;color:#fff;margin:40px 0 0;padding:38px 0 22px;clear:both;display:block;width:100%;line-height:1.3;text-align:left}'
++'.fsrf{background:#17365D;color:#fff;margin:40px 0 0;padding:38px 0 22px;clear:both;display:block;width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;position:static;align-self:stretch;flex:0 0 auto;line-height:1.3;text-align:left}'
 +'.fsrf-w{max-width:1240px;margin:0 auto;padding:0 18px}'
 +'.fsrf a{color:#DCE9FA;text-decoration:none}.fsrf a:hover{color:#fff;text-decoration:underline}'
 +'.fsrf-top{display:grid;grid-template-columns:minmax(260px,1.4fr) repeat(4,minmax(0,1fr));gap:26px 24px}'
@@ -39,7 +39,7 @@ cols.forEach(function(c){h+='<div class="fsrf-col"><h4 class="fsrf-h">'+c[0]+'</
 h+='</div><div class="fsrf-bot"><nav class="fsrf-links" aria-label="About the site">'+bot.map(function(l){return '<a href="'+u(l[1])+'">'+l[0]+'</a>'}).join('')+'</nav><p class="fsrf-cp">Copyright by FirstStepReading.com</p></div></div>';
 function go(){
 if(document.getElementById('fsrf'))return;
-document.querySelectorAll('footer,.footer,.kv-foot,#footer,.site-footer').forEach(function(e){e.parentNode&&e.parentNode.removeChild(e)});
+document.querySelectorAll('footer,.kv-foot').forEach(function(e){e.parentNode&&e.parentNode.removeChild(e)});
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var f=document.createElement('footer');f.id='fsrf';f.className='fsrf';f.innerHTML=h;document.body.appendChild(f);
 var cols=f.querySelectorAll('.fsrf-col');
