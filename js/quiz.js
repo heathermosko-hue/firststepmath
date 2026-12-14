@@ -752,7 +752,7 @@ function showQuestion() {
       if (hasWords) {
         btn.querySelector('.ans-speak').addEventListener('click', e => {
           e.stopPropagation();
-          speakText(answer);
+          speakText(String(answer).replace(/<[^>]*>/g, ' '));
         });
       }
       btn.addEventListener('click', () => {

@@ -84,6 +84,10 @@
     var s = '', i; for (i = 0; i < spec.length; i++) { var g = spec[i], x = 10 + i * 118; s += box(x, 10, 108, 100, grid(x + 24, 34, g[2], g[0], g[1], per || 3, 30, 12)); }
     return svg(360, 120, s);
   }
+  var CW = { Red: 'red', Blue: 'blue', Green: 'green', Yellow: 'yellow', Purple: 'purple', Orange: 'orange' };
+  function dotify(qs) { qs.forEach(function (q) { if (/circle|button|star|square|triangle|basket|apple|banana|orange\b(?!.*,)/i.test(q.correct) && !/^(Red|Blue|Green|Yellow|Purple|Orange)( and |, |$)/.test(q.correct)) return;
+      var f = function (a) { return String(a).replace(/\b(Red|Blue|Green|Yellow|Purple|Orange)\b/g, function (m) { return '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' + COL[CW[m]] + ';margin:0 4px 0 2px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px #8a97c0"></span>' + m; }); };
+      q.answers = q.answers.map(f); q.correct = f(q.correct); }); return qs; }
   def('k-m-21', 'Sorting and Counting Groups', 'K.MD.3', [
     Q('Which basket does the red apple belong in?', svg(360, 130, box(10, 20, 110, 90, art('banana', 45, 65, 44) + art('banana', 90, 65, 44)) + art('apple', 180, 65, 50) + box(240, 20, 110, 90, art('apple', 270, 65, 44) + art('apple', 322, 65, 44))), 'The apple basket', ['The banana basket'], 'K.MD.3'),
     Q('Which shape belongs with the circles?', svg(360, 70, shape('circle', 70, 35, 22, 'blue') + shape('circle', 150, 35, 22, 'blue') + shape('circle', 230, 35, 22, 'blue') + t(300, 40, '+ ?', 24)), 'Circle', ['Square', 'Triangle'], 'K.MD.3'),
@@ -96,6 +100,7 @@
     Q('Which row goes from the least circles to the most circles?', groups3([['circle', 'green', 4], ['circle', 'red', 2], ['circle', 'blue', 3]], 2), 'Red, blue, green', ['Green, blue, red', 'Blue, red, green', 'Red, green, blue'], 'K.MD.3'),
     (function () { var s = '', pos = [[40, 36, 'red'], [100, 60, 'red'], [160, 30, 'blue'], [220, 66, 'red'], [280, 34, 'blue'], [70, 96, 'blue'], [130, 100, 'green'], [190, 100, 'red'], [250, 100, 'green'], [310, 70, 'yellow']], i; for (i = 0; i < pos.length; i++) s += shape('button', pos[i][0], pos[i][1], 18, pos[i][2]); return Q('Which color has the fewest buttons?', svg(340, 130, s), 'Yellow', ['Green', 'Red', 'Blue'], 'K.MD.3'); })()
   ]);
+  dotify(K['k-m-21'].questions);
   /* picture graph: cols [[img|shape spec, n],...]; counting area bordered, labels (colour dot or picture) below the line */
   function pgraph(cols, labels) {
     var W = 60 + cols.length * 90, s = box(10, 8, W - 20, 150, '') + '<line x1="20" y1="148" x2="' + (W - 20) + '" y2="148" stroke="#9ccaf6" stroke-width="3"/>', i, j;
@@ -107,13 +112,13 @@
   }
   function labeled(cols, labels) { /* draws graph with labels underneath as separate band */
     var W = 60 + cols.length * 90, s = '', i, j;
-    s += '<rect x="10" y="6" width="' + (W - 20) + '" height="170" rx="12" fill="#fff" stroke="#9ccaf6" stroke-width="3"/><line x1="20" y1="168" x2="' + (W - 20) + '" y2="168" stroke="#9ccaf6" stroke-width="3"/>';
+    s += '<rect x="10" y="6" width="' + (W - 20) + '" height="' + (labels ? 252 : 214) + '" rx="12" fill="#fff" stroke="#9ccaf6" stroke-width="3"/><line x1="20" y1="' + (labels ? 220 : 198) + '" x2="' + (W - 20) + '" y2="' + (labels ? 220 : 198) + '" stroke="#9ccaf6" stroke-width="3"/>';
     for (i = 0; i < cols.length; i++) {
       var cx = 56 + i * 90, c = cols[i];
-      for (j = 0; j < c[1]; j++) { var cy = 152 - j * 26; s += c[0].art ? art(c[0].art, cx, cy, 25) : shape(c[0].k, cx, cy, 11, c[0].c); }
-      s += labels ? (labels[i].art ? art(labels[i].art, cx, 198, 26) : shape(labels[i].k, cx, 198, 11, labels[i].c)) : '';
+      for (j = 0; j < c[1]; j++) { var cy = (labels ? 198 : 178) - j * 30; s += c[0].art ? art(c[0].art, cx, cy, 32) : shape(c[0].k, cx, cy, 13, c[0].c); }
+      s += labels ? (labels[i].art ? art(labels[i].art, cx, 240, 26) : shape(labels[i].k, cx, 238, 12, labels[i].c)) : '';
     }
-    return svg(W, 215, s);
+    return svg(W, labels ? 262 : 222, s);
   }
   var A = function (n) { return { art: n }; }, Sh = function (k, c) { return { k: k, c: c }; };
   def('k-m-22', 'Picture Graphs', 'K.MD.3', [
@@ -128,6 +133,7 @@
     Q('Which group needs one more square to have as many as the blue group?', labeled([[Sh('square', 'red'), 2], [Sh('square', 'blue'), 4], [Sh('square', 'green'), 3]], [Sh('circle', 'red'), Sh('circle', 'blue'), Sh('circle', 'green')]), 'Green', ['Red', 'Blue'], 'K.CC.6'),
     Q('How many more bananas are there than oranges?', labeled([[A('apple'), 3], [A('banana'), 6], [A('orange'), 1]], null), '5', ['3', '6', '4'], 'Enrichment: how many more')
   ]);
+  dotify(K['k-m-22'].questions);
 
   /* ---------- position words (blue box scenes) ---------- */
   function bx(x, y, w, h, open) { var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#4a8be0" stroke="#164f95" stroke-width="3"/>'; if (open) s += '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="' + (w - 12) + '" height="' + (h * 0.35) + '" fill="#2f5fa8"/>'; else s += '<line x1="' + x + '" y1="' + (y + 14) + '" x2="' + (x + w) + '" y2="' + (y + 14) + '" stroke="#164f95" stroke-width="3"/>'; return s; }
@@ -140,8 +146,8 @@
     PQ('Is the red ball inside or beside the box?', pgrnd(bx(100, 90, 120, 80, true) + ball(160, 112, 16)), 'Inside', ['Inside', 'Beside']),
     PQ('Where is the green circle compared to the box?', pgrnd('<rect x="105" y="80" width="10" height="50" fill="#164f95"/><rect x="205" y="80" width="10" height="50" fill="#164f95"/><line x1="100" y1="130" x2="100" y2="170" stroke="#164f95" stroke-width="6"/><line x1="220" y1="130" x2="220" y2="170" stroke="#164f95" stroke-width="6"/>' + bx(90, 50, 140, 80) + shape('circle', 160, 152, 16, 'green')), 'Below', ['Above', 'Inside', 'Below']),
     PQ('Where is the yellow star compared to the box?', pgrnd(bx(60, 100, 110, 70) + shape('star', 240, 142, 26, 'yellow')), 'Beside', ['Behind', 'Beside', 'Above']),
-    PQ('Where is the red ball compared to the box?', pgrnd(bx(90, 70, 140, 100) + ball(160, 148, 24)), 'In front of', ['Behind', 'Inside', 'In front of']),
-    PQ('Where is the yellow star compared to the box?', pgrnd(shape('star', 160, 108, 46, 'yellow') + bx(90, 112, 140, 58)), 'Behind', ['Behind', 'In front of', 'Beside']),
+    PQ('Where is the red ball compared to the box?', pgrnd(bx(90, 50, 140, 100) + ball(160, 160, 26)), 'In front of', ['Behind', 'Inside', 'In front of']),
+    PQ('Where is the yellow star compared to the box?', pgrnd(shape('star', 160, 112, 62, 'yellow') + bx(115, 105, 90, 65)), 'Behind', ['Behind', 'In front of', 'Beside']),
     PQ('Which shape is next to the box?', pgrnd(bx(60, 100, 110, 70) + shape('circle', 205, 148, 20, 'red') + shape('star', 115, 42, 24, 'yellow') + shape('triangle', 115, 140, 14, 'green')), 'The red circle', ['The yellow star', 'The red circle', 'The green triangle']),
     PQ('Which shape is in front of the box?', pgrnd(shape('star', 150, 100, 36, 'yellow') + bx(90, 90, 120, 80) + shape('circle', 150, 138, 22, 'red') + shape('square', 262, 148, 18, 'green')), 'The red circle', ['The green square', 'The yellow star', 'The red circle']),
     PQ('Which shape is directly below the yellow star?', svg(220, 180, shape('star', 55, 45, 30, 'yellow') + shape('triangle', 165, 45, 28, 'purple') + shape('circle', 55, 135, 28, 'blue') + shape('square', 165, 135, 28, 'green')), 'The blue circle', ['The purple triangle', 'The green square', 'The yellow star', 'The blue circle']),
