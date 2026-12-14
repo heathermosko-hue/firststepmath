@@ -298,7 +298,7 @@ const QUESTIONS = {
         { q: "17 = 10 + ?",  visual: { type:"tenframe_add", a:10, b:7 }, answers: ["6","7","8","9"],  correct: "7", standard:"K.NBT.1" },
         { q: "How many dots?",  visual: { type:"tenframe_add", a:10, b:3 }, answers: ["12","13","14","15"], correct: "13", standard:"K.NBT.1" },
         { q: "How many dots?",  visual: { type:"tenframe_add", a:10, b:8 }, answers: ["17","18","19","20"], correct: "18", standard:"K.NBT.1" },
-        { q: "16 is made of 10 ones and ? more ones", visual: { type:"equation", text:"16 = 10 + ?" }, answers: ["4","5","6","7"], correct: "6", standard:"K.NBT.1" },
+        { q: "16 is made of 1 ten and ? more ones", visual: { type:"equation", text:"16 = 10 + ?" }, answers: ["4","5","6","7"], correct: "6", standard:"K.NBT.1" },
         { q: "11 = 10 + ?",  visual: null, answers: ["0","1","2","3"],  correct: "1", standard:"K.NBT.1" },
         { q: "19 = 10 + ?",  visual: null, answers: ["7","8","9","10"], correct: "9", standard:"K.NBT.1" },
         { q: "Which number has 10 ones and 5 more?", visual: null, answers: ["5","10","15","20"], correct: "15", standard:"K.NBT.1" },
