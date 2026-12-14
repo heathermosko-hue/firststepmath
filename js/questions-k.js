@@ -424,4 +424,91 @@
     Q('A square and a rectangle both have how many corners?', null, 4, ['3', '5', '6'], 'K.G.4'),
     Q('How many sides does a hexagon have?', { type: 'shape', name: 'hexagon' }, 6, ['4', '5', '8'], 'K.G.4')
   ].map(function (x) { x.answers = x.answers.map(String); x.correct = String(x.correct); return x; }));
+
+  /* ---------------- Extra practice unit (more-worksheets) ---------------- */
+  var EX = 'Extra practice';
+  function seq(q, correct, wrongs, std) { return Q(q, null, correct, wrongs, std || 'K.CC.1'); }
+  def('ex-100', 'Counting to 100 by Ones and Tens', 'K.CC.1', [
+    seq('Count by ones. What comes next? 28, 29, ?', 30, ['20', '31', '39']),
+    seq('Count by ones. What comes next? 49, 50, ?', 51, ['40', '41', '60']),
+    seq('What number comes after 59?', 60, ['50', '58', '61']),
+    seq('Count by tens. What comes next? 10, 20, 30, ?', 40, ['31', '35', '50']),
+    seq('Count by tens. What comes next? 50, 60, ?', 70, ['61', '65', '80']),
+    seq('What number comes before 40?', 39, ['41', '30', '38']),
+    seq('Count by tens. What comes after 90?', 100, ['91', '99', '110']),
+    seq('How many tens do you count to get to 100?', 10, ['5', '9', '100']),
+    seq('What number comes after 99?', 100, ['90', '101', '98']),
+    seq('Count by ones. What comes next? 73, 74, ?', 75, ['70', '73', '84'])
+  ]);
+  def('ex-skip', 'Counting Back and Skip Counting by 2s and 5s', EX, [
+    seq('Count back. What comes next? 10, 9, 8, ?', 7, ['6', '9', '11'], EX),
+    seq('Count back. What comes next? 5, 4, 3, ?', 2, ['1', '3', '6'], EX),
+    seq('Count back from 20. 20, 19, ?', 18, ['17', '21', '10'], EX),
+    seq('Count back. What comes next? 3, 2, ?', 1, ['0', '3', '4'], EX),
+    seq('Count by 2s. What comes next? 2, 4, 6, ?', 8, ['7', '9', '10'], EX),
+    seq('Count by 2s. What comes next? 8, 10, ?', 12, ['11', '13', '14'], EX),
+    seq('Count by 5s. What comes next? 5, 10, 15, ?', 20, ['16', '25', '30'], EX),
+    seq('Count by 5s. What comes next? 20, 25, ?', 30, ['26', '35', '40'], EX),
+    seq('Count by 5s. What comes next? 10, 15, ?', 20, ['16', '25', '30'], EX),
+    seq('Count by 2s. What comes next? 4, 6, 8, ?', 10, ['9', '11', '12'], EX)
+  ]);
+  function fact(a, op, b, r) { return Q(a + ' ' + op + ' ' + b + ' = ?', eq(a + ' ' + op + ' ' + b + ' = ?'), r, near(r, 0, 6), 'K.OA.5'); }
+  def('ex-fluency5', 'Add and Subtract Within 5 (Quick Facts)', 'K.OA.5', [
+    fact(1, '+', 1, 2), fact(2, '+', 1, 3), fact(3, '+', 2, 5), fact(4, '+', 1, 5), fact(2, '+', 2, 4),
+    fact(3, '−', 1, 2), fact(5, '−', 2, 3), fact(4, '−', 3, 1), fact(5, '−', 5, 0), fact(3, '+', 0, 3)
+  ]);
+  /* patterns */
+  function patt(list, next) {
+    var s = '', i; list.forEach(function (o, i) { s += obj(o.k, 32 + i * 46, 30, COL[o.c]); });
+    s += '<rect x="' + (14 + list.length * 46) + '" y="10" width="40" height="40" rx="8" fill="#fff" stroke="#8a97c0" stroke-width="3" stroke-dasharray="5 4"/>' + txt(34 + list.length * 46, 38, '?', 24, '#8a97c0');
+    return svgWrap(list.length * 46 + 70, 62, s);
+  }
+  function pc(ks, cs, n, wrongs, byShape) {
+    var list = [], i; for (i = 0; i < n; i++) list.push({ k: ks[i % ks.length], c: cs[i % cs.length] });
+    var nx = ks[n % ks.length], nc = cs[n % cs.length];
+    return Q('What comes next in the pattern?', patt(list), byShape ? nx : cn(nc), wrongs, EX);
+  }
+  def('ex-patterns', 'Patterns', EX, [
+    pc(['circle'], ['red', 'blue'], 4, ['Green', 'Yellow'], false), pc(['circle'], ['green', 'yellow'], 5, ['Red', 'Blue'], false),
+    pc(['square'], ['orange', 'purple'], 6, ['Red', 'Green'], false), pc(['star'], ['red', 'blue', 'blue'], 5, ['Red', 'Green'], false),
+    pc(['circle'], ['red', 'red', 'blue'], 5, ['Red', 'Green'], false).constructor === Object ? pc(['circle'], ['red', 'red', 'blue'], 4, ['Blue', 'Green'], false) : null,
+    pc(['triangle'], ['green', 'green', 'yellow'], 5, ['Green', 'Blue'], false),
+    pc(['circle', 'square'], ['blue'], 4, ['circle', 'star', 'triangle'].filter(function (x) { return x !== 'circle'; }).concat([]), true),
+    pc(['star', 'triangle'], ['purple'], 5, ['triangle', 'circle', 'square'], true),
+    pc(['circle', 'square', 'triangle'], ['red'], 6, ['square', 'triangle', 'star'], true),
+    pc(['square', 'circle', 'circle'], ['orange'], 4, ['circle', 'triangle', 'star'], true)
+  ]);
+  /* coins */
+  var COIN = { penny: { v: '1', r: 28, f: '#c97a3a', n: 'penny' }, nickel: { v: '5', r: 31, f: '#b7bcc4', n: 'nickel' }, dime: { v: '10', r: 24, f: '#c9ced6', n: 'dime' }, quarter: { v: '25', r: 36, f: '#aab0ba', n: 'quarter' } };
+  function coinSvg(names) {
+    var s = '', w = names.length * 90 + 10;
+    names.forEach(function (n, i) { var c = COIN[n], cx = 50 + i * 90; s += '<circle cx="' + cx + '" cy="50" r="' + c.r + '" fill="' + c.f + '" stroke="#6b5a45" stroke-width="3"/>' + txt(cx, 56, c.v + '¢', 18, '#333'); });
+    return svgWrap(w, 100, s);
+  }
+  function coinName(n) { return Q('What is this coin called?', coinSvg([n]), n, Object.keys(COIN).filter(function (x) { return x !== n; }), EX); }
+  function coinVal(n) { var v = COIN[n].v; return Q('How many cents is this coin worth?', coinSvg([n]), v, ['1', '5', '10', '25'].filter(function (x) { return x !== v; }), EX); }
+  function coinCmp(a, b, most) { var A = COIN[a], B = COIN[b], win = (+A.v > +B.v) === most ? a : b; return Q('Which coin is worth the ' + (most ? 'MOST' : 'LEAST') + '?', coinSvg([a, b]), win, [win === a ? b : a], EX); }
+  def('ex-coins', 'Coins', EX, [
+    coinName('penny'), coinName('nickel'), coinName('dime'), coinName('quarter'),
+    coinVal('penny'), coinVal('nickel'), coinVal('dime'), coinVal('quarter'),
+    coinCmp('quarter', 'dime', true), coinCmp('penny', 'nickel', false)
+  ]);
+  /* clocks */
+  function clockSvg(h, m) {
+    var cx = 100, cy = 100, s = '<circle cx="100" cy="100" r="90" fill="#fff" stroke="#0f1e64" stroke-width="6"/>', i;
+    for (i = 1; i <= 12; i++) { var a = i * Math.PI / 6; s += txt((cx + 68 * Math.sin(a)).toFixed(1), (cy - 68 * Math.cos(a) + 7).toFixed(1), i, 20, '#0f1e64'); }
+    var ha = ((h % 12) * 30 + m * 0.5) * Math.PI / 180, ma = m * 6 * Math.PI / 180;
+    s += '<line x1="100" y1="100" x2="' + (cx + 40 * Math.sin(ha)).toFixed(1) + '" y2="' + (cy - 40 * Math.cos(ha)).toFixed(1) + '" stroke="#e03a3a" stroke-width="9" stroke-linecap="round"/>';
+    s += '<line x1="100" y1="100" x2="' + (cx + 58 * Math.sin(ma)).toFixed(1) + '" y2="' + (cy - 58 * Math.cos(ma)).toFixed(1) + '" stroke="#2f6fe0" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#0f1e64"/>';
+    return svgWrap(200, 200, s);
+  }
+  function ck(h, m) {
+    var c = m === 0 ? h + " o'clock" : 'half past ' + h, ws = [], k;
+    [h % 12 + 1, (h + 10) % 12 + 1, (h + 4) % 12 + 1].forEach(function (x) { ws.push(m === 0 ? x + " o'clock" : 'half past ' + x); });
+    return Q('What time does the clock show? The short red hand is the hour hand.', clockSvg(h, m), c, ws, EX);
+  }
+  def('ex-clocks', 'Telling Time: O’clock and Half Past', EX, [
+    ck(3, 0), ck(7, 0), ck(12, 0), ck(5, 0), ck(9, 0), ck(1, 0), ck(4, 30), ck(8, 30), ck(11, 30),
+    Q('Which hand is the SHORT hand? It tells the hour.', clockSvg(2, 0), 'red hand', ['blue hand'], EX)
+  ]);
 })();
