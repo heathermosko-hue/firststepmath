@@ -153,4 +153,84 @@
     PQ('Which shape is directly below the yellow star?', svg(220, 180, shape('star', 55, 45, 30, 'yellow') + shape('triangle', 165, 45, 28, 'purple') + shape('circle', 55, 135, 28, 'blue') + shape('square', 165, 135, 28, 'green')), 'The blue circle', ['The purple triangle', 'The green square', 'The yellow star', 'The blue circle']),
     PQ('Which shape is above the box and beside the star?', pgrnd(bx(70, 100, 180, 70, true) + shape('triangle', 160, 135, 14, 'green') + shape('star', 110, 48, 24, 'yellow') + shape('circle', 170, 48, 20, 'red') + '<path d="M285 150c-8-10-14-4-14 2s8 10 14 16c6-6 14-10 14-16s-6-12-14-2z" fill="#f28a1a"/>' + shape('square', 30, 150, 14, 'purple')), 'The red circle', ['The green triangle', 'The orange heart', 'The purple square', 'The red circle'])
   ]);
+
+  /* ---------- shapes, numbers, counting, quick facts ---------- */
+  function ico(kind, col) { var c = COL[col || 'blue'], b = '';
+    if (kind === 'circle') b = '<circle cx="15" cy="15" r="12" fill="' + c + '"/>';
+    else if (kind === 'square') b = '<rect x="4" y="4" width="22" height="22" fill="' + c + '"/>';
+    else if (kind === 'rectangle') b = '<rect x="1" y="8" width="28" height="14" fill="' + c + '"/>';
+    else if (kind === 'triangle') b = '<polygon points="15,3 28,27 2,27" fill="' + c + '"/>';
+    else if (kind === 'oval') b = '<ellipse cx="15" cy="15" rx="14" ry="9" fill="' + c + '"/>';
+    else if (kind === 'pentagon') b = '<polygon points="15,2 28,12 23,27 7,27 2,12" fill="' + c + '"/>';
+    else if (kind === 'cube') b = '<rect x="4" y="9" width="17" height="17" fill="' + c + '"/><polygon points="4,9 10,3 27,3 21,9" fill="#9ccaf6"/><polygon points="21,9 27,3 27,20 21,26" fill="#5a8fe0"/>';
+    else if (kind === 'sphere') b = '<circle cx="15" cy="15" r="12" fill="' + c + '"/><circle cx="11" cy="11" r="4" fill="#fff" opacity=".5"/>';
+    else if (kind === 'cone') b = '<polygon points="15,2 27,24 3,24" fill="' + c + '"/><ellipse cx="15" cy="24" rx="12" ry="4" fill="#5a8fe0"/>';
+    else if (kind === 'cylinder') b = '<rect x="4" y="7" width="22" height="18" fill="' + c + '"/><ellipse cx="15" cy="7" rx="11" ry="4" fill="#9ccaf6"/><ellipse cx="15" cy="25" rx="11" ry="4" fill="' + c + '"/>';
+    return '<svg viewBox="0 0 30 30" width="34" height="34" style="vertical-align:middle;margin-right:8px">' + b + '</svg>'; }
+  function lab(kind, word, col) { return ico(kind, col) + word; }
+  function big(kind, x, y, r, col) { var c = COL[col] || col;
+    if (kind === 'circle') return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
+    if (kind === 'square') return '<rect x="' + (x - r) + '" y="' + (y - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" fill="' + c + '"/>';
+    if (kind === 'rectangle') return '<rect x="' + (x - r * 1.4) + '" y="' + (y - r * 0.7) + '" width="' + 2.8 * r + '" height="' + 1.4 * r + '" fill="' + c + '"/>';
+    return '<polygon points="' + x + ',' + (y - r) + ' ' + (x + r) + ',' + (y + r) + ' ' + (x - r) + ',' + (y + r) + '" fill="' + c + '"/>'; }
+  function sticksPoly(pts, col) { var s = '', i; for (i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#b5762a" stroke-width="9" stroke-linecap="round"/>'; } return s; }
+  function hexPts(cx, cy, r) { var a = [], i; for (i = 0; i < 6; i++) a.push([cx + r * Math.cos(i * Math.PI / 3), cy + r * Math.sin(i * Math.PI / 3)]); return a; }
+  function pts(a) { return a.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  def('k-m-26', 'Compare, Build and Join Shapes', 'K.G.4', [
+    Q('Which shape has three corners?', svg(330, 90, big('circle', 60, 45, 30, 'red') + big('square', 165, 45, 30, 'blue') + big('triangle', 270, 45, 32, 'green')), lab('triangle', 'Triangle', 'green'), [lab('circle', 'Circle', 'red'), lab('square', 'Square', 'blue')], 'K.G.4'),
+    Q('Which shape has no corners?', svg(330, 90, big('circle', 60, 45, 30, 'yellow') + big('rectangle', 165, 45, 26, 'purple') + big('triangle', 270, 45, 32, 'orange')), lab('circle', 'Circle', 'yellow'), [lab('rectangle', 'Rectangle', 'purple'), lab('triangle', 'Triangle', 'orange')], 'K.G.4'),
+    Q('Which shape matches the blue square?', svg(330, 160, big('square', 165, 45, 38, 'blue') + big('triangle', 60, 125, 24, 'red') + big('circle', 165, 125, 24, 'green') + big('square', 270, 125, 24, 'yellow')), lab('square', 'Yellow square', 'yellow'), [lab('triangle', 'Red triangle', 'red'), lab('circle', 'Green circle', 'green')], 'K.G.4'),
+    Q('What shape did these sticks make?', svg(260, 150, sticksPoly([[130, 20], [210, 130], [50, 130]], 'x')), lab('triangle', 'Triangle'), [lab('square', 'Square'), lab('rectangle', 'Rectangle')], 'K.G.2'),
+    Q('What shape did these sticks make?', svg(260, 150, sticksPoly([[75, 15], [185, 15], [185, 125], [75, 125]], 'x')), lab('square', 'Square'), [lab('triangle', 'Triangle'), lab('circle', 'Circle')], 'K.G.2'),
+    Q('What shape will these two squares make when we put their sides together?', svg(330, 120, big('square', 100, 60, 40, 'blue') + big('square', 230, 60, 40, 'blue') + '<text x="165" y="68" text-anchor="middle" font-size="28" fill="#0f1e64">→ ←</text>'), lab('rectangle', 'Wide rectangle'), [lab('triangle', 'Triangle'), lab('circle', 'Circle')], 'K.G.6'),
+    Q('Use one stick for each side. How many sticks do you need to make this shape?', svg(330, 150, '<polygon points="' + pts(hexPts(100, 75, 55)) + '" fill="none" stroke="#8a4fd0" stroke-width="8"/><line x1="230" y1="75" x2="285" y2="75" stroke="#b5762a" stroke-width="9" stroke-linecap="round"/>'), '6', ['4', '5', '7'], 'K.G.4'),
+    Q('Which solid shape looks like this clay ball?', svg(200, 120, '<circle cx="100" cy="60" r="48" fill="#4fb85f"/><circle cx="82" cy="42" r="12" fill="#fff" opacity=".35"/>'), lab('sphere', 'Sphere', 'blue'), [lab('cube', 'Cube', 'blue'), lab('cone', 'Cone', 'blue'), lab('cylinder', 'Cylinder', 'blue')], 'K.G.2'),
+    Q('What shape will these two pieces make when their straight sides touch?', svg(330, 110, '<path d="M110 40a50 50 0 0 1 100 0z" fill="#f28a1a"/><path d="M110 40a50 50 0 0 0 100 0z" fill="#f28a1a"/>'), lab('circle', 'Circle', 'orange'), [lab('oval', 'Oval', 'orange'), lab('square', 'Square', 'orange'), lab('triangle', 'Triangle', 'orange')], 'K.G.6'),
+    Q('What shape will these triangles make when their long sides touch?', svg(330, 130, '<polygon points="40,20 40,100 120,100" fill="#e03a3a"/><polygon points="150,20 230,20 230,100" fill="#2f6fe0" transform="translate(30 0)"/><text x="145" y="66" text-anchor="middle" font-size="26" fill="#0f1e64">→ ←</text>'), lab('square', 'Square'), [lab('rectangle', 'Long rectangle'), lab('circle', 'Circle'), lab('pentagon', 'Pentagon')], 'K.G.6')
+  ]);
+  /* number cards */
+  function card(x, y, label, col) { return '<rect x="' + x + '" y="' + y + '" width="46" height="56" rx="9" fill="' + (label === null ? '#fff' : COL[col || 'blue']) + '" stroke="' + (label === null ? '#9ca7d0' : '#0f1e64') + '" stroke-width="3"' + (label === null ? ' stroke-dasharray="5 4"' : '') + '/>' + (label === null ? t(x + 23, y + 38, '?', 28, '#9ca7d0') : t(x + 23, y + 38, label, String(label).length > 2 ? 18 : 26, '#fff')); }
+  function cards(list, col) { var w = list.length * 54 + 6, i, o = ''; for (i = 0; i < list.length; i++) o += card(6 + i * 54, 6, list[i], col); return svg(w, 70, o); }
+  function nstr(n, mirror) { return '<svg viewBox="0 0 30 34" width="34" height="38" style="vertical-align:middle"><text x="' + (mirror ? -30 : 0) + '" y="28" font-size="32" font-weight="700" font-family="Comic Sans MS" fill="#0f1e64"' + (mirror ? ' transform="scale(-1 1)"' : '') + '>' + n + '</text></svg>'; }
+  function dots(n, col, x0, y0) { var s = '', i; for (i = 0; i < n; i++) s += '<circle cx="' + (x0 + (i % 5) * 26) + '" cy="' + (y0 + Math.floor(i / 5) * 26) + '" r="10" fill="' + COL[col] + '"/>'; return s; }
+  function tenframe(x, y, n, col) { var s = '<rect x="' + (x - 14) + '" y="' + (y - 14) + '" width="140" height="56" fill="#fff" stroke="#9ccaf6" stroke-width="3"/>'; return s + dots(n, col, x, y); }
+  function frames(a, b, col) { return svg(330, 130, tenframe(14, 24, a, col) + (b != null ? tenframe(14, 88, b, col) : '')); }
+  function irow(n, kind, col, per) { var s = '', i; for (i = 0; i < n; i++) s += kind === 'apple' ? art('apple', 30 + i * 40, 36, 36) : shape(kind, 24 + (i % (per || 10)) * 36, 30 + Math.floor(i / (per || 10)) * 36, 14, col); return svg(Math.max(120, 40 + Math.min(n, per || 10) * 40), 24 + 36 * Math.ceil(n / (per || 10)) + 10, s); }
+  def('k-m-02', 'Numbers 0 to 20: Count and Match', 'K.CC.3', [
+    Q('Count the apples. Tap the number that tells how many.', irow(2, 'apple'), '2', ['3', '5'], 'K.CC.3'),
+    Q('Count the stars. Tap the number that tells how many.', irow(7, 'star', 'yellow'), '7', ['6', '1'], 'K.CC.3'),
+    Q('How many apples are in the basket?', svg(200, 110, '<path d="M30 40h140l-16 56H46z" fill="#b5762a"/><path d="M30 40h140" stroke="#7a4a12" stroke-width="6"/>'), '0', ['1', '2'], 'K.CC.3'),
+    Q('Which number three is facing the right way?', irow(3, 'circle', 'green'), nstr(3, false), [nstr(3, true)], 'K.CC.3'),
+    Q('Which number five is facing the right way?', irow(5, 'star', 'purple'), nstr(5, false), [nstr(5, true)], 'K.CC.3'),
+    Q('Which number six is facing the right way?', irow(6, 'circle', 'orange', 3), nstr(6, false), [nstr(6, true), nstr(9, false)], 'K.CC.3'),
+    Q('How many counters are there altogether?', frames(10, 2, 'blue'), '12', ['21', '10', '11'], 'K.CC.3'),
+    Q('How many counters are there altogether?', frames(10, 5, 'red'), '15', ['14', '16', '5'], 'K.CC.3'),
+    Q('How many counters are there altogether?', frames(10, 10, 'green'), '20', ['2', '10', '12'], 'K.CC.3'),
+    Q('Count all the cubes. Which number tells how many?', svg(330, 130, '<rect x="10" y="10" width="26" height="110" fill="#2f6fe0" stroke="#fff" stroke-width="2"/>' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<line x1="10" y1="' + (10 + i * 11) + '" x2="36" y2="' + (10 + i * 11) + '" stroke="#fff" stroke-width="2"/>'; }).join('') + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<rect x="' + (80 + (i % 4) * 34) + '" y="' + (40 + Math.floor(i / 4) * 34) + '" width="30" height="30" fill="#2f6fe0" stroke="#fff" stroke-width="2"/>'; }).join('')), '18', ['17', '19', '16'], 'K.CC.3')
+  ]);
+  def('ex-100', 'Counting to 100 by Ones and Tens', 'K.CC.1', [
+    Q('Count: one, two, three. What number comes next?', cards([1, 2, 3, null], 'blue'), '4', ['5', '2'], 'K.CC.1'),
+    Q('Start at four. What number is missing?', cards([4, 5, null, 7, 8], 'green'), '6', ['9', '3'], 'K.CC.2'),
+    Q('Seven, eight, nine. What comes next?', cards([7, 8, 9, null], 'yellow'), '10', ['8', '11'], 'K.CC.2'),
+    Q('Count by tens with me. Ten, twenty, thirty. What comes next?', cards([10, 20, 30, null], 'purple'), '40', ['50', '31'], 'K.CC.1'),
+    Q('Eighteen, nineteen, blank, twenty-one, twenty-two. What number is missing?', cards([18, 19, null, 21, 22], 'orange'), '20', ['17', '30'], 'K.CC.2'),
+    Q('Twenty, thirty, blank, fifty, sixty. What number is missing?', cards([20, 30, null, 50, 60], 'blue'), '40', ['35', '70'], 'K.CC.1'),
+    Q('Forty-seven, forty-eight, forty-nine. What comes next?', cards([47, 48, 49, null], 'red'), '50', ['40', '51', '60'], 'K.CC.2'),
+    Q('Count by tens. Seventy, eighty, ninety. What comes next?', cards([70, 80, 90, null], 'green'), '100', ['91', '80', '99'], 'K.CC.1'),
+    Q('Ninety-six, ninety-seven, blank, ninety-nine, one hundred. What number is missing?', cards([96, 97, null, 99, 100], 'yellow'), '98', ['95', '89', '90'], 'K.CC.2'),
+    Q('Count by tens. Fifty, sixty, blank, blank, ninety, one hundred. Which two numbers fill the spaces, in order?', cards([50, 60, null, null, 90, 100], 'purple'), '70, 80', ['61, 62', '80, 70', '65, 75'], 'K.CC.1')
+  ]);
+  function eq(txt) { return svg(300, 90, t(150, 62, txt, 54, '#0f1e64')); }
+  def('ex-fluency5', 'Add and Subtract Within 5 (Quick Facts)', 'K.OA.5', [
+    Q('What is one plus one?', eq('1 + 1 = ?'), '2', ['1', '3'], 'K.OA.5'),
+    Q('What is two plus one?', eq('2 + 1 = ?'), '3', ['2', '4'], 'K.OA.5'),
+    Q('What is two take away one?', eq('2 − 1 = ?'), '1', ['0', '2'], 'K.OA.5'),
+    Q('What is two plus two?', eq('2 + 2 = ?'), '4', ['3', '5'], 'K.OA.5'),
+    Q('What is four take away three?', eq('4 − 3 = ?'), '1', ['2', '3'], 'K.OA.5'),
+    Q('What is three plus two?', eq('3 + 2 = ?'), '5', ['4', '3'], 'K.OA.5'),
+    Q('What is five take away five?', eq('5 − 5 = ?'), '0', ['5', '1', '2'], 'K.OA.5'),
+    Q('What is zero plus four?', eq('0 + 4 = ?'), '4', ['0', '3', '5'], 'K.OA.5'),
+    Q('What is five take away two?', eq('5 − 2 = ?'), '3', ['2', '4', '5'], 'K.OA.5'),
+    Q('What is five take away three?', eq('5 − 3 = ?'), '2', ['3', '5', '4'], 'K.OA.5')
+  ]);
 })();
