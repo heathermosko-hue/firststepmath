@@ -65,4 +65,67 @@
       return Q('Which pencil is the same length as the red pencil?', svg(240, 230, s), 'Green', ['Blue', 'Yellow'], 'K.MD.2'); })(),
     Q('How many extra blocks does the blue ribbon have?', pair('ribbon', 7, 'blue', 'ribbon', 4, 'red', true), '3', ['2', '4', '7'], ENR)
   ]);
+
+  /* ---------- shapes, groups, graphs ---------- */
+  function shape(kind, cx, cy, r, col) {
+    var c = COL[col] || col;
+    if (kind === 'circle') return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"/>';
+    if (kind === 'button') return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '" stroke="#fff" stroke-width="2"/><circle cx="' + (cx - r / 3) + '" cy="' + (cy - r / 4) + '" r="' + (r / 8 + 1) + '" fill="#fff"/><circle cx="' + (cx + r / 3) + '" cy="' + (cy - r / 4) + '" r="' + (r / 8 + 1) + '" fill="#fff"/><circle cx="' + (cx - r / 3) + '" cy="' + (cy + r / 3) + '" r="' + (r / 8 + 1) + '" fill="#fff"/><circle cx="' + (cx + r / 3) + '" cy="' + (cy + r / 3) + '" r="' + (r / 8 + 1) + '" fill="#fff"/>';
+    if (kind === 'square') return '<rect x="' + (cx - r) + '" y="' + (cy - r) + '" width="' + 2 * r + '" height="' + 2 * r + '" rx="3" fill="' + c + '"/>';
+    if (kind === 'triangle') return '<polygon points="' + cx + ',' + (cy - r) + ' ' + (cx + r) + ',' + (cy + r) + ' ' + (cx - r) + ',' + (cy + r) + '" fill="' + c + '"/>';
+    var pts = [], i; for (i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; pts.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); }
+    return '<polygon points="' + pts.join(' ') + '" fill="' + c + '"/>';
+  }
+  function art(name, cx, cy, sz) { return '<image href="img/quiz/' + name + '.webp" x="' + (cx - sz / 2) + '" y="' + (cy - sz / 2) + '" width="' + sz + '" height="' + sz + '"/>'; }
+  function grid(x0, y0, n, kind, col, per, gap, r) { var s = '', i; for (i = 0; i < n; i++) s += shape(kind, x0 + (i % per) * gap, y0 + Math.floor(i / per) * gap, r || 13, col); return s; }
+  function box(x, y, w, h, inner, line) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#fff" stroke="#9ccaf6" stroke-width="3"/>' + inner; }
+  /* three separate groups side by side: spec [[kind,col,n],...] */
+  function groups3(spec, per) {
+    var s = '', i; for (i = 0; i < spec.length; i++) { var g = spec[i], x = 10 + i * 118; s += box(x, 10, 108, 100, grid(x + 24, 34, g[2], g[0], g[1], per || 3, 30, 12)); }
+    return svg(360, 120, s);
+  }
+  def('k-m-21', 'Sorting and Counting Groups', 'K.MD.3', [
+    Q('Which basket does the red apple belong in?', svg(360, 130, box(10, 20, 110, 90, art('banana', 45, 65, 44) + art('banana', 90, 65, 44)) + art('apple', 180, 65, 50) + box(240, 20, 110, 90, art('apple', 270, 65, 44) + art('apple', 322, 65, 44))), 'The apple basket', ['The banana basket'], 'K.MD.3'),
+    Q('Which shape belongs with the circles?', svg(360, 70, shape('circle', 70, 35, 22, 'blue') + shape('circle', 150, 35, 22, 'blue') + shape('circle', 230, 35, 22, 'blue') + t(300, 40, '+ ?', 24)), 'Circle', ['Square', 'Triangle'], 'K.MD.3'),
+    Q('How many red buttons are there?', groups3([['button', 'red', 3], ['button', 'blue', 2]]), '3', ['2', '5'], 'K.MD.3'),
+    (function () { var s = '', pos = [[40, 36, 'star', 'yellow'], [110, 70, 'circle', 'green'], [170, 30, 'star', 'yellow'], [230, 74, 'circle', 'green'], [290, 40, 'star', 'yellow'], [70, 90, 'circle', 'green'], [190, 90, 'star', 'yellow']], i; for (i = 0; i < pos.length; i++) s += shape(pos[i][2], pos[i][0], pos[i][1], 16, pos[i][3]); return Q('How many stars are there?', svg(340, 120, s), '4', ['3', '7'], 'K.MD.3'); })(),
+    Q('Which group has the most blocks?', groups3([['square', 'blue', 2], ['square', 'red', 5], ['square', 'green', 3]]), 'Red', ['Blue', 'Green'], 'K.MD.3'),
+    Q('Which group has the fewest buttons?', groups3([['button', 'purple', 4], ['button', 'yellow', 2], ['button', 'orange', 3]]), 'Yellow', ['Purple', 'Orange'], 'K.MD.3'),
+    Q('Which two groups have the same number of stars?', groups3([['star', 'red', 3], ['star', 'blue', 4], ['star', 'green', 3]]), 'Red and green', ['Red and blue', 'Blue and green'], 'K.CC.6'),
+    Q('Which button does not belong in the red group?', svg(300, 120, box(20, 10, 260, 100, grid(60, 40, 5, 'button', 'red', 3, 50, 17).replace(/<circle cx="\d+" cy="\d+" r="17" fill="#e03a3a"/g, function (m) { return m; }) + shape('button', 215, 76, 17, 'blue'))), 'The blue button', ['A red button'], 'K.MD.3'),
+    Q('Which row goes from the least circles to the most circles?', groups3([['circle', 'green', 4], ['circle', 'red', 2], ['circle', 'blue', 3]], 2), 'Red, blue, green', ['Green, blue, red', 'Blue, red, green', 'Red, green, blue'], 'K.MD.3'),
+    (function () { var s = '', pos = [[40, 36, 'red'], [100, 60, 'red'], [160, 30, 'blue'], [220, 66, 'red'], [280, 34, 'blue'], [70, 96, 'blue'], [130, 100, 'green'], [190, 100, 'red'], [250, 100, 'green'], [310, 70, 'yellow']], i; for (i = 0; i < pos.length; i++) s += shape('button', pos[i][0], pos[i][1], 18, pos[i][2]); return Q('Which color has the fewest buttons?', svg(340, 130, s), 'Yellow', ['Green', 'Red', 'Blue'], 'K.MD.3'); })()
+  ]);
+  /* picture graph: cols [[img|shape spec, n],...]; counting area bordered, labels (colour dot or picture) below the line */
+  function pgraph(cols, labels) {
+    var W = 60 + cols.length * 90, s = box(10, 8, W - 20, 150, '') + '<line x1="20" y1="148" x2="' + (W - 20) + '" y2="148" stroke="#9ccaf6" stroke-width="3"/>', i, j;
+    for (i = 0; i < cols.length; i++) {
+      var cx = 60 + i * 90, c = cols[i];
+      for (j = 0; j < c[1]; j++) { var cy = 134 - j * 26; s += c[0].art ? art(c[0].art, cx, cy, 26) : shape(c[0].k, cx, cy, 11, c[0].c); }
+    }
+    return svg(W, 150, s);
+  }
+  function labeled(cols, labels) { /* draws graph with labels underneath as separate band */
+    var W = 60 + cols.length * 90, s = '', i, j;
+    s += '<rect x="10" y="6" width="' + (W - 20) + '" height="170" rx="12" fill="#fff" stroke="#9ccaf6" stroke-width="3"/><line x1="20" y1="168" x2="' + (W - 20) + '" y2="168" stroke="#9ccaf6" stroke-width="3"/>';
+    for (i = 0; i < cols.length; i++) {
+      var cx = 56 + i * 90, c = cols[i];
+      for (j = 0; j < c[1]; j++) { var cy = 152 - j * 26; s += c[0].art ? art(c[0].art, cx, cy, 25) : shape(c[0].k, cx, cy, 11, c[0].c); }
+      s += labels ? (labels[i].art ? art(labels[i].art, cx, 198, 26) : shape(labels[i].k, cx, 198, 11, labels[i].c)) : '';
+    }
+    return svg(W, 215, s);
+  }
+  var A = function (n) { return { art: n }; }, Sh = function (k, c) { return { k: k, c: c }; };
+  def('k-m-22', 'Picture Graphs', 'K.MD.3', [
+    Q('How many apples are inside the graph?', labeled([[A('apple'), 2], [A('banana'), 3], [A('orange'), 1]], null), '2', ['1', '3'], 'K.MD.3'),
+    Q('Which color has the most stars?', labeled([[Sh('star', 'red'), 4], [Sh('star', 'blue'), 2], [Sh('star', 'green'), 1]], [Sh('circle', 'red'), Sh('circle', 'blue'), Sh('circle', 'green')]), 'Red', ['Blue', 'Green'], 'K.MD.3'),
+    Q('Which animal has the fewest pictures?', labeled([[A('puppy'), 3], [A('duck'), 1], [A('rabbit'), 2]], null), 'The duck', ['The puppy', 'The rabbit'], 'K.MD.3'),
+    Q('How many blue circles are on the graph?', labeled([[Sh('circle', 'red'), 3], [Sh('circle', 'blue'), 5], [Sh('circle', 'yellow'), 2]], [Sh('square', 'red'), Sh('square', 'blue'), Sh('square', 'yellow')]), '5', ['3', '4'], 'K.MD.3'),
+    Q('Which fruit has the most pictures?', labeled([[A('apple'), 2], [A('banana'), 3], [A('orange'), 4]], null), 'The orange', ['The apple', 'The banana'], 'K.MD.3'),
+    Q('Which two colors have the same number of circles?', labeled([[Sh('circle', 'red'), 3], [Sh('circle', 'blue'), 4], [Sh('circle', 'yellow'), 3]], [Sh('square', 'red'), Sh('square', 'blue'), Sh('square', 'yellow')]), 'Red and yellow', ['Red and blue', 'Blue and yellow'], 'K.CC.6'),
+    Q('How many more puppies are there than ducks?', labeled([[A('puppy'), 5], [A('duck'), 3], [A('rabbit'), 2]], null), '2', ['3', '1', '5'], 'Enrichment: how many more'),
+    Q('Count all the stars. How many are there?', labeled([[Sh('star', 'red'), 2], [Sh('star', 'blue'), 4], [Sh('star', 'green'), 3]], null), '9', ['6', '8', '7'], 'K.CC.5'),
+    Q('Which group needs one more square to have as many as the blue group?', labeled([[Sh('square', 'red'), 2], [Sh('square', 'blue'), 4], [Sh('square', 'green'), 3]], [Sh('circle', 'red'), Sh('circle', 'blue'), Sh('circle', 'green')]), 'Green', ['Red', 'Blue'], 'K.CC.6'),
+    Q('How many more bananas are there than oranges?', labeled([[A('apple'), 3], [A('banana'), 6], [A('orange'), 1]], null), '5', ['3', '6', '4'], 'Enrichment: how many more')
+  ]);
 })();
