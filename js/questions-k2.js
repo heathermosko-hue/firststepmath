@@ -51,7 +51,7 @@
     }
     return svg(40 + len * UNIT + 40, 255, s);
   }
-  var ENR = 'Enrichment: measuring with blocks';
+  var ENR = 'K.MD.1';
   def('k-m-20', 'Measure It', 'K.MD.1-2', [
     Q('Which crayon is longer?', svg(360, 100, obj('crayon', 20, 12, 8, 'red') + obj('crayon', 20, 58, 4, 'blue') + '<line x1="20" y1="4" x2="20" y2="96" stroke="#cfd8ee" stroke-width="2" stroke-dasharray="4 4"/>'), 'Red', ['Blue'], 'K.MD.2'),
     Q('Which pencil is shorter?', svg(360, 100, obj('pencil', 20, 12, 8, 'green') + obj('pencil', 20, 58, 4, 'yellow') + '<line x1="20" y1="4" x2="20" y2="96" stroke="#cfd8ee" stroke-width="2" stroke-dasharray="4 4"/>'), 'Yellow', ['Green'], 'K.MD.2'),
@@ -128,10 +128,10 @@
     Q('How many blue circles are on the graph?', labeled([[Sh('circle', 'red'), 3], [Sh('circle', 'blue'), 5], [Sh('circle', 'yellow'), 2]], [Sh('square', 'red'), Sh('square', 'blue'), Sh('square', 'yellow')]), '5', ['3', '4'], 'K.MD.3'),
     Q('Which fruit has the most pictures?', labeled([[A('apple'), 2], [A('banana'), 3], [A('orange'), 4]], null), 'The orange', ['The apple', 'The banana'], 'K.MD.3'),
     Q('Which two colors have the same number of circles?', labeled([[Sh('circle', 'red'), 3], [Sh('circle', 'blue'), 4], [Sh('circle', 'yellow'), 3]], [Sh('square', 'red'), Sh('square', 'blue'), Sh('square', 'yellow')]), 'Red and yellow', ['Red and blue', 'Blue and yellow'], 'K.CC.6'),
-    Q('How many more puppies are there than ducks?', labeled([[A('puppy'), 5], [A('duck'), 3], [A('rabbit'), 2]], null), '2', ['3', '1', '5'], 'Enrichment: how many more'),
+    Q('How many more puppies are there than ducks?', labeled([[A('puppy'), 5], [A('duck'), 3], [A('rabbit'), 2]], null), '2', ['3', '1', '5'], 'K.CC.6'),
     Q('Count all the stars. How many are there?', labeled([[Sh('star', 'red'), 2], [Sh('star', 'blue'), 4], [Sh('star', 'green'), 3]], null), '9', ['6', '8', '7'], 'K.CC.5'),
     Q('Which group needs one more square to have as many as the blue group?', labeled([[Sh('square', 'red'), 2], [Sh('square', 'blue'), 4], [Sh('square', 'green'), 3]], [Sh('circle', 'red'), Sh('circle', 'blue'), Sh('circle', 'green')]), 'Green', ['Red', 'Blue'], 'K.CC.6'),
-    Q('How many more bananas are there than oranges?', labeled([[A('apple'), 3], [A('banana'), 6], [A('orange'), 1]], null), '5', ['3', '6', '4'], 'Enrichment: how many more')
+    Q('How many more bananas are there than oranges?', labeled([[A('apple'), 3], [A('banana'), 6], [A('orange'), 1]], null), '5', ['3', '6', '4'], 'K.CC.6')
   ]);
   dotify(K['k-m-22'].questions);
 
@@ -249,7 +249,7 @@
     dotify([Q('Which container can hold the most water?', svg(320, 150, cyl(40, 'green', 80) + cyl(130, 'blue', 120) + cyl(220, 'orange', 45)), 'Blue', ['Orange', 'Green'], 'K.MD.2')])[0],
     dotify([Q('Which two glasses have the same amount of water?', glasses([['red', 0.5], ['blue', 0.5], ['green', 0.25]]), 'Red and Blue', ['Red and Green', 'Green and Blue'], 'K.MD.2')])[0],
     Q('Both cups are empty. We pour water into both at the same speed. Which cup will be full first?', svg(260, 190, faucet(50) + cyl(30, 'red', 60, 50).replace(/y="[^"]*"/, function (m) { return m; }) + faucet(170) + cyl(150, 'blue', 110, 50)), 'The red cup', ['The blue cup', 'Both cups'], 'K.MD.2'),
-    Q('Four small cups fill the blue jug. Six small cups fill the green jug. Which jug holds more water?', svg(340, 160, '<path d="M30 50h70l-6 80H36z" fill="#2f6fe0"/><path d="M190 50h70l-6 80h-58z" fill="#2fa84f"/>' + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (112 + (i % 2) * 22) + '" y="' + (84 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('') + [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="' + (272 + (i % 2) * 22) + '" y="' + (66 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('')), 'The green jug', ['The blue jug', 'Both jugs hold the same amount'], 'Enrichment: cups'),
+    Q('Four small cups fill the blue jug. Six small cups fill the green jug. Which jug holds more water?', svg(340, 160, '<path d="M30 50h70l-6 80H36z" fill="#2f6fe0"/><path d="M190 50h70l-6 80h-58z" fill="#2fa84f"/>' + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (112 + (i % 2) * 22) + '" y="' + (84 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('') + [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="' + (272 + (i % 2) * 22) + '" y="' + (66 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('')), 'The green jug', ['The blue jug', 'Both jugs hold the same amount'], 'K.MD.2'),
     dotify([Q('Which glass needs the least water to become full?', glasses([['red', 0], ['blue', 0.5], ['green', 0.75], ['yellow', 0.25]]), 'Green', ['Red', 'Yellow', 'Blue'], 'K.MD.2')])[0]
   ]);
   dotify(K['k-m-19'].questions.slice(7, 8)); 
@@ -259,13 +259,13 @@
     Q('Which number is greater?', cards([2, 5], 'blue'), '5', ['2'], 'K.CC.7'),
     Q('Which number is smaller?', cards([3, 7], 'green'), '3', ['7'], 'K.CC.7'),
     Q('Which two numbers are equal?', svg(380, 70, '<g>' + card(6, 6, 4, 'yellow') + card(60, 6, 6, 'yellow') + '</g>' + card(142, 6, 3, 'blue') + card(196, 6, 5, 'blue') + card(278, 6, 4, 'red') + card(332, 6, 4, 'red')), '4 and 4', ['4 and 6', '3 and 5'], 'K.CC.7'),
-    Q('Which number is the biggest?', cards([3, 8, 5], 'purple'), '8', ['3', '5'], 'Enrichment: three numbers'),
-    Q('Which number is the smallest?', cards([6, 2, 9], 'orange'), '2', ['6', '9'], 'Enrichment: three numbers'),
+    Q('Which number is the biggest?', cards([3, 8, 5], 'purple'), '8', ['3', '5'], 'K.CC.7'),
+    Q('Which number is the smallest?', cards([6, 2, 9], 'orange'), '2', ['6', '9'], 'K.CC.7'),
     Q('Which number is greater than seven?', cards([7], 'blue'), '9', ['6', '5'], 'K.CC.7'),
-    Q('Which row starts with the smallest number and ends with the biggest?', cards([5, 2, 8], 'green'), '2, 5, 8', ['5, 2, 8', '8, 5, 2', '2, 8, 5'], 'Enrichment: order'),
-    Q('Which row puts the numbers in order from biggest to smallest?', cards([4, 10, 7], 'red'), '10, 7, 4', ['4, 7, 10', '7, 10, 4', '10, 4, 7'], 'Enrichment: order'),
-    Q('Which of these numbers is bigger than three and smaller than seven?', cards([3, null, 7], 'blue'), '5', ['2', '8', '7'], 'Enrichment: compare'),
-    Q('Put four, six and nine in order from smallest to biggest. Which number goes in the middle?', cards([9, 4, 6], 'purple'), '6', ['4', '9', '7'], 'Enrichment: order')
+    Q('Which row starts with the smallest number and ends with the biggest?', cards([5, 2, 8], 'green'), '2, 5, 8', ['5, 2, 8', '8, 5, 2', '2, 8, 5'], 'K.CC.7'),
+    Q('Which row puts the numbers in order from biggest to smallest?', cards([4, 10, 7], 'red'), '10, 7, 4', ['4, 7, 10', '7, 10, 4', '10, 4, 7'], 'K.CC.7'),
+    Q('Which of these numbers is bigger than three and smaller than seven?', cards([3, null, 7], 'blue'), '5', ['2', '8', '7'], 'K.CC.7'),
+    Q('Put four, six and nine in order from smallest to biggest. Which number goes in the middle?', cards([9, 4, 6], 'purple'), '6', ['4', '9', '7'], 'K.CC.7')
   ]);
   function frame5(items, x0, y0) { var s = '', i; for (i = 0; i < 5; i++) { var cx = x0 + i * 44; s += '<rect x="' + (cx - 20) + '" y="' + (y0 - 20) + '" width="40" height="40" fill="#fff" stroke="#9ccaf6" stroke-width="3"/>'; var it = items[i]; if (it) s += it.k === 'apple' ? art('apple', cx, y0, 34) : shape(it.k, cx, y0, 14, it.c); } return s; }
   function fill(n, k, c, total) { var a = [], i; for (i = 0; i < (total || 5); i++) a.push(i < n ? { k: k, c: c } : null); return a; }
@@ -317,7 +317,7 @@
   pq('k-m-17', 3, 'How many tens and ones? This shows a teen number.', '1 ten and 2 ones', ['1 ten and 3 ones', '1 ten and 1 one', '2 tens and 1 one'], 'K.NBT.1');
   pq('k-m-17', 5, 'How many tens and ones? This shows a teen number.', '1 ten and 1 one', ['1 ten and 2 ones', '1 ten and 0 ones', '2 tens and 1 one'], 'K.NBT.1');
   P('k-m-13', 10, { q: 'Solve the subtraction.' });
-  [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'Enrichment: three lengths' }); });
+  [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'K.MD.2' }); });
   pq('k-m-23', 2, 'What shape is this?', 'square', ['circle', 'triangle', 'hexagon'], 'K.G.2');
   [6, 7, 8].forEach(function (n) { P('k-m-23', n, { standard: 'K.G.4' }); });
   pq('k-m-23', 9, 'Does this shape have straight sides or corners?', 'neither', ['straight sides', 'corners'], 'K.G.4');
