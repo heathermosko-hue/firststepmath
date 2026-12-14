@@ -46,3 +46,4 @@
 .kv-bc a,.crumb a{color:#1e6edc!important;font-weight:700;text-decoration:none}
 .kv-bc [aria-current],.crumb [aria-current]{color:#0f1e64!important;font-weight:800}
 @media(max-width:600px){body{font-size:17px}.kv-bc,.crumb{font-size:1rem!important}.fsm-top .kv-mm nav a{font-size:1.05rem}}
+.crumbs{font-size:1rem!important}.crumbs a{color:#1e6edc!important;font-weight:700}.crumbs [aria-current]{color:#0f1e64!important;font-weight:800}.crumbs li+li:before{content:"\203A";color:#8a97c0}
