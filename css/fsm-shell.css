@@ -30,3 +30,9 @@
 @media(max-width:600px){.fsm-free{font-size:.8rem;padding:3px 8px}}
 .fsm-top .kv-mm:not([open])>nav{display:none!important}
 .fsm-top nav a{box-shadow:none;text-shadow:none}
+.fsm-top .kv-mi.kv-close{display:none}
+.fsm-top .kv-mm[open] .kv-mi.kv-open{display:none}.fsm-top .kv-mm[open] .kv-mi.kv-close{display:block}
+@media(min-width:900px){.fsm-top .kv-mi{display:none!important}}
+.crumbs ol{flex-wrap:nowrap!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}
+.crumbs{overflow:hidden}
+@media(max-width:600px){.crumbs li:not(:first-child):not(:last-child){display:none}.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;max-width:70vw}}
