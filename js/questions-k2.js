@@ -128,4 +128,23 @@
     Q('Which group needs one more square to have as many as the blue group?', labeled([[Sh('square', 'red'), 2], [Sh('square', 'blue'), 4], [Sh('square', 'green'), 3]], [Sh('circle', 'red'), Sh('circle', 'blue'), Sh('circle', 'green')]), 'Green', ['Red', 'Blue'], 'K.CC.6'),
     Q('How many more bananas are there than oranges?', labeled([[A('apple'), 3], [A('banana'), 6], [A('orange'), 1]], null), '5', ['3', '6', '4'], 'Enrichment: how many more')
   ]);
+
+  /* ---------- position words (blue box scenes) ---------- */
+  function bx(x, y, w, h, open) { var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#4a8be0" stroke="#164f95" stroke-width="3"/>'; if (open) s += '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="' + (w - 12) + '" height="' + (h * 0.35) + '" fill="#2f5fa8"/>'; else s += '<line x1="' + x + '" y1="' + (y + 14) + '" x2="' + (x + w) + '" y2="' + (y + 14) + '" stroke="#164f95" stroke-width="3"/>'; return s; }
+  function ball(cx, cy, r) { return shape('circle', cx, cy, r, 'red'); }
+  function pgrnd(inner) { return svg(320, 190, '<line x1="10" y1="170" x2="310" y2="170" stroke="#cfd8ee" stroke-width="3"/>' + inner); }
+  var POS = ['Above', 'Below', 'Inside', 'Beside', 'Behind', 'In front of'];
+  function PQ(q, vis, ans, opts, std) { return Q(q, vis, ans, opts.filter(function (o) { return o !== ans; }), std || 'K.G.1'); }
+  def('k-m-25', 'Where Is It? Position Words', 'K.G.1', [
+    PQ('Where is the yellow star compared to the box? Is it below or above the box?', pgrnd(bx(100, 100, 120, 70) + shape('star', 160, 40, 24, 'yellow')), 'Above', ['Below', 'Above']),
+    PQ('Is the red ball inside or beside the box?', pgrnd(bx(100, 90, 120, 80, true) + ball(160, 112, 16)), 'Inside', ['Inside', 'Beside']),
+    PQ('Where is the green circle compared to the box?', pgrnd('<rect x="105" y="80" width="10" height="50" fill="#164f95"/><rect x="205" y="80" width="10" height="50" fill="#164f95"/><line x1="100" y1="130" x2="100" y2="170" stroke="#164f95" stroke-width="6"/><line x1="220" y1="130" x2="220" y2="170" stroke="#164f95" stroke-width="6"/>' + bx(90, 50, 140, 80) + shape('circle', 160, 152, 16, 'green')), 'Below', ['Above', 'Inside', 'Below']),
+    PQ('Where is the yellow star compared to the box?', pgrnd(bx(60, 100, 110, 70) + shape('star', 240, 142, 26, 'yellow')), 'Beside', ['Behind', 'Beside', 'Above']),
+    PQ('Where is the red ball compared to the box?', pgrnd(bx(90, 70, 140, 100) + ball(160, 148, 24)), 'In front of', ['Behind', 'Inside', 'In front of']),
+    PQ('Where is the yellow star compared to the box?', pgrnd(shape('star', 160, 108, 46, 'yellow') + bx(90, 112, 140, 58)), 'Behind', ['Behind', 'In front of', 'Beside']),
+    PQ('Which shape is next to the box?', pgrnd(bx(60, 100, 110, 70) + shape('circle', 205, 148, 20, 'red') + shape('star', 115, 42, 24, 'yellow') + shape('triangle', 115, 140, 14, 'green')), 'The red circle', ['The yellow star', 'The red circle', 'The green triangle']),
+    PQ('Which shape is in front of the box?', pgrnd(shape('star', 150, 100, 36, 'yellow') + bx(90, 90, 120, 80) + shape('circle', 150, 138, 22, 'red') + shape('square', 262, 148, 18, 'green')), 'The red circle', ['The green square', 'The yellow star', 'The red circle']),
+    PQ('Which shape is directly below the yellow star?', svg(220, 180, shape('star', 55, 45, 30, 'yellow') + shape('triangle', 165, 45, 28, 'purple') + shape('circle', 55, 135, 28, 'blue') + shape('square', 165, 135, 28, 'green')), 'The blue circle', ['The purple triangle', 'The green square', 'The yellow star', 'The blue circle']),
+    PQ('Which shape is above the box and beside the star?', pgrnd(bx(70, 100, 180, 70, true) + shape('triangle', 160, 135, 14, 'green') + shape('star', 110, 48, 24, 'yellow') + shape('circle', 170, 48, 20, 'red') + '<path d="M285 150c-8-10-14-4-14 2s8 10 14 16c6-6 14-10 14-16s-6-12-14-2z" fill="#f28a1a"/>' + shape('square', 30, 150, 14, 'purple')), 'The red circle', ['The green triangle', 'The orange heart', 'The purple square', 'The red circle'])
+  ]);
 })();
