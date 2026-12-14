@@ -297,4 +297,31 @@
     Q('Which row counts by twos?', svg(300, 90, card(10, 20, 2, 'blue') + card(120, 20, 4, 'blue') + card(230, 20, 6, 'blue') + '<path d="M56 20q32-30 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/><path d="M166 20q32-30 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/>' + t(88, 14, '+2', 18, '#0f1e64') + t(198, 14, '+2', 18, '#0f1e64')), '2, 4, 6, 8', ['2, 3, 4, 5', '2, 5, 8, 11'], 'Enrichment: counting by twos'),
     Q('Count backward. Twenty, nineteen, blank, blank, sixteen, fifteen. Which two numbers fill the spaces in the right order?', cards([20, 19, null, null, 16, 15], 'purple'), '18, 17', ['17, 18', '18, 16', '19, 18'], 'K.CC.1')
   ]);
+
+  /* ---------- PART 2 review fixes on existing sets (14 Dec) ---------- */
+  function P(id, n, o) { var q = K[id].questions[n - 1], k; for (k in o) q[k] = o[k]; }
+  function A(correct, wrongs) { return { answers: [correct].concat(wrongs), correct: correct }; }
+  function pq(id, n, text, correct, wrongs, std, vis) { var o = A(correct, wrongs); o.q = text; if (std) o.standard = std; if (vis !== undefined) o.visual = vis; P(id, n, o); }
+  function crossed(total, gone) { var i, o = ''; for (i = 0; i < total; i++) { o += shape('star', 30 + i * 44, 34, 17, 'yellow'); if (i >= total - gone) o += '<line x1="' + (12 + i * 44) + '" y1="16" x2="' + (48 + i * 44) + '" y2="52" stroke="#e03a3a" stroke-width="5"/><line x1="' + (48 + i * 44) + '" y1="16" x2="' + (12 + i * 44) + '" y2="52" stroke="#e03a3a" stroke-width="5"/>'; } return svg(total * 44 + 16, 70, o); }
+  pq('k-m-03', 8, 'Tap the number seventeen.', '17', ['70', '16', '11'], 'K.CC.3');
+  P('k-m-03', 9, { standard: 'K.CC.2' }); P('k-m-03', 10, { standard: 'K.CC.2' });
+  pq('k-m-04', 9, 'Start at 2. What number comes next?', '3', ['2', '4', '1'], 'K.CC.2', null);
+  pq('k-m-04', 10, 'Start at 6. Count on two more numbers. Where do you stop?', '8', ['7', '9', '6'], 'K.CC.2');
+  pq('k-m-07', 7, 'Which group has more, or do they have the same number?', 'Same', ['Red circles', 'Blue squares'], 'K.CC.6');
+  pq('k-m-07', 8, 'Do these groups have the same number?', 'Yes', ['No'], 'K.CC.6');
+  pq('k-m-07', 10, 'Which group has fewer, or do they have the same number?', 'Same', ['Red circles', 'Blue squares'], 'K.CC.6');
+  P('k-m-09', 4, { q: 'Put the red dots and blue dots together. How many in all?' });
+  P('k-m-09', 5, { q: 'Put the red dots and blue dots together. How many in all?', visual: { type: 'tenframe_add', a: 3, b: 4 } }); pq('k-m-09', 5, 'Put the red dots and blue dots together. How many in all?', '7', ['6', '8', '5'], 'K.OA.1', { type: 'tenframe_add', a: 3, b: 4 });
+  pq('k-m-09', 9, 'There are 2 stars and 3 stars. Which addition sentence matches the picture?', '2 + 3', ['2 − 3', '3 − 2'], 'K.OA.1', svg(320, 90, shape('star', 40, 45, 20, 'yellow') + shape('star', 90, 45, 20, 'yellow') + t(150, 55, '+', 36, '#0f1e64') + shape('star', 210, 45, 20, 'orange') + shape('star', 260, 45, 20, 'orange') + shape('star', 310, 45, 20, 'orange')));
+  pq('k-m-13', 8, 'There were 5 stars. 2 are crossed out. Which subtraction sentence matches?', '5 − 2', ['5 + 2', '2 + 3'], 'K.OA.1', crossed(5, 2));
+  pq('k-m-17', 3, 'How many tens and ones? This shows a teen number.', '1 ten and 2 ones', ['1 ten and 3 ones', '1 ten and 1 one', '2 tens and 1 one'], 'K.NBT.1');
+  pq('k-m-17', 5, 'How many tens and ones? This shows a teen number.', '1 ten and 1 one', ['1 ten and 2 ones', '1 ten and 0 ones', '2 tens and 1 one'], 'K.NBT.1');
+  [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'Enrichment: compare three lengths' }); });
+  pq('k-m-23', 2, 'What shape is this?', 'square', ['circle', 'triangle', 'hexagon'], 'K.G.2');
+  [6, 7, 8].forEach(function (n) { P('k-m-23', n, { standard: 'K.G.4' }); });
+  pq('k-m-23', 9, 'Does this shape have straight sides or corners?', 'neither', ['straight sides', 'corners'], 'K.G.4');
+  P('k-m-24', 5, { standard: 'K.G.4' }); P('k-m-24', 6, { standard: 'K.G.4' });
+  pq('k-m-24', 7, 'Is this shape flat or solid?', 'flat', ['solid'], 'K.G.3');
+  P('k-m-24', 8, { standard: 'K.G.3' });
+  pq('k-m-24', 10, 'Which shape has one pointed tip and a round, flat bottom?', 'cone', ['cube', 'sphere', 'cylinder'], 'K.G.4');
 })();
