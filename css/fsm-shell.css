@@ -38,7 +38,7 @@
 @media(max-width:600px){.crumbs li:not(:first-child):not(:last-child){display:none}.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;max-width:70vw}}
 
 /* 14 Dec audit items 6+10: logo size, one phone row, breadcrumbs, text size */
-.fsm-top .kv-logo img{height:44px!important}
+.fsm-top .kv-logo img{height:44px!important;width:auto!important}
 @media(min-width:900px){.fsm-top .kv-logo img{height:52px!important}}
 .fsm-top .kv-sub a.on{background:#1e6edc!important;color:#fff!important}
 .fsm-top .kv-mm nav a[aria-current],.fsm-top .kv-mm nav a.on{background:#eaf3ff;color:#1e6edc;font-weight:800;box-shadow:inset 4px 0 0 #1e6edc}
