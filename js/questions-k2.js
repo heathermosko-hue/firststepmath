@@ -316,6 +316,7 @@
   pq('k-m-13', 8, 'There were 5 stars. 2 are crossed out. Which subtraction sentence matches?', '5 − 2', ['5 + 2', '2 + 3'], 'K.OA.1', crossed(5, 2));
   pq('k-m-17', 3, 'How many tens and ones? This shows a teen number.', '1 ten and 2 ones', ['1 ten and 3 ones', '1 ten and 1 one', '2 tens and 1 one'], 'K.NBT.1');
   pq('k-m-17', 5, 'How many tens and ones? This shows a teen number.', '1 ten and 1 one', ['1 ten and 2 ones', '1 ten and 0 ones', '2 tens and 1 one'], 'K.NBT.1');
+  P('k-m-13', 10, { q: 'Solve the subtraction.' });
   [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'Enrichment: three lengths' }); });
   pq('k-m-23', 2, 'What shape is this?', 'square', ['circle', 'triangle', 'hexagon'], 'K.G.2');
   [6, 7, 8].forEach(function (n) { P('k-m-23', n, { standard: 'K.G.4' }); });
