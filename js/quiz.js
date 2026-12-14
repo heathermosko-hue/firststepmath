@@ -693,7 +693,7 @@ function showQuestion() {
 
   const stdBadge = document.getElementById('standardBadge');
   const STD_PLAIN = {"K.CC.1": "Count to 100", "K.CC.2": "Count forward", "K.CC.3": "Write numbers 0 to 20", "K.CC.4": "Count objects", "K.CC.5": "How many?", "K.CC.6": "Compare groups", "K.CC.7": "Compare numbers", "K.OA.1": "Add and take away", "K.OA.2": "Number stories", "K.OA.3": "Break numbers apart", "K.OA.4": "Make 10", "K.OA.5": "Add and take away to 5", "K.NBT.1": "Teen numbers", "K.MD.1": "Things we measure", "K.MD.2": "Compare objects", "K.MD.3": "Sort and count", "K.G.1": "Position words", "K.G.2": "Name shapes", "K.G.3": "Flat and solid shapes", "K.G.4": "Describe shapes", "K.G.5": "Build shapes", "K.G.6": "Join shapes"};
-  if (stdBadge) { const codes = (q.standard || '').split(/[,;]\s*/); const first = (q.standard || '').match(/K\.[A-Z]+\.\d/); stdBadge.textContent = first && STD_PLAIN[first[0]] ? STD_PLAIN[first[0]] : (q.standard && !/^K\./.test(q.standard) ? q.standard : ''); stdBadge.setAttribute('data-code', q.standard || ''); }
+  if (stdBadge) { const codes = (q.standard || '').split(/[,;]\s*/); const first = (q.standard || '').match(/K\.[A-Z]+\.\d/); stdBadge.textContent = first && STD_PLAIN[first[0]] ? STD_PLAIN[first[0]] : (q.standard && !/^K\./.test(q.standard) && !/^Enrichment/i.test(q.standard) ? q.standard : ''); stdBadge.setAttribute('data-code', q.standard || ''); }
 
   // Hide submit row (shown only for MC questions)
   const submitRowEl = document.getElementById('submitRow');
