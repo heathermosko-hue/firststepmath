@@ -185,11 +185,11 @@
     Q('What shape will these two squares make when we put their sides together?', svg(330, 120, big('square', 100, 60, 40, 'blue') + big('square', 230, 60, 40, 'blue') + '<text x="165" y="68" text-anchor="middle" font-size="28" fill="#0f1e64">→ ←</text>'), lab('rectangle', 'Wide rectangle'), [lab('triangle', 'Triangle'), lab('circle', 'Circle')], 'K.G.6'),
     Q('Use one stick for each side. How many sticks do you need to make this shape?', svg(330, 150, '<polygon points="' + pts(hexPts(100, 75, 55)) + '" fill="none" stroke="#8a4fd0" stroke-width="8"/><line x1="230" y1="75" x2="285" y2="75" stroke="#b5762a" stroke-width="9" stroke-linecap="round"/>'), '6', ['4', '5', '7'], 'K.G.4'),
     Q('Which solid shape looks like this clay ball?', svg(200, 120, '<circle cx="100" cy="60" r="48" fill="#4fb85f"/><circle cx="82" cy="42" r="12" fill="#fff" opacity=".35"/>'), lab('sphere', 'Sphere', 'blue'), [lab('cube', 'Cube', 'blue'), lab('cone', 'Cone', 'blue'), lab('cylinder', 'Cylinder', 'blue')], 'K.G.2'),
-    Q('What shape will these two pieces make when their straight sides touch?', svg(330, 110, '<path d="M110 40a50 50 0 0 1 100 0z" fill="#f28a1a"/><path d="M110 40a50 50 0 0 0 100 0z" fill="#f28a1a"/>'), lab('circle', 'Circle', 'orange'), [lab('oval', 'Oval', 'orange'), lab('square', 'Square', 'orange'), lab('triangle', 'Triangle', 'orange')], 'K.G.6'),
+    Q('What shape will these two pieces make when their straight sides touch?', svg(330, 120, '<path d="M110 20a50 50 0 0 0 0 100z" transform="translate(-50 0)" fill="#f28a1a"/><path d="M220 20a50 50 0 0 1 0 100z" transform="translate(50 0)" fill="#f28a1a"/><text x="165" y="76" text-anchor="middle" font-size="26" fill="#0f1e64">→ ←</text>'), lab('circle', 'Circle', 'orange'), [lab('oval', 'Oval', 'orange'), lab('square', 'Square', 'orange'), lab('triangle', 'Triangle', 'orange')], 'K.G.6'),
     Q('What shape will these triangles make when their long sides touch?', svg(330, 130, '<polygon points="40,20 40,100 120,100" fill="#e03a3a"/><polygon points="150,20 230,20 230,100" fill="#2f6fe0" transform="translate(30 0)"/><text x="145" y="66" text-anchor="middle" font-size="26" fill="#0f1e64">→ ←</text>'), lab('square', 'Square'), [lab('rectangle', 'Long rectangle'), lab('circle', 'Circle'), lab('pentagon', 'Pentagon')], 'K.G.6')
   ]);
   /* number cards */
-  function card(x, y, label, col) { return '<rect x="' + x + '" y="' + y + '" width="46" height="56" rx="9" fill="' + (label === null ? '#fff' : COL[col || 'blue']) + '" stroke="' + (label === null ? '#9ca7d0' : '#0f1e64') + '" stroke-width="3"' + (label === null ? ' stroke-dasharray="5 4"' : '') + '/>' + (label === null ? t(x + 23, y + 38, '?', 28, '#9ca7d0') : t(x + 23, y + 38, label, String(label).length > 2 ? 18 : 26, '#fff')); }
+  function card(x, y, label, col) { return '<rect x="' + x + '" y="' + y + '" width="46" height="56" rx="9" fill="' + (label === null ? '#fff' : COL[col || 'blue']) + '" stroke="' + (label === null ? '#9ca7d0' : '#0f1e64') + '" stroke-width="3"' + (label === null ? ' stroke-dasharray="5 4"' : '') + '/>' + (label === null ? t(x + 23, y + 38, '?', 28, '#9ca7d0') : t(x + 23, y + 38, label, String(label).length > 2 ? 22 : 26, '#fff')); }
   function cards(list, col) { var w = list.length * 54 + 6, i, o = ''; for (i = 0; i < list.length; i++) o += card(6 + i * 54, 6, list[i], col); return svg(w, 70, o); }
   function nstr(n, mirror) { return '<svg viewBox="0 0 30 34" width="34" height="38" style="vertical-align:middle"><text x="' + (mirror ? -30 : 0) + '" y="28" font-size="32" font-weight="700" font-family="Comic Sans MS" fill="#0f1e64"' + (mirror ? ' transform="scale(-1 1)"' : '') + '>' + n + '</text></svg>'; }
   function dots(n, col, x0, y0) { var s = '', i; for (i = 0; i < n; i++) s += '<circle cx="' + (x0 + (i % 5) * 26) + '" cy="' + (y0 + Math.floor(i / 5) * 26) + '" r="10" fill="' + COL[col] + '"/>'; return s; }
@@ -249,7 +249,7 @@
     dotify([Q('Which container can hold the most water?', svg(320, 150, cyl(40, 'green', 80) + cyl(130, 'blue', 120) + cyl(220, 'orange', 45)), 'Blue', ['Orange', 'Green'], 'K.MD.2')])[0],
     dotify([Q('Which two glasses have the same amount of water?', glasses([['red', 0.5], ['blue', 0.5], ['green', 0.25]]), 'Red and Blue', ['Red and Green', 'Green and Blue'], 'K.MD.2')])[0],
     Q('Both cups are empty. We pour water into both at the same speed. Which cup will be full first?', svg(260, 190, faucet(50) + cyl(30, 'red', 60, 50).replace(/y="[^"]*"/, function (m) { return m; }) + faucet(170) + cyl(150, 'blue', 110, 50)), 'The red cup', ['The blue cup', 'Both cups'], 'K.MD.2'),
-    Q('Four small cups fill the blue jug. Six small cups fill the green jug. Which jug holds more water?', svg(340, 160, '<path d="M30 50h70l-6 80H36z" fill="#2f6fe0"/><path d="M190 50h70l-6 80h-58z" fill="#2fa84f"/>' + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (112 + (i % 2) * 22) + '" y="' + (84 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('') + [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="' + (272 + (i % 2) * 22) + '" y="' + (66 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('')), 'The green jug', ['The blue jug', 'Both jugs hold the same amount'], 'Enrichment: measuring with small cups'),
+    Q('Four small cups fill the blue jug. Six small cups fill the green jug. Which jug holds more water?', svg(340, 160, '<path d="M30 50h70l-6 80H36z" fill="#2f6fe0"/><path d="M190 50h70l-6 80h-58z" fill="#2fa84f"/>' + [0, 1, 2, 3].map(function (i) { return '<rect x="' + (112 + (i % 2) * 22) + '" y="' + (84 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('') + [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="' + (272 + (i % 2) * 22) + '" y="' + (66 + Math.floor(i / 2) * 22) + '" width="18" height="18" fill="#6fb8ff" stroke="#5a6aa0" stroke-width="2"/>'; }).join('')), 'The green jug', ['The blue jug', 'Both jugs hold the same amount'], 'Enrichment: cups'),
     dotify([Q('Which glass needs the least water to become full?', glasses([['red', 0], ['blue', 0.5], ['green', 0.75], ['yellow', 0.25]]), 'Green', ['Red', 'Yellow', 'Blue'], 'K.MD.2')])[0]
   ]);
   dotify(K['k-m-19'].questions.slice(7, 8)); 
@@ -259,13 +259,13 @@
     Q('Which number is greater?', cards([2, 5], 'blue'), '5', ['2'], 'K.CC.7'),
     Q('Which number is smaller?', cards([3, 7], 'green'), '3', ['7'], 'K.CC.7'),
     Q('Which two numbers are equal?', svg(380, 70, '<g>' + card(6, 6, 4, 'yellow') + card(60, 6, 6, 'yellow') + '</g>' + card(142, 6, 3, 'blue') + card(196, 6, 5, 'blue') + card(278, 6, 4, 'red') + card(332, 6, 4, 'red')), '4 and 4', ['4 and 6', '3 and 5'], 'K.CC.7'),
-    Q('Which number is the biggest?', cards([3, 8, 5], 'purple'), '8', ['3', '5'], 'Enrichment: compare three numbers'),
-    Q('Which number is the smallest?', cards([6, 2, 9], 'orange'), '2', ['6', '9'], 'Enrichment: compare three numbers'),
+    Q('Which number is the biggest?', cards([3, 8, 5], 'purple'), '8', ['3', '5'], 'Enrichment: three numbers'),
+    Q('Which number is the smallest?', cards([6, 2, 9], 'orange'), '2', ['6', '9'], 'Enrichment: three numbers'),
     Q('Which number is greater than seven?', cards([7], 'blue'), '9', ['6', '5'], 'K.CC.7'),
-    Q('Which row starts with the smallest number and ends with the biggest?', cards([5, 2, 8], 'green'), '2, 5, 8', ['5, 2, 8', '8, 5, 2', '2, 8, 5'], 'Enrichment: put numbers in order'),
-    Q('Which row puts the numbers in order from biggest to smallest?', cards([4, 10, 7], 'red'), '10, 7, 4', ['4, 7, 10', '7, 10, 4', '10, 4, 7'], 'Enrichment: put numbers in order'),
-    Q('Which of these numbers is bigger than three and smaller than seven?', cards([3, null, 7], 'blue'), '5', ['2', '8', '7'], 'Enrichment: compare numbers'),
-    Q('Put four, six and nine in order from smallest to biggest. Which number goes in the middle?', cards([9, 4, 6], 'purple'), '6', ['4', '9', '7'], 'Enrichment: put numbers in order')
+    Q('Which row starts with the smallest number and ends with the biggest?', cards([5, 2, 8], 'green'), '2, 5, 8', ['5, 2, 8', '8, 5, 2', '2, 8, 5'], 'Enrichment: order'),
+    Q('Which row puts the numbers in order from biggest to smallest?', cards([4, 10, 7], 'red'), '10, 7, 4', ['4, 7, 10', '7, 10, 4', '10, 4, 7'], 'Enrichment: order'),
+    Q('Which of these numbers is bigger than three and smaller than seven?', cards([3, null, 7], 'blue'), '5', ['2', '8', '7'], 'Enrichment: compare'),
+    Q('Put four, six and nine in order from smallest to biggest. Which number goes in the middle?', cards([9, 4, 6], 'purple'), '6', ['4', '9', '7'], 'Enrichment: order')
   ]);
   function frame5(items, x0, y0) { var s = '', i; for (i = 0; i < 5; i++) { var cx = x0 + i * 44; s += '<rect x="' + (cx - 20) + '" y="' + (y0 - 20) + '" width="40" height="40" fill="#fff" stroke="#9ccaf6" stroke-width="3"/>'; var it = items[i]; if (it) s += it.k === 'apple' ? art('apple', cx, y0, 34) : shape(it.k, cx, y0, 14, it.c); } return s; }
   function fill(n, k, c, total) { var a = [], i; for (i = 0; i < (total || 5); i++) a.push(i < n ? { k: k, c: c } : null); return a; }
@@ -294,14 +294,14 @@
     Q('Count backward from twenty. Twenty, nineteen, blank, seventeen, sixteen. What number is missing?', cards([20, 19, null, 17, 16], 'blue'), '18', ['21', '15'], 'K.CC.1'),
     Q('Count by fives. Five, ten, blank, twenty, twenty-five. What number is missing?', cards([5, 10, null, 20, 25], 'red'), '15', ['11', '12', '16'], 'Enrichment: counting by fives'),
     Q('Count backward with me. Twelve, eleven, ten. What comes next?', cards([12, 11, 10, null], 'green'), '9', ['11', '8', '0'], 'K.CC.1'),
-    Q('Which row counts by twos?', svg(300, 90, card(10, 20, 2, 'blue') + card(120, 20, 4, 'blue') + card(230, 20, 6, 'blue') + '<path d="M56 20q32-30 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/><path d="M166 20q32-30 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/>' + t(88, 14, '+2', 18, '#0f1e64') + t(198, 14, '+2', 18, '#0f1e64')), '2, 4, 6, 8', ['2, 3, 4, 5', '2, 5, 8, 11'], 'Enrichment: counting by twos'),
+    Q('Which row counts by twos?', svg(300, 100, card(10, 34, 2, 'blue') + card(120, 34, 4, 'blue') + card(230, 34, 6, 'blue') + '<path d="M56 34q32-22 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/><path d="M166 34q32-22 64 0" fill="none" stroke="#0f1e64" stroke-width="3"/>' + t(88, 14, '+2', 16, '#0f1e64') + t(198, 14, '+2', 16, '#0f1e64')), '2, 4, 6, 8', ['2, 3, 4, 5', '2, 5, 8, 11'], 'Enrichment: counting by twos'),
     Q('Count backward. Twenty, nineteen, blank, blank, sixteen, fifteen. Which two numbers fill the spaces in the right order?', cards([20, 19, null, null, 16, 15], 'purple'), '18, 17', ['17, 18', '18, 16', '19, 18'], 'K.CC.1')
   ]);
 
   /* ---------- PART 2 review fixes on existing sets (14 Dec) ---------- */
   function P(id, n, o) { var q = K[id].questions[n - 1], k; for (k in o) q[k] = o[k]; }
-  function A(correct, wrongs) { return { answers: [correct].concat(wrongs), correct: correct }; }
-  function pq(id, n, text, correct, wrongs, std, vis) { var o = A(correct, wrongs); o.q = text; if (std) o.standard = std; if (vis !== undefined) o.visual = vis; P(id, n, o); }
+  function ANS(correct, wrongs) { return { answers: [correct].concat(wrongs), correct: correct }; }
+  function pq(id, n, text, correct, wrongs, std, vis) { var o = ANS(correct, wrongs); o.q = text; if (std) o.standard = std; if (vis !== undefined) o.visual = vis; P(id, n, o); }
   function crossed(total, gone) { var i, o = ''; for (i = 0; i < total; i++) { o += shape('star', 30 + i * 44, 34, 17, 'yellow'); if (i >= total - gone) o += '<line x1="' + (12 + i * 44) + '" y1="16" x2="' + (48 + i * 44) + '" y2="52" stroke="#e03a3a" stroke-width="5"/><line x1="' + (48 + i * 44) + '" y1="16" x2="' + (12 + i * 44) + '" y2="52" stroke="#e03a3a" stroke-width="5"/>'; } return svg(total * 44 + 16, 70, o); }
   pq('k-m-03', 8, 'Tap the number seventeen.', '17', ['70', '16', '11'], 'K.CC.3');
   P('k-m-03', 9, { standard: 'K.CC.2' }); P('k-m-03', 10, { standard: 'K.CC.2' });
@@ -310,13 +310,13 @@
   pq('k-m-07', 7, 'Which group has more, or do they have the same number?', 'Same', ['Red circles', 'Blue squares'], 'K.CC.6');
   pq('k-m-07', 8, 'Do these groups have the same number?', 'Yes', ['No'], 'K.CC.6');
   pq('k-m-07', 10, 'Which group has fewer, or do they have the same number?', 'Same', ['Red circles', 'Blue squares'], 'K.CC.6');
-  P('k-m-09', 4, { q: 'Put the red dots and blue dots together. How many in all?' });
-  P('k-m-09', 5, { q: 'Put the red dots and blue dots together. How many in all?', visual: { type: 'tenframe_add', a: 3, b: 4 } }); pq('k-m-09', 5, 'Put the red dots and blue dots together. How many in all?', '7', ['6', '8', '5'], 'K.OA.1', { type: 'tenframe_add', a: 3, b: 4 });
-  pq('k-m-09', 9, 'There are 2 stars and 3 stars. Which addition sentence matches the picture?', '2 + 3', ['2 − 3', '3 − 2'], 'K.OA.1', svg(320, 90, shape('star', 40, 45, 20, 'yellow') + shape('star', 90, 45, 20, 'yellow') + t(150, 55, '+', 36, '#0f1e64') + shape('star', 210, 45, 20, 'orange') + shape('star', 260, 45, 20, 'orange') + shape('star', 310, 45, 20, 'orange')));
+  P('k-m-09', 4, { q: 'Put the red dots and yellow dots together. How many in all?' });
+  P('k-m-09', 5, { q: 'Put the red dots and yellow dots together. How many in all?', visual: { type: 'tenframe_add', a: 3, b: 4 } }); pq('k-m-09', 5, 'Put the red dots and yellow dots together. How many in all?', '7', ['6', '8', '5'], 'K.OA.1', { type: 'tenframe_add', a: 3, b: 4 });
+  pq('k-m-09', 9, 'There are 2 stars and 3 stars. Which addition sentence matches the picture?', '2 + 3', ['2 − 3', '3 − 2'], 'K.OA.1', svg(330, 90, shape('star', 30, 45, 20, 'yellow') + shape('star', 76, 45, 20, 'yellow') + t(130, 56, '+', 36, '#0f1e64') + shape('star', 185, 45, 20, 'orange') + shape('star', 231, 45, 20, 'orange') + shape('star', 277, 45, 20, 'orange')));
   pq('k-m-13', 8, 'There were 5 stars. 2 are crossed out. Which subtraction sentence matches?', '5 − 2', ['5 + 2', '2 + 3'], 'K.OA.1', crossed(5, 2));
   pq('k-m-17', 3, 'How many tens and ones? This shows a teen number.', '1 ten and 2 ones', ['1 ten and 3 ones', '1 ten and 1 one', '2 tens and 1 one'], 'K.NBT.1');
   pq('k-m-17', 5, 'How many tens and ones? This shows a teen number.', '1 ten and 1 one', ['1 ten and 2 ones', '1 ten and 0 ones', '2 tens and 1 one'], 'K.NBT.1');
-  [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'Enrichment: compare three lengths' }); });
+  [8, 9, 10].forEach(function (n) { P('k-m-18', n, { standard: 'Enrichment: three lengths' }); });
   pq('k-m-23', 2, 'What shape is this?', 'square', ['circle', 'triangle', 'hexagon'], 'K.G.2');
   [6, 7, 8].forEach(function (n) { P('k-m-23', n, { standard: 'K.G.4' }); });
   pq('k-m-23', 9, 'Does this shape have straight sides or corners?', 'neither', ['straight sides', 'corners'], 'K.G.4');
