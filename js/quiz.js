@@ -605,14 +605,15 @@ function setSoundBtn() {
     if (document.getElementById('soundBtn')) return;
     const b = document.createElement('button');
     b.type = 'button'; b.id = 'soundBtn';
-    b.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:900;min-height:44px;padding:0 14px;border-radius:50px;border:3px solid #0f1e64;background:#fff;color:#0f1e64;font:700 .95rem "Comic Sans MS","Comic Sans",Chalkboard SE,sans-serif;box-shadow:0 3px 0 #0f1e64;cursor:pointer;touch-action:manipulation';
+    b.style.cssText = 'white-space:nowrap;min-height:44px;padding:0 10px;border-radius:50px;border:2px solid #0f1e64;background:#fff;color:#0f1e64;font:700 .78rem "Comic Sans MS","Comic Sans",Chalkboard SE,sans-serif;cursor:pointer;touch-action:manipulation;margin-right:4px';
     b.addEventListener('click', () => {
       soundOn = !soundOn;
       try { localStorage.setItem('fsmSound', soundOn ? 'on' : 'off'); } catch (e) {}
       if (!soundOn) stopSpeech();
       setSoundBtn();
     });
-    document.body.appendChild(b);
+    const host = document.querySelector('.quiz-score-display');
+    if (host) host.insertBefore(b, host.firstChild); else document.body.appendChild(b);
     setSoundBtn();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
@@ -685,7 +686,7 @@ function showQuestion() {
   const q     = questions[currentIndex];
   const total = questions.length;
 
-  document.getElementById('questionCounter').textContent = `${currentIndex + 1} of ${total}`;
+  document.getElementById('questionCounter').textContent = `Question ${currentIndex + 1} of ${total}`;
   document.getElementById('progressBar').style.width     = `${((currentIndex + 1) / total) * 100}%`;
   document.getElementById('questionText').textContent    = q.q;
   document.getElementById('currentScore').textContent   = score;
