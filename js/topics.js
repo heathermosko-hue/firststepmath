@@ -10,13 +10,13 @@
     ['Shapes & Positions', [['k-m-23', 'Flat Shapes'], ['k-m-24', 'Solid Shapes'], ['k-m-25', 'Where Is It? Position words'], ['k-m-26', 'Compare, Build and Join Shapes']]]
   ];
   var EXTRA = [
-    ['🧩 Math Board', P + 'tools/workspace.html'],
-    ['🧮 Teaching Tools', P + 'tools/'],
-    ['📌 Anchor Charts', 'https://www.firststepreading.com/curriculum/anchor-charts/'],
-    ['🎮 Games and Quizzes', P + 'quiz.html'],
-    ['🎬 Videos', P + 'index.html#kindergarten'],
-    ['🧰 Teacher Kit (all topics)', P + 'teacher-kit.html'],
-    ['📄 Worksheets', P + 'worksheets.html']
+    ['Math Board', P + 'tools/workspace.html'],
+    ['Teaching Tools', P + 'tools/'],
+    ['Anchor Charts', 'https://www.firststepreading.com/curriculum/anchor-charts/'],
+    ['Games and Quizzes', P + 'quiz.html'],
+    ['Videos', P + 'index.html#kindergarten'],
+    ['Teacher Kit (all topics)', P + 'teacher-kit.html'],
+    ['Worksheets', P + 'worksheets.html']
   ];
   var TRY = ['add', '10 frames', 'money', 'shapes', 'worksheet'];
   function e(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -48,7 +48,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'topicsBtn'; b.className = 'tp-btn';
     b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'topicsPanel');
-    b.innerHTML = '🔍 Topics ▾';
+    b.innerHTML = 'Topics ▾';
     b.setAttribute('aria-label', 'Topics and search');
     var lists = '<div id="tpLists"><div class="ex">' + EXTRA.map(function (x) { return '<a href="' + x[1] + '">' + e(x[0]) + '</a>'; }).join('') + '</div>';
     G.forEach(function (g) {

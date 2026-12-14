@@ -597,7 +597,7 @@ function speakText(parts) {
 function setSoundBtn() {
   const b = document.getElementById('soundBtn');
   if (!b) return;
-  b.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
+  b.innerHTML = soundOn ? '<img src="img/ui/fsm/speaker-on.webp" alt="" width="20" height="20" style="vertical-align:middle"> Sound on' : '<img src="img/ui/fsm/speaker-off.webp" alt="" width="20" height="20" style="vertical-align:middle"> Sound off';
   b.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
 }
 (function () {
@@ -748,7 +748,7 @@ function showQuestion() {
       btn.className   = 'answer-btn';
       btn.dataset.val = answer;
       const hasWords = /[a-zA-Z]/.test(answer);
-      btn.innerHTML   = `<span class="ans-text">${answer}</span>${hasWords ? '<span class="ans-speak" role="button" title="Hear this answer" aria-label="Listen">🔊</span>' : ''}`;
+      btn.innerHTML   = `<span class="ans-text">${answer}</span>${hasWords ? '<span class="ans-speak" role="button" title="Hear this answer" aria-label="Listen"><img src="img/ui/fsm/speaker-on.webp" alt="" width="22" height="22" style="vertical-align:middle"></span>' : ''}`;
       if (hasWords) {
         btn.querySelector('.ans-speak').addEventListener('click', e => {
           e.stopPropagation();
