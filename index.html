@@ -163,7 +163,7 @@ function setOpen(s,on){s.classList.toggle('open',on);var b=s.querySelector('.kst
 strs.forEach(function(s){s.querySelector('.kstrh').addEventListener('click',function(){setOpen(s,!s.classList.contains('open'))})});
 var AL={'k-cc':'cc','k-oa':'add','k-nbt':'pv','k-md':'meas','k-g':'geo'};
 function openFor(id){id=AL[id]||id;var el=id&&document.getElementById(id);if(!el)return;var s=el.closest('.kstr');if(s&&!s.classList.contains('open'))setOpen(s,true)}
-document.addEventListener('click',function(e){var a=e.target.closest('a.kn');if(!a)return;e.preventDefault();var n=a.dataset.n,c=document.querySelector('.kc[data-n="'+n+'"]');setOpen(a.closest('.kstr'),true);if(c){c.scrollIntoView({block:'center'});c.style.outline='4px solid #ff6b35';setTimeout(function(){c.style.outline=''},2500)}});
+document.addEventListener('click',function(e){var a=e.target.closest('a.kn');if(!a)return;e.preventDefault();var n=a.dataset.n,c=document.querySelector('.kc[data-n="'+n+'"]');setOpen(a.closest('.kstr'),true);if(c){c.scrollIntoView({block:'center'});c.style.outline='4px solid #0f1e64';setTimeout(function(){c.style.outline=''},2500)}});
 window.addEventListener('hashchange',function(){var h=location.hash.slice(1);openFor(h);if(AL[h]){var e=document.getElementById(AL[h]);if(e)e.scrollIntoView()}});openFor(location.hash.slice(1));if(AL[location.hash.slice(1)]){var e0=document.getElementById(AL[location.hash.slice(1)]);if(e0)setTimeout(function(){e0.scrollIntoView()},50)}
 document.addEventListener('DOMContentLoaded',function(){var xt=document.querySelector('.kx-t'),xb=document.getElementById('kxtra');
 function xo(on){xb.hidden=!on;xt.setAttribute('aria-expanded',on);xt.parentNode.classList.toggle('open',on)}
