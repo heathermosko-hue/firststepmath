@@ -1,6 +1,6 @@
 /* FirstStepMath - per-topic Kindergarten quizzes (one quiz per topic page k-m-XX).
    Every question is multiple choice, picture based (SVG pictures drawn here, no emoji),
-   and tests only THIS topic's skill and California K standard. 13 Dec 2026. */
+   and tests only THIS topic's skill and Common Core Kindergarten standard. 13 Dec 2026. */
 (function () {
   var K = QUESTIONS.kindergarten;
   var COL = { red: '#e03a3a', blue: '#2f6fe0', green: '#2aa05a', yellow: '#f2b61f', purple: '#8a4fd6', orange: '#f07a1a' };

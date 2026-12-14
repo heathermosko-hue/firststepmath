@@ -3,11 +3,11 @@
   var s = document.currentScript || document.querySelector('script[src*="topics.js"]');
   var P = (s && s.getAttribute('src') || 'js/topics.js').replace(/js\/topics\.js.*$/, '');
   var G = [
-    ['Counting and Cardinality', [['k-m-01', 'Count Objects to 10'], ['k-m-02', 'Numbers 0 to 10: know and write them'], ['k-m-04', 'Count On and One More'], ['k-m-07', 'More, Less, Equal'], ['k-m-08', 'Compare and Order Numbers']]],
-    ['Adding and Subtracting', [['k-m-09', 'What Is Adding?'], ['k-m-10', 'Adding Within 5 and 10'], ['k-m-11', 'Addition Stories'], ['k-m-12', 'Number Bonds'], ['k-m-13', 'What Is Subtracting?'], ['k-m-14', 'Subtracting Within 5 and 10'], ['k-m-15', 'Subtraction Stories']]],
-    ['Teen Numbers and Place Value', [['k-m-03', 'Numbers 11 to 20'], ['k-m-17', 'Tens and Ones: teen numbers']]],
-    ['Measurement and Data', [['k-m-18', 'Long, Short, Tall'], ['k-m-19', 'Weight and Capacity'], ['k-m-20', 'Measure It'], ['k-m-21', 'Sorting and Counting Groups'], ['k-m-22', 'Graphs: Picture and Bar']]],
-    ['Shapes and Geometry', [['k-m-23', 'Flat Shapes'], ['k-m-24', 'Solid Shapes'], ['k-m-25', 'Where Is It? Position words'], ['k-m-26', 'Compare, Build and Join Shapes']]]
+    ['Counting & Numbers', [['k-m-01', 'Count Objects to 10'], ['k-m-02', 'Numbers 0 to 10: know and write them'], ['k-m-04', 'Count On and One More'], ['k-m-07', 'More, Less, Equal'], ['k-m-08', 'Compare and Order Numbers']]],
+    ['Addition & Subtraction', [['k-m-09', 'What Is Adding?'], ['k-m-10', 'Adding Within 5 and 10'], ['k-m-11', 'Addition Stories'], ['k-m-12', 'Number Bonds'], ['k-m-13', 'What Is Subtracting?'], ['k-m-14', 'Subtracting Within 5 and 10'], ['k-m-15', 'Subtraction Stories']]],
+    ['Teen Numbers & Place Value', [['k-m-03', 'Numbers 11 to 20'], ['k-m-17', 'Tens and Ones: teen numbers']]],
+    ['Measurement & Data', [['k-m-18', 'Long, Short, Tall'], ['k-m-19', 'Weight and Capacity'], ['k-m-20', 'Measure It'], ['k-m-21', 'Sorting and Counting Groups'], ['k-m-22', 'Graphs: Picture and Bar']]],
+    ['Shapes & Positions', [['k-m-23', 'Flat Shapes'], ['k-m-24', 'Solid Shapes'], ['k-m-25', 'Where Is It? Position words'], ['k-m-26', 'Compare, Build and Join Shapes']]]
   ];
   var EXTRA = [
     ['🧩 Math Board', P + 'tools/workspace.html'],
@@ -24,7 +24,7 @@
   if (/\/tools\/?$/.test(location.pathname)) here = 'tools/index.html';
   function loadIndex(cb) {
     if (window.FSM_INDEX) return cb();
-    var x = document.createElement('script'); x.src = P + 'js/search-index.js?v=6'; x.onload = cb; document.head.appendChild(x);
+    var x = document.createElement('script'); x.src = P + 'js/search-index.js?v=7'; x.onload = cb; document.head.appendChild(x);
   }
   function build() {
     if (document.getElementById('topicsBtn')) return;

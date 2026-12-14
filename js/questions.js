@@ -1,6 +1,6 @@
 /* ============================================
    FirstStepMath – Question Bank
-   Aligned to Common Core (California / Ontario)
+   Aligned to Common Core (Common Core)
    PK–Grade 2
 
    Visual types (for MC questions):
