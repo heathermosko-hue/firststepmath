@@ -49,7 +49,7 @@
       var k = order[i];
       s += k === 'ok' ? blocks(40, ys[i] + 22, len) : k === 'gap' ? blocks(40, ys[i] + 22, len, 10) : blocks(40, ys[i] + 22, len, 0, 10);
     }
-    return svg(40 + len * UNIT + 40, 230, s);
+    return svg(40 + len * UNIT + 40, 255, s);
   }
   var ENR = 'Enrichment: measuring with blocks';
   def('k-m-20', 'Measure It', 'K.MD.1-2', [
