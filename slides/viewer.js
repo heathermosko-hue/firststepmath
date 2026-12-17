@@ -1,0 +1,45 @@
+(function(){
+var C=window.SLIDECFG,N=C.n,i=1,INDEX=null,DATA={},stage=document.getElementById('stage'),im=document.getElementById('im');
+function pad(k){return (k<10?'0':'')+k}
+function ldJSON(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function clear(){var o=stage.querySelectorAll('.ob,.nb,.ans,.rs,.hint');for(var k=0;k<o.length;k++)o[k].remove()}
+function pct(v,t){return (v/t*100)+'%'}
+function build(d){
+ clear();var W=1280,H=720,taps=0,tot=d.objects.length,obs=[],nbs=[];
+ im.src='interactive/'+(d.image||pad(i)+'-clean.png').replace('.png','.jpg')+'?v='+C.v;
+ d.objects.forEach(function(o,k){
+  var nb=d.numbers&&d.numbers[k],n;
+  if(nb){n=document.createElement('div');n.className='nb';n.setAttribute('aria-hidden','true');
+   n.style.cssText='left:'+pct(nb.x,W)+';top:'+pct(nb.y,H)+';width:'+pct(nb.w,W)+';height:'+pct(nb.h,H)+';font-size:calc('+(nb.size||44)+'/1280*100cqw);'+(nb.fill?'background:'+nb.fill+';':'')+(nb.border?'border-color:'+nb.border+';':'')+(nb.color?'color:'+nb.color+';':'');
+   stage.appendChild(n);}
+  nbs.push(n);
+  var b=document.createElement('button');b.type='button';b.className='ob';b.setAttribute('aria-label','Count object '+(k+1));
+  b.style.cssText='left:'+pct(o.x,W)+';top:'+pct(o.y,H)+';width:'+pct(o.w,W)+';height:'+pct(o.h,H);
+  b.addEventListener('click',function(e){e.stopPropagation();if(b.classList.contains('lit'))return;taps++;b.classList.add('lit');b.setAttribute('aria-label','Counted '+taps);
+   if(nbs[k]){nbs[k].textContent=taps;nbs[k].classList.add('on');}
+   if(taps===tot)finish();});
+  stage.appendChild(b);obs.push(b);});
+ var a=null;if(d.answer){a=document.createElement('div');a.className='ans';a.setAttribute('aria-live','polite');
+  a.style.cssText='left:'+pct(d.answer.x,W)+';top:'+pct(d.answer.y,H)+';width:'+pct(d.answer.w,W)+';height:'+pct(d.answer.h,H)+';font-size:calc('+(d.answer.size||48)+'/1280*100cqw);'+(d.answer.fill?'background:'+d.answer.fill+';':'')+(d.answer.border?'border-color:'+d.answer.border+';':'')+(d.answer.color?'color:'+d.answer.color+';':'');
+  a.textContent=(d.answer.prefix||'')+d.answer.text;stage.appendChild(a);}
+ function finish(){obs.forEach(function(o){o.classList.remove('lit');void o.offsetWidth;o.classList.add('lit','blink')});
+  setTimeout(function(){if(a)a.classList.add('on')},900);}
+ var r=document.createElement('button');r.type='button';r.className='rs';r.textContent='Reset';r.addEventListener('click',function(e){e.stopPropagation();build(d)});stage.appendChild(r);
+ var h=document.createElement('div');h.className='hint';h.innerHTML='<span>Tap each one to count</span>';stage.appendChild(h);
+ obs.forEach(function(o){o.addEventListener('click',function(){h.style.display='none'},{once:true})});
+}
+function show(){
+ document.getElementById('n').textContent=i+' of '+N;document.getElementById('pv').disabled=i<=1;document.getElementById('nx').disabled=i>=N;
+ clear();im.src=pad(i)+'.jpg?v='+C.v;
+ if(INDEX&&INDEX.indexOf(i)>-1){var k=i;(DATA[k]?Promise.resolve(DATA[k]):ldJSON('interactive/'+pad(k)+'.json').then(function(d){DATA[k]=d;return d})).then(function(d){if(i===k&&d&&d.objects&&d.objects.length)build(d)}).catch(function(){})}
+}
+function go(d){var j=i+d;if(j>=1&&j<=N){i=j;show()}}
+document.getElementById('pv').onclick=function(){go(-1)};document.getElementById('nx').onclick=function(){go(1)};
+document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='BUTTON'||t==='A')return;if(e.key==='ArrowRight'||e.key===' '){go(1);e.preventDefault()}else if(e.key==='ArrowLeft')go(-1)});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'&&e.target.tagName==='BUTTON'&&!e.target.classList.contains('ob'))return});
+var x0=null,y0=null,st=document.getElementById('st');
+st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+im.addEventListener('click',function(){if(!stage.querySelector('.ob'))go(1)});
+ldJSON('interactive/INDEX.json').then(function(d){INDEX=d.slides||[]}).catch(function(){INDEX=null}).then(show);
+})();

@@ -1,0 +1,33 @@
+body{margin:0;font-family:'Comic Sans MS','Comic Neue',sans-serif;background:#0f1e64;color:#fff}
+.vh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;background:#cfe8ff;color:#0f1e64}
+.vh h1{font-size:1.05rem;margin:0;flex:1 1 auto}
+.vh span{display:flex;gap:8px;flex-wrap:wrap}
+.vh a{color:#0f1e64;font-weight:800;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #0f1e64;border-radius:12px;background:#fff}
+#st{display:flex;justify-content:center;padding:8px 8px 0}
+#stage{container-type:inline-size;position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;background:#fff;border-radius:12px;overflow:hidden}
+#stage img{width:100%;height:100%;display:block;object-fit:contain}
+.ct{display:flex;gap:10px;justify-content:center;align-items:center;padding:8px 10px 10px}
+.ct button{min-width:110px;min-height:52px;border:0;border-radius:14px;background:#1f7a36;color:#fff;font:800 1.1rem 'Comic Sans MS','Comic Neue',sans-serif;cursor:pointer}
+.ct button:disabled{opacity:.45}.ct span{min-width:80px;text-align:center;font-weight:800}
+.tip{max-width:1100px;margin:0 auto 12px;padding:0 14px;text-align:center;font-size:.95rem}
+.dl{max-width:1100px;margin:6px auto 24px;padding:16px 18px;background:#fff;color:#16365D;border-radius:18px;box-sizing:border-box}
+.dl h2{margin:0 0 4px;font-size:1.3rem}.badge{display:inline-block;margin-left:8px;padding:3px 12px;border-radius:999px;background:#dff3e4;color:#166b2c;font-size:.9rem}
+.dl p{margin:0 0 12px}.dr{display:flex;flex-wrap:wrap;gap:10px}
+.dr a{flex:1 1 220px;min-height:52px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#1f7a36;color:#fff;font-weight:800;text-decoration:none;padding:0 14px}
+.dr a.o{background:#fff;color:#1f7a36;border:2px solid #1f7a36}
+/* interactive */
+.ob{position:absolute;background:transparent;border:0;padding:0;margin:0;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-width:44px;min-height:44px}
+.ob:focus-visible{outline:4px solid #f2a33a;outline-offset:2px}
+.ob.lit{cursor:default;box-shadow:0 0 0 4px #ffd84d,0 0 22px 10px rgba(255,216,77,.85);background:rgba(255,236,150,.25);animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.nb{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #1f7a36;border-radius:10px;background:#fff;color:#16365D;font-weight:800;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.nb.on{opacity:1;transform:none}
+.ans{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid #e0a800;border-radius:14px;background:#fff3c4;color:#16365D;font-weight:800;opacity:0;transition:opacity .5s;pointer-events:none;text-align:center}
+.ans.on{opacity:1}
+.ob.blink{animation:blink .9s ease-in-out}
+@keyframes blink{0%,100%{box-shadow:0 0 0 4px #ffd84d,0 0 22px 10px rgba(255,216,77,.85)}50%{box-shadow:0 0 0 6px #fff,0 0 36px 20px rgba(255,255,255,.95)}}
+.rs{position:absolute;right:6px;bottom:6px;z-index:3;min-height:44px;min-width:60px;padding:0 12px;border:0;background:rgba(255,255,255,.85);color:#16365D;border-radius:10px;font:700 .9rem 'Comic Sans MS',sans-serif;text-decoration:underline;cursor:pointer}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;z-index:3;pointer-events:none}
+.hint span{background:rgba(22,54,93,.85);color:#fff;padding:4px 12px;border-radius:999px;font-size:.85rem}
+@media(max-width:640px){.vh{padding:6px 8px}.vh a{min-height:44px;padding:0 10px;font-size:.82rem}.vh h1{font-size:.95rem;flex:1 1 0;min-width:0}#st{padding:0}#stage{border-radius:0;max-width:none}.ct{padding:6px 8px 8px}.ct button{min-width:96px;min-height:48px}.dl{margin:4px 8px 20px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.ob.lit,.ob.blink{animation:none}.nb,.ans{transition:none}}
