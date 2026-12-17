@@ -132,7 +132,10 @@
  },
  "also_reveal_with_answer": [
   {
-   "text": "",
+   "text": "7",
+   "kind": "numeral",
+   "size": 160,
+   "color": "#D93A2B",
    "x": 164,
    "y": 255,
    "w": 137,

@@ -133,6 +133,9 @@
  "also_reveal_with_answer": [
   {
    "text": "cups: 4",
+   "kind": "text",
+   "size": 45,
+   "color": "#D93A2B",
    "x": 151,
    "y": 339,
    "w": 384,
@@ -140,6 +143,9 @@
   },
   {
    "text": "pigs: 3",
+   "kind": "text",
+   "size": 45,
+   "color": "#D93A2B",
    "x": 745,
    "y": 339,
    "w": 384,

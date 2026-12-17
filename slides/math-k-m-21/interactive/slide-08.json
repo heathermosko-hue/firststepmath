@@ -117,6 +117,9 @@
  "also_reveal_with_answer": [
   {
    "text": "bees: 3",
+   "kind": "text",
+   "size": 45,
+   "color": "#D93A2B",
    "x": 151,
    "y": 339,
    "w": 384,
@@ -124,6 +127,9 @@
   },
   {
    "text": "snails: 3",
+   "kind": "text",
+   "size": 45,
+   "color": "#D93A2B",
    "x": 745,
    "y": 339,
    "w": 384,

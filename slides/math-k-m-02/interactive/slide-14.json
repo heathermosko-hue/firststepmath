@@ -148,7 +148,10 @@
  },
  "also_reveal_with_answer": [
   {
-   "text": "",
+   "text": "8",
+   "kind": "numeral",
+   "size": 160,
+   "color": "#D93A2B",
    "x": 172,
    "y": 255,
    "w": 120,

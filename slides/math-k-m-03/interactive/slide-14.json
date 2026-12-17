@@ -324,7 +324,10 @@
  },
  "also_reveal_with_answer": [
   {
-   "text": "",
+   "text": "19",
+   "kind": "numeral",
+   "size": 138,
+   "color": "#D93A2B",
    "x": 980,
    "y": 221,
    "w": 146,
