@@ -123,3 +123,11 @@
 .lp-title{padding-left:22px}.lp-buddy{order:3;width:104px;height:auto;margin-left:auto}
 @media(max-width:899px){.tt-buddy{position:static;display:block;margin:6px 0 0 auto;width:96px}}
 @media(max-width:640px){.help-buddy{width:76px}.lp-buddy{width:80px}}
+/* other FSM pages: main gets the hub grid */
+main.hbw{max-width:none!important;width:100%;padding:0!important;margin:0!important;background:var(--hb-cream)}
+.hb-main .pgb{max-width:none}
+.hb-more{margin:18px 0 6px}.hb-more h2{margin:0 0 8px;font-size:1.5rem;color:var(--hb-navy);font-family:'Comic Sans MS','Comic Neue',sans-serif}
+.hb-more .hb-cards{margin:0}
+.hb-main>nav.crumbs,.hb-main>.crumbs{max-width:none}
+main.hbw .hb-side .sd h2{margin:0!important;color:#fff!important;font-size:1.4rem!important}
+main.hbw .hb-side .help h2{margin:0 0 8px!important;font-size:1.4rem!important}
