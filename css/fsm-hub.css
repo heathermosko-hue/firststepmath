@@ -144,3 +144,5 @@ main.hbw .hb-side .help h2{margin:0 0 8px!important;font-size:1.4rem!important}
 .tk-quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.tk-quotes blockquote{margin:0;padding:16px 18px;background:#fdf3c8;border:2px solid #f0d77a;border-radius:18px;font-family:'Comic Sans MS','Comic Neue',sans-serif;color:#16365D}
 .tk-quotes p{margin:0 0 8px;font-size:1.05rem}.tk-quotes .tk-by{font-weight:700;margin:0}
 @media(max-width:700px){.tk-quotes{grid-template-columns:1fr}}
+/* banner on legacy pages without the hub grid */
+body>.pgb,main:not(.hbw)>.pgb,.kv>.pgb,.mt>.pgb,.wsh .pgb,div>.pgb:not(.hb-main .pgb){max-width:1100px;margin-left:auto;margin-right:auto}
