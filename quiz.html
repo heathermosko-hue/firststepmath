@@ -148,24 +148,8 @@
   
   <script src="js/questions.js?v=5"></script>
   <script src="js/questions-k.js?v=2"></script><script src="js/questions-k2.js?v=13"></script>
-  <script src="js/quiz.js?v=14"></script>
+  <script src="js/questions-final-pilot.js?v=1"></script><script src="js/quiz.js?v=15"></script><script src="js/fsm-unitcheck.js?v=1"></script>
   <script src="js/tools.js?v=20261125"></script>
-  <script>
-  (function() {
-    var card = document.getElementById('storePromptCard');
-    document.getElementById('storePromptDismiss').addEventListener('click', hideStorePrompt);
-    document.getElementById('storePromptKeepPlaying').addEventListener('click', function() {
-      hideStorePrompt();
-      var retryBtn = document.getElementById('retryBtn');
-      if (retryBtn) retryBtn.click();
-    });
-    function hideStorePrompt() {
-      card.style.transform = 'translateY(120px)';
-      setTimeout(function() { document.getElementById('storePrompt').style.display = 'none'; }, 400);
-    }
-    window._hideStorePrompt = hideStorePrompt;
-  })();
-  </script>
 <script src="/js/fsr-foot.js?v=2" defer></script>
 </body>
 </html>

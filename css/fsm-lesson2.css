@@ -1,0 +1,13 @@
+.lp-code{margin:0 0 4px;font-weight:700;color:#1f7a36}
+.lv-toggle{display:flex;gap:8px;margin:0 0 12px}.lv-toggle button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid #16365D;background:#fff;color:#16365D;font:700 1.05rem 'Comic Sans MS','Comic Neue',sans-serif;cursor:pointer}.lv-toggle button.on{background:#16365D;color:#fff}
+.lp-steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.lp-steps a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 8px;border-radius:999px;background:#dcefff;color:#16365D;text-decoration:none;font:700 1rem 'Comic Sans MS','Comic Neue',sans-serif;border:2px solid #b9dcf7}
+.lp-steps .ls-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a6fd6;color:#fff}.lp-steps .ls-i svg{width:22px;height:22px;display:block}
+.lv{background:#fdf3c8;border:2px solid #f0d77a;border-radius:18px;padding:14px 18px;margin:0 0 14px;font-family:'Comic Sans MS','Comic Neue',sans-serif;color:#16365D}.lv h2{margin:0 0 8px;font-size:1.4rem}
+.lv dl{margin:0}.lv dt{font-weight:700;margin-top:8px}.lv dd{margin:2px 0 0}.lv ul{margin:4px 0 0;padding-left:20px}
+.lv.parent{background:#e6f6ea;border-color:#a9dcb7}.lv-chk{list-style:none;padding:0!important}.lv-chk li{display:flex;align-items:center;gap:12px;min-height:48px;font-size:1.1rem}.lv-chk input{width:28px;height:28px}
+.li-search{margin:0 0 8px}.li-key{margin:0 0 12px}.li-sec h2{margin:18px 0 8px}.li-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.li-list .lr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:#fff;border:2px solid #dbe7f5;border-radius:14px}.li-list .lr-t{flex:1 1 240px;color:#16365D;font-weight:700;text-decoration:none}
+.dots{display:flex;gap:4px}.dot{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;opacity:.28}.dot.on{opacity:1;background:#dcefff}.dot svg{width:20px;height:20px}
+@media(max-width:640px){.lp-steps a{padding-right:10px}.lp-steps .ls-t{font-size:.9rem}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dot{position:relative}

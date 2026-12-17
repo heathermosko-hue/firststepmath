@@ -671,9 +671,11 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   currentGrade = params.get('grade') || 'prek';
   currentTopic = params.get('topic') || 'counting5';
+  const _test = params.get('test'); window.FSM_UC = (_test === 'pre' || _test === 'post') ? { mode: _test, unit: currentTopic } : null;
+  if (window.FSM_UC && _test === 'post') currentTopic = currentTopic + '-final';
   const topicData = QUESTIONS[currentGrade] && QUESTIONS[currentGrade][currentTopic];
   if (!topicData) { window.location.href = 'index.html'; return; }
-  document.getElementById('topicTitle').textContent = topicData.title;
+  document.getElementById('topicTitle').textContent = window.FSM_UC ? (window.FSM_UC.mode === 'pre' ? 'Check what I know: ' : 'Show what I learned: ') + topicData.title : topicData.title;
   allQuestions = topicData.questions;
   questions    = drawRound();
   showQuestion();
@@ -841,6 +843,7 @@ function incrementQuestionCount() {
 }
 
 function showEndScreen() {
+  if (window.FSM_UC && window.fsmUnitEnd) { document.getElementById('feedbackOverlay').classList.remove('show'); window.fsmUnitEnd(score, questions.length); return; }
   document.getElementById('feedbackOverlay').classList.remove('show');
   const total = questions.length;
   const pct   = Math.round((score / total) * 100);
