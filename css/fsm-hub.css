@@ -131,3 +131,6 @@ main.hbw{max-width:none!important;width:100%;padding:0!important;margin:0!import
 .hb-main>nav.crumbs,.hb-main>.crumbs{max-width:none}
 main.hbw .hb-side .sd h2{margin:0!important;color:#fff!important;font-size:1.4rem!important}
 main.hbw .hb-side .help h2{margin:0 0 8px!important;font-size:1.4rem!important}
+/* pill rows: wrap on desktop, scroll with a right fade on phone */
+.ch .jump,.cc .jump{flex-wrap:wrap!important;overflow:visible!important}
+@media(max-width:759px){.ch .jump,.cc .jump{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px}}
