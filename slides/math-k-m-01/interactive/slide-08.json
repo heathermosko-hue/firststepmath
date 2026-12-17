@@ -1,0 +1,85 @@
+{
+ "slide": 8,
+ "image": "08-clean.png",
+ "objects": [
+  {
+   "x": 297,
+   "y": 193,
+   "w": 151,
+   "h": 151
+  },
+  {
+   "x": 476,
+   "y": 193,
+   "w": 151,
+   "h": 151
+  },
+  {
+   "x": 655,
+   "y": 193,
+   "w": 151,
+   "h": 151
+  },
+  {
+   "x": 834,
+   "y": 193,
+   "w": 151,
+   "h": 151
+  }
+ ],
+ "numbers": [
+  {
+   "x": 347,
+   "y": 347,
+   "w": 51,
+   "h": 42,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 29
+  },
+  {
+   "x": 526,
+   "y": 347,
+   "w": 51,
+   "h": 42,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 29
+  },
+  {
+   "x": 705,
+   "y": 347,
+   "w": 51,
+   "h": 42,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 29
+  },
+  {
+   "x": 884,
+   "y": 347,
+   "w": 51,
+   "h": 42,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 29
+  }
+ ],
+ "answer": {
+  "text": "4 ladybugs.",
+  "x": 384,
+  "y": 461,
+  "w": 512,
+  "h": 51,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 35,
+  "prefix": "There are "
+ },
+ "note": "number box k belongs to object k; digit = k+1; answer.text includes the noun (e.g. \"4 ladybugs.\")"
+}
