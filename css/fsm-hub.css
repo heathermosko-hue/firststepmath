@@ -140,3 +140,7 @@ main.hbw .hb-side .help h2{margin:0 0 8px!important;font-size:1.4rem!important}
 .about-teacher h2{margin:0 0 6px;font-size:1.6rem}.about-teacher .at-name{margin:0;font-size:1.5rem;font-weight:700}.about-teacher .at-role{margin:0 0 8px;font-size:1.15rem}
 .about-teacher ul{margin:0 0 10px;padding-left:20px;font-size:1.1rem}.about-teacher .at-tag{margin:0;display:inline-block;background:#1f7a36;color:#fff;border-radius:999px;padding:6px 16px;font-weight:700}
 @media(max-width:640px){.about-teacher{flex-direction:column;text-align:center}.about-teacher ul{text-align:left;display:inline-block}}
+.hb-bridge{margin:6px 0 10px;text-align:center;font:700 1.1rem 'Comic Sans MS','Comic Neue',sans-serif}.hb-bridge a{color:#16365D;text-decoration:underline}
+.tk-quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.tk-quotes blockquote{margin:0;padding:16px 18px;background:#fdf3c8;border:2px solid #f0d77a;border-radius:18px;font-family:'Comic Sans MS','Comic Neue',sans-serif;color:#16365D}
+.tk-quotes p{margin:0 0 8px;font-size:1.05rem}.tk-quotes .tk-by{font-weight:700;margin:0}
+@media(max-width:700px){.tk-quotes{grid-template-columns:1fr}}
