@@ -1,0 +1,103 @@
+{
+ "slide": 11,
+ "image": "11-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 181,
+   "y": 208,
+   "w": 74,
+   "h": 71
+  },
+  {
+   "x": 284,
+   "y": 208,
+   "w": 74,
+   "h": 71
+  },
+  {
+   "x": 386,
+   "y": 208,
+   "w": 74,
+   "h": 71
+  },
+  {
+   "x": 489,
+   "y": 208,
+   "w": 74,
+   "h": 71
+  },
+  {
+   "x": 791,
+   "y": 220,
+   "w": 74,
+   "h": 71
+  }
+ ],
+ "numbers": [
+  {
+   "x": 200,
+   "y": 282,
+   "w": 37,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 302,
+   "y": 282,
+   "w": 37,
+   "h": 30,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 405,
+   "y": 282,
+   "w": 37,
+   "h": 30,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 507,
+   "y": 282,
+   "w": 37,
+   "h": 30,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 810,
+   "y": 293,
+   "w": 37,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  }
+ ],
+ "answer": {
+  "text": "4 and one more is 5.",
+  "x": 279,
+  "y": 439,
+  "w": 698,
+  "h": 60,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

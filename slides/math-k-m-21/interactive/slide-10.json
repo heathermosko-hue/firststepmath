@@ -1,0 +1,166 @@
+{
+ "slide": 10,
+ "image": "10-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 246,
+   "y": 194,
+   "w": 57,
+   "h": 77
+  },
+  {
+   "x": 341,
+   "y": 201,
+   "w": 77,
+   "h": 63
+  },
+  {
+   "x": 455,
+   "y": 194,
+   "w": 57,
+   "h": 77
+  },
+  {
+   "x": 550,
+   "y": 201,
+   "w": 77,
+   "h": 63
+  },
+  {
+   "x": 665,
+   "y": 194,
+   "w": 57,
+   "h": 77
+  },
+  {
+   "x": 760,
+   "y": 201,
+   "w": 77,
+   "h": 63
+  },
+  {
+   "x": 874,
+   "y": 194,
+   "w": 57,
+   "h": 77
+  },
+  {
+   "x": 969,
+   "y": 201,
+   "w": 77,
+   "h": 63
+  }
+ ],
+ "numbers": [
+  {
+   "x": 272,
+   "y": 245,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 360,
+   "y": 267,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 482,
+   "y": 245,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 569,
+   "y": 267,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 691,
+   "y": 245,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 779,
+   "y": 267,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 901,
+   "y": 245,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 988,
+   "y": 267,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "4 and 4 is 8 in all.",
+  "x": 291,
+  "y": 458,
+  "w": 698,
+  "h": 54,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "hens: 4",
+   "x": 151,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  },
+  {
+   "text": "boxes: 4",
+   "x": 745,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

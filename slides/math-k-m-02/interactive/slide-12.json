@@ -1,0 +1,127 @@
+{
+ "slide": 12,
+ "image": "12-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 681,
+   "y": 199,
+   "w": 92,
+   "h": 92
+  },
+  {
+   "x": 801,
+   "y": 199,
+   "w": 92,
+   "h": 92
+  },
+  {
+   "x": 920,
+   "y": 199,
+   "w": 92,
+   "h": 92
+  },
+  {
+   "x": 681,
+   "y": 341,
+   "w": 92,
+   "h": 92
+  },
+  {
+   "x": 801,
+   "y": 341,
+   "w": 92,
+   "h": 92
+  },
+  {
+   "x": 920,
+   "y": 341,
+   "w": 92,
+   "h": 92
+  }
+ ],
+ "numbers": [
+  {
+   "x": 704,
+   "y": 294,
+   "w": 46,
+   "h": 37,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  },
+  {
+   "x": 823,
+   "y": 294,
+   "w": 46,
+   "h": 37,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  },
+  {
+   "x": 943,
+   "y": 294,
+   "w": 46,
+   "h": 37,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  },
+  {
+   "x": 704,
+   "y": 436,
+   "w": 46,
+   "h": 37,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  },
+  {
+   "x": 823,
+   "y": 436,
+   "w": 46,
+   "h": 37,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  },
+  {
+   "x": 943,
+   "y": 436,
+   "w": 46,
+   "h": 37,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 20
+  }
+ ],
+ "answer": {
+  "text": "six balls",
+  "x": 456,
+  "y": 461,
+  "w": 780,
+  "h": 46,
+  "fill": "#ffffff",
+  "border": "#1c9a5b",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "",
+   "x": 170,
+   "y": 255,
+   "w": 125,
+   "h": 177
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

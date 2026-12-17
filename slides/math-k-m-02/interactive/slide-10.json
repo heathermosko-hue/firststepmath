@@ -1,0 +1,95 @@
+{
+ "slide": 10,
+ "image": "10-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 576,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  },
+  {
+   "x": 718,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  },
+  {
+   "x": 860,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  },
+  {
+   "x": 1002,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  }
+ ],
+ "numbers": [
+  {
+   "x": 604,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  },
+  {
+   "x": 747,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  },
+  {
+   "x": 889,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  },
+  {
+   "x": 1031,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  }
+ ],
+ "answer": {
+  "text": "four ladybugs",
+  "x": 456,
+  "y": 461,
+  "w": 780,
+  "h": 46,
+  "fill": "#ffffff",
+  "border": "#1c9a5b",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "",
+   "x": 163,
+   "y": 255,
+   "w": 140,
+   "h": 177
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

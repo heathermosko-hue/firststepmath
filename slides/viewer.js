@@ -24,9 +24,10 @@ function build(d){
  var a=null,cov=null;if(d.answer){a=document.createElement('div');a.className='ans';a.setAttribute('aria-live','polite');
   a.style.cssText='left:'+pct(d.answer.x,W)+';top:'+pct(d.answer.y,H)+';width:'+pct(d.answer.w,W)+';height:'+pct(d.answer.h,H)+';font-size:calc('+(d.answer.size||Math.round(d.answer.h*0.6))+'/1280*100cqw);'+(d.answer.fill?'background:'+hx(d.answer.fill)+';':'')+((d.answer.border||d.answer.line)?'border-color:'+hx(d.answer.border||d.answer.line)+';':'')+((d.answer.color||d.answer.text_color)?'color:'+hx(d.answer.color||d.answer.text_color)+';':'');
   a.textContent=(d.answer.prefix||'')+d.answer.text;
-  cov=document.createElement('div');cov.className='ans cov';cov.style.cssText='left:'+pct(174,W)+';top:'+pct(d.answer.y-4,H)+';width:'+pct(931,W)+';height:'+pct(d.answer.h+8,H)+';background:#FEFDF8;border:0;border-radius:0';stage.appendChild(cov);stage.appendChild(a);}
+  cov=document.createElement('div');cov.className='ans cov';var cx=Math.min(174,d.answer.x-6),cr=Math.max(1105,d.answer.x+d.answer.w+6);cov.style.cssText='left:'+pct(cx,W)+';top:'+pct(d.answer.y-4,H)+';width:'+pct(cr-cx,W)+';height:'+pct(d.answer.h+8,H)+';background:#FEFDF8;border:0;border-radius:0';stage.appendChild(cov);stage.appendChild(a);}
+ var ex=[];(d.also_reveal_with_answer||[]).forEach(function(e){if(!e.text)return;var x=document.createElement('div');x.className='ans';x.style.cssText='left:'+pct(e.x,W)+';top:'+pct(e.y,H)+';width:'+pct(e.w,W)+';height:'+pct(e.h,H)+';font-size:calc('+Math.round(e.h*0.7)+'/1280*100cqw);background:transparent;border:0;color:#16365D';x.textContent=e.text;stage.appendChild(x);ex.push(x)});
  function finish(){obs.forEach(function(o){o.classList.remove('lit');void o.offsetWidth;o.classList.add('lit','blink')});
-  setTimeout(function(){if(a){a.classList.add('on');if(cov)cov.classList.add('on')}},900);}
+  setTimeout(function(){if(a){a.classList.add('on');if(cov)cov.classList.add('on');ex.forEach(function(x){x.classList.add('on')})}},900);}
  var r=document.createElement('button');r.type='button';r.className='rs';r.textContent='Reset';r.addEventListener('click',function(e){e.stopPropagation();build(d)});stage.appendChild(r);
  var h=document.createElement('div');h.className='hint';h.innerHTML='<span>Tap each one to count</span>';stage.appendChild(h);
  obs.forEach(function(o){o.addEventListener('click',function(){h.style.display='none'},{once:true})});

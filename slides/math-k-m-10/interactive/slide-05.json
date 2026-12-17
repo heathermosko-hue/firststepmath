@@ -1,0 +1,71 @@
+{
+ "slide": 5,
+ "image": "05-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 213,
+   "y": 207,
+   "w": 77,
+   "h": 105
+  },
+  {
+   "x": 857,
+   "y": 207,
+   "w": 77,
+   "h": 105
+  },
+  {
+   "x": 989,
+   "y": 207,
+   "w": 77,
+   "h": 105
+  }
+ ],
+ "numbers": [
+  {
+   "x": 232,
+   "y": 315,
+   "w": 39,
+   "h": 31,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 876,
+   "y": 315,
+   "w": 39,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 1009,
+   "y": 315,
+   "w": 39,
+   "h": 31,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "1 + 2 = 3",
+  "x": 316,
+  "y": 440,
+  "w": 582,
+  "h": 58,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 43,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

@@ -1,0 +1,79 @@
+{
+ "slide": 9,
+ "image": "09-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 647,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  },
+  {
+   "x": 789,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  },
+  {
+   "x": 931,
+   "y": 199,
+   "w": 115,
+   "h": 115
+  }
+ ],
+ "numbers": [
+  {
+   "x": 675,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  },
+  {
+   "x": 818,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  },
+  {
+   "x": 960,
+   "y": 317,
+   "w": 57,
+   "h": 46,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 25
+  }
+ ],
+ "answer": {
+  "text": "three apples",
+  "x": 456,
+  "y": 461,
+  "w": 780,
+  "h": 46,
+  "fill": "#ffffff",
+  "border": "#1c9a5b",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "",
+   "x": 167,
+   "y": 255,
+   "w": 130,
+   "h": 177
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

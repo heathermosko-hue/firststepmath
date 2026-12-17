@@ -1,0 +1,55 @@
+{
+ "slide": 6,
+ "image": "06-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 233,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  },
+  {
+   "x": 942,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  }
+ ],
+ "numbers": [
+  {
+   "x": 259,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  },
+  {
+   "x": 969,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  }
+ ],
+ "answer": {
+  "text": "1 + 1 = 2",
+  "x": 349,
+  "y": 440,
+  "w": 582,
+  "h": 58,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 43,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

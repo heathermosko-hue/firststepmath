@@ -1,0 +1,87 @@
+{
+ "slide": 8,
+ "image": "08-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 166,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  },
+  {
+   "x": 299,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  },
+  {
+   "x": 876,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  },
+  {
+   "x": 1009,
+   "y": 207,
+   "w": 105,
+   "h": 105
+  }
+ ],
+ "numbers": [
+  {
+   "x": 192,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  },
+  {
+   "x": 325,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  },
+  {
+   "x": 902,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  },
+  {
+   "x": 1035,
+   "y": 315,
+   "w": 52,
+   "h": 42,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 23
+  }
+ ],
+ "answer": {
+  "text": "2 + 2 = 4",
+  "x": 349,
+  "y": 440,
+  "w": 582,
+  "h": 58,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 43,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

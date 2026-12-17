@@ -1,0 +1,119 @@
+{
+ "slide": 6,
+ "image": "06-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 203,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  },
+  {
+   "x": 306,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  },
+  {
+   "x": 796,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  },
+  {
+   "x": 899,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  },
+  {
+   "x": 1002,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  },
+  {
+   "x": 1104,
+   "y": 233,
+   "w": 75,
+   "h": 66
+  }
+ ],
+ "numbers": [
+  {
+   "x": 222,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 324,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 815,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 918,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 1020,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 1123,
+   "y": 302,
+   "w": 38,
+   "h": 30,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "2 + 4 = 6",
+  "x": 355,
+  "y": 457,
+  "w": 570,
+  "h": 57,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 42,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

@@ -1,0 +1,167 @@
+{
+ "slide": 9,
+ "image": "09-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 152,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 254,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 357,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 152,
+   "y": 356,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 254,
+   "y": 356,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 357,
+   "y": 356,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 847,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 950,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  },
+  {
+   "x": 1053,
+   "y": 231,
+   "w": 75,
+   "h": 71
+  }
+ ],
+ "numbers": [
+  {
+   "x": 170,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 273,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 376,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 170,
+   "y": 430,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 273,
+   "y": 430,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 376,
+   "y": 430,
+   "w": 38,
+   "h": 30,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 866,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 969,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 1072,
+   "y": 304,
+   "w": 38,
+   "h": 30,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "6 + 3 = 9",
+  "x": 355,
+  "y": 457,
+  "w": 570,
+  "h": 57,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 42,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

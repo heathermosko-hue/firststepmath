@@ -1,0 +1,150 @@
+{
+ "slide": 5,
+ "image": "05-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 290,
+   "y": 194,
+   "w": 73,
+   "h": 77
+  },
+  {
+   "x": 393,
+   "y": 208,
+   "w": 77,
+   "h": 49
+  },
+  {
+   "x": 500,
+   "y": 194,
+   "w": 73,
+   "h": 77
+  },
+  {
+   "x": 603,
+   "y": 208,
+   "w": 77,
+   "h": 49
+  },
+  {
+   "x": 709,
+   "y": 194,
+   "w": 73,
+   "h": 77
+  },
+  {
+   "x": 812,
+   "y": 208,
+   "w": 77,
+   "h": 49
+  },
+  {
+   "x": 917,
+   "y": 208,
+   "w": 77,
+   "h": 49
+  }
+ ],
+ "numbers": [
+  {
+   "x": 332,
+   "y": 244,
+   "w": 37,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 412,
+   "y": 260,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 542,
+   "y": 244,
+   "w": 37,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 622,
+   "y": 260,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 751,
+   "y": 244,
+   "w": 37,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 831,
+   "y": 260,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 936,
+   "y": 260,
+   "w": 38,
+   "h": 31,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "3 and 4 is 7 in all.",
+  "x": 291,
+  "y": 458,
+  "w": 698,
+  "h": 54,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "cats: 3",
+   "x": 151,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  },
+  {
+   "text": "hats: 4",
+   "x": 745,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

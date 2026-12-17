@@ -1,0 +1,134 @@
+{
+ "slide": 8,
+ "image": "08-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 341,
+   "y": 199,
+   "w": 77,
+   "h": 68
+  },
+  {
+   "x": 446,
+   "y": 198,
+   "w": 77,
+   "h": 70
+  },
+  {
+   "x": 550,
+   "y": 199,
+   "w": 77,
+   "h": 68
+  },
+  {
+   "x": 655,
+   "y": 198,
+   "w": 77,
+   "h": 70
+  },
+  {
+   "x": 760,
+   "y": 199,
+   "w": 77,
+   "h": 68
+  },
+  {
+   "x": 864,
+   "y": 198,
+   "w": 77,
+   "h": 70
+  }
+ ],
+ "numbers": [
+  {
+   "x": 360,
+   "y": 269,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 490,
+   "y": 240,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 569,
+   "y": 269,
+   "w": 38,
+   "h": 31,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 699,
+   "y": 240,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 779,
+   "y": 269,
+   "w": 38,
+   "h": 31,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  },
+  {
+   "x": 884,
+   "y": 270,
+   "w": 38,
+   "h": 31,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 17
+  }
+ ],
+ "answer": {
+  "text": "3 and 3 is 6 in all.",
+  "x": 291,
+  "y": 458,
+  "w": 698,
+  "h": 54,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "bees: 3",
+   "x": 151,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  },
+  {
+   "text": "snails: 3",
+   "x": 745,
+   "y": 339,
+   "w": 384,
+   "h": 105
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

@@ -1,0 +1,183 @@
+{
+ "slide": 9,
+ "image": "09-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 163,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 240,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 316,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 393,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 470,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 547,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 624,
+   "y": 215,
+   "w": 65,
+   "h": 41
+  },
+  {
+   "x": 833,
+   "y": 210,
+   "w": 88,
+   "h": 56
+  },
+  {
+   "x": 938,
+   "y": 210,
+   "w": 88,
+   "h": 56
+  },
+  {
+   "x": 1042,
+   "y": 210,
+   "w": 88,
+   "h": 56
+  }
+ ],
+ "numbers": [
+  {
+   "x": 177,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 254,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 331,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 408,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 484,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 561,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 638,
+   "y": 259,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 833,
+   "y": 285,
+   "w": 47,
+   "h": 37,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 27
+  },
+  {
+   "x": 938,
+   "y": 285,
+   "w": 47,
+   "h": 37,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 27
+  },
+  {
+   "x": 1042,
+   "y": 285,
+   "w": 47,
+   "h": 37,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 27
+  }
+ ],
+ "answer": {
+  "text": "7 ... 8, 9, 10",
+  "x": 291,
+  "y": 453,
+  "w": 745,
+  "h": 58,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 43,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

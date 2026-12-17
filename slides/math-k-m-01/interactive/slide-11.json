@@ -1,6 +1,7 @@
 {
  "slide": 11,
  "image": "11-clean.png",
+ "title": "",
  "objects": [
   {
    "x": 441,
@@ -145,5 +146,6 @@
   "size": 35,
   "prefix": "There are "
  },
- "note": "number box k belongs to object k; digit = k+1; answer.text includes the noun (e.g. \"4 ladybugs.\")"
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
 }

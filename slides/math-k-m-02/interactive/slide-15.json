@@ -1,0 +1,175 @@
+{
+ "slide": 15,
+ "image": "15-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 613,
+   "y": 199,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 712,
+   "y": 199,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 811,
+   "y": 199,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 910,
+   "y": 199,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 1008,
+   "y": 199,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 663,
+   "y": 321,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 761,
+   "y": 321,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 860,
+   "y": 321,
+   "w": 71,
+   "h": 71
+  },
+  {
+   "x": 959,
+   "y": 321,
+   "w": 71,
+   "h": 71
+  }
+ ],
+ "numbers": [
+  {
+   "x": 631,
+   "y": 273,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 729,
+   "y": 273,
+   "w": 36,
+   "h": 29,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 828,
+   "y": 273,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 927,
+   "y": 273,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 1026,
+   "y": 273,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 680,
+   "y": 395,
+   "w": 36,
+   "h": 29,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 779,
+   "y": 395,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 877,
+   "y": 395,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD9E6",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 976,
+   "y": 395,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  }
+ ],
+ "answer": {
+  "text": "nine bananas",
+  "x": 456,
+  "y": 461,
+  "w": 780,
+  "h": 46,
+  "fill": "#ffffff",
+  "border": "#1c9a5b",
+  "color": "#1C9A5B",
+  "size": 37,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [
+  {
+   "text": "",
+   "x": 171,
+   "y": 255,
+   "w": 122,
+   "h": 177
+  }
+ ],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}

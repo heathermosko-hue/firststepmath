@@ -1,0 +1,103 @@
+{
+ "slide": 6,
+ "image": "06-clean.png",
+ "title": "",
+ "objects": [
+  {
+   "x": 316,
+   "y": 205,
+   "w": 65,
+   "h": 61
+  },
+  {
+   "x": 393,
+   "y": 205,
+   "w": 65,
+   "h": 61
+  },
+  {
+   "x": 470,
+   "y": 205,
+   "w": 65,
+   "h": 61
+  },
+  {
+   "x": 833,
+   "y": 197,
+   "w": 88,
+   "h": 83
+  },
+  {
+   "x": 938,
+   "y": 197,
+   "w": 88,
+   "h": 83
+  }
+ ],
+ "numbers": [
+  {
+   "x": 331,
+   "y": 269,
+   "w": 36,
+   "h": 29,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 408,
+   "y": 269,
+   "w": 36,
+   "h": 29,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 484,
+   "y": 269,
+   "w": 36,
+   "h": 29,
+   "fill": "#D9FFD9",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 16
+  },
+  {
+   "x": 833,
+   "y": 285,
+   "w": 47,
+   "h": 37,
+   "fill": "#FFD54F",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 27
+  },
+  {
+   "x": 938,
+   "y": 285,
+   "w": 47,
+   "h": 37,
+   "fill": "#CCEEFF",
+   "border": "#1F5FC9",
+   "color": "#1D2433",
+   "size": 27
+  }
+ ],
+ "answer": {
+  "text": "3 ... 4, 5",
+  "x": 291,
+  "y": 453,
+  "w": 745,
+  "h": 58,
+  "fill": "#FFFFFF",
+  "border": "#1C9A5B",
+  "color": "#1C9A5B",
+  "size": 43,
+  "prefix": ""
+ },
+ "also_reveal_with_answer": [],
+ "note": "number box k belongs to object k; digit = k+1; also_reveal_with_answer are extra texts (big numeral, word) that appear with the answer and are NOT in the clean png"
+}
