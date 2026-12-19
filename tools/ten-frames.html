@@ -25,7 +25,7 @@
 <main class="tw">
 <p class="crumb"><a class="tool-close" href="index.html">&#10006; Close &middot; Back to tools</a></p>
 <h1>🔟 Ten Frames</h1>
-<p class="lead">Drag a counter into the frame, or choose a colour and tap a box. Tap a counter to take it away.</p>
+<p class="lead">Drag a counter into the frame, or choose a color and tap a box. Tap a counter to take it away.</p>
 <p><a class="btn soft" style="text-decoration:none;display:inline-flex;align-items:center" href="workspace.html#add=tenframe">🧩 Add the ten frame to the Math Workspace</a></p>
 <div class="panel">
  <div class="bar"><span class="lab">Frames:</span><button class="btn on" data-f="1">1 frame</button><button class="btn" data-f="2">2 frames</button>
@@ -41,7 +41,7 @@
 </main>
 <script>
 (function(){
-var nf=1,col='#e12323',cells=[],showNum=false,showTen=false;/* cells: array of null | colour, length nf*10 */
+var nf=1,col='#e12323',cells=[],showNum=false,showTen=false;/* cells: array of null | color, length nf*10 */
 var fr=document.getElementById('frames'),info=document.getElementById('info');
 function mk(){cells=[];for(var i=0;i<nf*10;i++)cells.push(null);build()}
 function build(){fr.innerHTML='';for(var f=0;f<nf;f++){var d=document.createElement('div');d.className='fr'+(nf==2?' two':'');
@@ -58,7 +58,7 @@ document.getElementById('shnum').onclick=function(){showNum=!showNum;this.classL
 document.getElementById('shten').onclick=function(){showTen=!showTen;this.classList.toggle('on',showTen);paint()};
 document.getElementById('clr').onclick=mk;
 document.getElementById('fillrow').onclick=function(){for(var i=0;i<5;i++)cells[i]=col;paint()};
-/* choose colour + drag */
+/* choose color + drag */
 Array.prototype.forEach.call(document.querySelectorAll('.src'),function(s){
  s.addEventListener('pointerdown',function(e){col=s.dataset.k;Array.prototype.forEach.call(document.querySelectorAll('.src'),function(x){x.classList.toggle('sel',x===s)});
   var g=document.createElement('div');g.className='ghost';g.style.background=col;document.body.appendChild(g);var moved=false;
@@ -68,5 +68,5 @@ Array.prototype.forEach.call(document.querySelectorAll('.src'),function(s){
   g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);e.preventDefault()})});
 mk();
 })();
-</script><script src="../js/topics.js?v=12" defer></script><script src="/js/fsr-foot.js?v=2" defer></script>
+</script><script src="../js/topics.js?v=13" defer></script><script src="/js/fsr-foot.js?v=2" defer></script>
 </body></html>
