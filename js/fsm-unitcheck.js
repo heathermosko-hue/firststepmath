@@ -1,6 +1,6 @@
 /* Unit check (Check what I know / Show what I learned). Results saved on this device only. 4-3-2-1 scale. */
 (function () {
-  var LEV = { 4: 'Mastered', 3: 'Secure', 2: 'Developing', 1: 'Beginning' };
+  var LEV = { 4: 'Exceeding Expectations', 3: 'Meeting Expectations', 2: 'Developing', 1: 'Beginning' };
   var NEXT = { 4: 'Great work. Play a game or try the next topic.', 3: 'On track. A little more practice will make it stick.', 2: 'Some support needed. Re-teach with the lesson, then practice.', 1: 'Needs teaching. Start with the lesson and the hands-on center.' };
   function level(pct) { return pct >= 90 ? 4 : pct >= 75 ? 3 : pct >= 50 ? 2 : 1; }
   function key(u, m) { return 'fsm-unit-' + u + '-' + m; }
@@ -23,7 +23,7 @@
       '<button type="button" class="btn btn-topics" id="ucShow" aria-expanded="false">Grown-up results</button>' +
       '<div id="ucAdult" hidden style="text-align:left;margin-top:12px;background:#eef6ff;border-radius:14px;padding:12px 16px"><h3 style="margin:0 0 6px">' + title + '</h3>' +
       '<p style="margin:0 0 6px"><b>Level ' + lv + ': ' + LEV[lv] + '</b> (' + score + ' of ' + total + ' correct, ' + pct + '%)</p>' + growth + '<p style="margin:0 0 8px">' + NEXT[lv] + '</p>' +
-      '<p style="margin:0;font-size:.9rem">Levels: 4 Mastered, 3 Secure, 2 Developing, 1 Beginning. Saved on this device only.</p>' +
+      '<p style="margin:0;font-size:.9rem">Levels: 4 Exceeding Expectations, 3 Meeting Expectations, 2 Developing, 1 Beginning. Saved on this device only.</p>' +
       '<p style="margin:10px 0 0"><a href="lessons/">Find the lessons for this topic</a> &middot; <a href="worksheets/">Worksheets</a> &middot; <a href="games/">Games</a></p></div>' +
       '<div class="end-btns" style="margin-top:12px"><button class="btn btn-retry" id="ucAgain">Try Again</button>' + other + '</div>';
     document.getElementById('ucShow').addEventListener('click', function () { var a = document.getElementById('ucAdult'); a.hidden = !a.hidden; this.setAttribute('aria-expanded', !a.hidden); });

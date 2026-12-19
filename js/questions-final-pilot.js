@@ -23,13 +23,13 @@
     return '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + f + '"/>';
   }
   /* n objects in rows of `per`, optional crossed-out count x (last x items get a red X) */
-  function items(n, kind, colour, per, x) {
+  function items(n, kind, color, per, x) {
     per = per || 5; x = x || 0;
     var rows = Math.max(1, Math.ceil(n / per)), w = Math.min(n, per) * 46 + 14, h = rows * 46 + 10, s = '', i;
     if (n === 0) return svgWrap(120, 60, '<rect x="6" y="6" width="108" height="48" rx="10" fill="none" stroke="#b9c2e8" stroke-width="3" stroke-dasharray="6 6"/>');
     for (i = 0; i < n; i++) {
       var cx = 30 + (i % per) * 46, cy = 28 + Math.floor(i / per) * 46;
-      s += obj(kind, cx, cy, colour);
+      s += obj(kind, cx, cy, color);
       if (i >= n - x) s += '<line x1="' + (cx - 18) + '" y1="' + (cy - 18) + '" x2="' + (cx + 18) + '" y2="' + (cy + 18) + '" stroke="#111" stroke-width="5"/><line x1="' + (cx + 18) + '" y1="' + (cy - 18) + '" x2="' + (cx - 18) + '" y2="' + (cy + 18) + '" stroke="#111" stroke-width="5"/>';
     }
     return svgWrap(w, h, s);
@@ -235,7 +235,7 @@
     var winner = list.filter(function (b) { return b.v === pick; })[0];
     return Q('Which one is ' + word + '?', bars(list, horizontal), cn(winner.c), list.filter(function (b) { return b !== winner; }).map(function (b) { return cn(b.c); }), 'K.MD.2');
   }
-  /* balance scale: heavier pan lower. left colour / right colour */
+  /* balance scale: heavier pan lower. left color / right color */
   function scale(lc, rc, heavier) { /* heavier: 'left'|'right'|'same' */
     var tilt = heavier === 'same' ? 0 : (heavier === 'left' ? 14 : -14), ly = 52 + tilt, ry = 52 - tilt, s = '';
     s += '<line x1="150" y1="30" x2="150" y2="150" stroke="#555" stroke-width="6"/><rect x="110" y="150" width="80" height="10" rx="4" fill="#555"/>';
@@ -244,12 +244,12 @@
     s += '<rect x="26" y="' + (ly - 26) + '" width="28" height="28" rx="4" fill="' + COL[lc] + '"/><rect x="246" y="' + (ry - 26) + '" width="28" height="28" rx="4" fill="' + COL[rc] + '"/>';
     return svgWrap(300, 170, s);
   }
-  function cup(x, w, h, fill, colour) {
+  function cup(x, w, h, fill, color) {
     var y = 150 - h, wl = 150 - h * fill;
-    return '<path d="M' + x + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w - 8) + ' 150 L' + (x + 8) + ' 150 Z" fill="' + (fill === 0 ? COL[colour] : '#f4f7ff') + '" fill-opacity="' + (fill === 0 ? '0.55' : '1') + '" stroke="#555" stroke-width="3"/>' +
-      (fill > 0 ? '<path d="M' + (x + 3 + (1 - fill) * 0) + ' ' + wl + ' L' + (x + w - 3) + ' ' + wl + ' L' + (x + w - 8) + ' 148 L' + (x + 8) + ' 148 Z" fill="' + COL[colour] + '" opacity="0.85"/>' : '');
+    return '<path d="M' + x + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w - 8) + ' 150 L' + (x + 8) + ' 150 Z" fill="' + (fill === 0 ? COL[color] : '#f4f7ff') + '" fill-opacity="' + (fill === 0 ? '0.55' : '1') + '" stroke="#555" stroke-width="3"/>' +
+      (fill > 0 ? '<path d="M' + (x + 3 + (1 - fill) * 0) + ' ' + wl + ' L' + (x + w - 3) + ' ' + wl + ' L' + (x + w - 8) + ' 148 L' + (x + 8) + ' 148 Z" fill="' + COL[color] + '" opacity="0.85"/>' : '');
   }
-  function capQ(q, list, bestIdx, std) { /* list [{w,h,fill,c}] choose by colour */
+  function capQ(q, list, bestIdx, std) { /* list [{w,h,fill,c}] choose by color */
     var s = '', xs = list.length === 2 ? [40, 200] : [20, 120, 220];
     list.forEach(function (c, i) { s += cup(xs[i], c.w, c.h, c.fill, c.c) ; });
     return Q(q, svgWrap(300, 160, s), cn(list[bestIdx].c), list.filter(function (x, i) { return i !== bestIdx; }).map(function (x) { return cn(x.c); }), std || 'K.MD.2');
@@ -298,7 +298,7 @@
     Q('Blocks must have no gaps. Which is the right way to measure?', null, 'blocks touching, end to end', ['blocks spread far apart', 'blocks piled up high'], 'K.MD.2')
   ]);
 
-  /* sorting and counting: mixed coloured shapes */
+  /* sorting and counting: mixed colored shapes */
   function mixed(spec) { /* [{k,c}] */
     var s = '', i; spec.forEach(function (o, i) { s += obj(o.k, 30 + (i % 6) * 46, 28 + Math.floor(i / 6) * 46, COL[o.c]); });
     return svgWrap(300, Math.ceil(spec.length / 6) * 46 + 10, s);
@@ -307,14 +307,14 @@
   var sortB = [{ k: 'star', c: 'yellow' }, { k: 'triangle', c: 'green' }, { k: 'star', c: 'yellow' }, { k: 'triangle', c: 'green' }, { k: 'triangle', c: 'green' }, { k: 'star', c: 'purple' }, { k: 'triangle', c: 'green' }];
   function cnt(arr, f) { return arr.filter(f).length; }
   def('k-m-21', 'Sorting and Counting Groups', 'K.MD.3', [
-    N('Sort by colour. How many are red?', mixed(sortA), cnt(sortA, function (o) { return o.c === 'red'; }), 1, 7, 'K.MD.3'),
-    N('Sort by colour. How many are blue?', mixed(sortA), cnt(sortA, function (o) { return o.c === 'blue'; }), 1, 7, 'K.MD.3'),
+    N('Sort by color. How many are red?', mixed(sortA), cnt(sortA, function (o) { return o.c === 'red'; }), 1, 7, 'K.MD.3'),
+    N('Sort by color. How many are blue?', mixed(sortA), cnt(sortA, function (o) { return o.c === 'blue'; }), 1, 7, 'K.MD.3'),
     N('Sort by shape. How many are circles?', mixed(sortA), cnt(sortA, function (o) { return o.k === 'circle'; }), 2, 8, 'K.MD.3'),
     N('Sort by shape. How many are squares?', mixed(sortA), cnt(sortA, function (o) { return o.k === 'square'; }), 1, 6, 'K.MD.3'),
-    Q('Which colour has the MOST?', mixed(sortA), 'Red', ['Blue', 'Green'], 'K.MD.3'),
-    Q('Which colour has the FEWEST?', mixed(sortA), 'Green', ['Red', 'Blue'], 'K.MD.3'),
+    Q('Which color has the MOST?', mixed(sortA), 'Red', ['Blue', 'Green'], 'K.MD.3'),
+    Q('Which color has the FEWEST?', mixed(sortA), 'Green', ['Red', 'Blue'], 'K.MD.3'),
     N('Sort by shape. How many are triangles?', mixed(sortB), cnt(sortB, function (o) { return o.k === 'triangle'; }), 1, 7, 'K.MD.3'),
-    N('Sort by colour. How many are yellow?', mixed(sortB), cnt(sortB, function (o) { return o.c === 'yellow'; }), 1, 6, 'K.MD.3'),
+    N('Sort by color. How many are yellow?', mixed(sortB), cnt(sortB, function (o) { return o.c === 'yellow'; }), 1, 6, 'K.MD.3'),
     Q('Which shape has the MOST?', mixed(sortB), 'Triangles', ['Stars', 'Same'], 'K.MD.3'),
     N('How many shapes are there in all?', mixed(sortB), sortB.length, 4, 10, 'K.MD.3')
   ]);
@@ -342,8 +342,8 @@
   def('k-m-22', 'Graphs: Picture Graphs and Bar Graphs', 'K.MD.3', [
     N('Picture graph: each square is 1. How many red?', pictureGraph(GR.A), 5, 1, 8, 'K.MD.3'),
     N('Picture graph: each square is 1. How many blue?', pictureGraph(GR.A), 3, 1, 8, 'K.MD.3'),
-    gq('Picture graph: which colour has the MOST?', pictureGraph(GR.B), 'Purple', ['Yellow', 'Orange']),
-    gq('Picture graph: which colour has the FEWEST?', pictureGraph(GR.B), 'Yellow', ['Purple', 'Orange']),
+    gq('Picture graph: which color has the MOST?', pictureGraph(GR.B), 'Purple', ['Yellow', 'Orange']),
+    gq('Picture graph: which color has the FEWEST?', pictureGraph(GR.B), 'Yellow', ['Purple', 'Orange']),
     N('Picture graph: how many orange?', pictureGraph(GR.B, 'circle'), 4, 1, 8, 'K.MD.3'),
     N('Bar graph: how many green?', barGraph(GR.A), 4, 1, 7, 'K.MD.3'),
     N('Bar graph: how many purple?', barGraph(GR.B), 6, 2, 7, 'K.MD.3'),

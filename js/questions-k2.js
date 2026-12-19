@@ -101,7 +101,7 @@
     (function () { var s = '', pos = [[40, 36, 'red'], [100, 60, 'red'], [160, 30, 'blue'], [220, 66, 'red'], [280, 34, 'blue'], [70, 96, 'blue'], [130, 100, 'green'], [190, 100, 'red'], [250, 100, 'green'], [310, 70, 'yellow']], i; for (i = 0; i < pos.length; i++) s += shape('button', pos[i][0], pos[i][1], 18, pos[i][2]); return Q('Which color has the fewest buttons?', svg(340, 130, s), 'Yellow', ['Green', 'Red', 'Blue'], 'K.MD.3'); })()
   ]);
   dotify(K['k-m-21'].questions);
-  /* picture graph: cols [[img|shape spec, n],...]; counting area bordered, labels (colour dot or picture) below the line */
+  /* picture graph: cols [[img|shape spec, n],...]; counting area bordered, labels (color dot or picture) below the line */
   function pgraph(cols, labels) {
     var W = 60 + cols.length * 90, s = box(10, 8, W - 20, 150, '') + '<line x1="20" y1="148" x2="' + (W - 20) + '" y2="148" stroke="#9ccaf6" stroke-width="3"/>', i, j;
     for (i = 0; i < cols.length; i++) {
