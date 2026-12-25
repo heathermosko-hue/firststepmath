@@ -952,3 +952,6 @@ body.quiz-page { background: #eef2ff; min-height: 100vh; }
 .gate-sub   { font-size: 1rem; color: #555; line-height: 1.6; margin-bottom: 28px; }
 .gate-btn   { width: 100%; padding: 16px; font-size: 1.2rem; border-radius: 14px; text-decoration: none; display: block; }
 .gate-note  { font-size: 0.8rem; color: #aaa; margin-top: 14px; }
+
+/* 25 Dec: buttons use Comic Sans like the rest of the site */
+button{font-family:'Comic Sans MS','Comic Neue',sans-serif}
