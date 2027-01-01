@@ -1,4 +1,4 @@
-/* FINAL (post-test) pilot banks only: registers k-m-01-final, k-m-07-final, k-m-10-final, k-m-17-final, k-m-23-final. Load AFTER js/questions.js. Not linked from any page.
+/* FINAL (post-test) banks: k-m-01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and ex-100, ex-skip, ex-fluency5 (each -final). Load AFTER js/questions.js. Not linked from any page.
    Helpers below are copied from questions-k.js so the pictures are identical in style. */
 /* FirstStepMath - per-topic Kindergarten quizzes (one quiz per topic page k-m-XX).
    Every question is multiple choice, picture based (SVG pictures drawn here, no emoji),
@@ -552,4 +552,233 @@
     sh('square', 'How many sides does this shape have?', 4, ['3', '5', '6']),
     sh('circle', 'How many corners does this shape have?', 0, ['1', '2', '4'])
   ].map(function (x) { x.answers = x.answers.map(String); x.correct = String(x.correct); return x; }));
+
+  /* ===== Final (post-test) banks, batch 2 (1 Jan 2027): every other topic used by the lesson pages. Different questions from the topic quiz. ===== */
+  var FIX = function (arr) { return arr.map(function (x) { x.answers = x.answers.map(String); x.correct = String(x.correct); return x; }); };
+  def('k-m-02-final', 'Numbers 0 to 10 (final)', 'K.CC.3', [
+    N('How many are there? Pick the number that shows how many.', items(5, 'circle', COL.orange), 5, 2, 9, 'K.CC.3'),
+    N('How many are there? Pick the number that shows how many.', items(7, 'triangle', COL.blue), 7, 3, 10, 'K.CC.3'),
+    N('How many are there? Pick the number that shows how many.', items(1, 'square', COL.green), 1, 0, 5, 'K.CC.3'),
+    N('How many are there? Pick the number that shows how many.', items(10, 'star', COL.red), 10, 6, 10, 'K.CC.3'),
+    Q('Which number says "four"?', null, 4, ['14', '9', '2'], 'K.CC.3'),
+    Q('Which number says "three"?', null, 3, ['8', '13', '5'], 'K.CC.3'),
+    Q('Which word says 10?', null, 'ten', ['two', 'one', 'nine'], 'K.CC.3'),
+    Q('Which word says 2?', null, 'two', ['ten', 'three', 'six'], 'K.CC.3'),
+    N('Count the dots in the ten frame. Which number shows how many?', { type: 'tenframe', filled: 6, max: 10 }, 6, 2, 10, 'K.CC.3'),
+    N('Count the dots in the ten frame. Which number shows how many?', { type: 'tenframe', filled: 10, max: 10 }, 10, 6, 10, 'K.CC.4')
+  ]);
+  def('k-m-03-final', 'Numbers 11 to 20 (final)', 'K.CC.1-3', [
+    N('How many dots are there? Count the first row of 10, then the rest.', teenPic(12, COL.orange), 12, 10, 19, 'K.CC.3'),
+    N('How many dots are there? Count the first row of 10, then the rest.', teenPic(14, COL.green), 14, 11, 20, 'K.CC.3'),
+    N('How many dots are there? Count the first row of 10, then the rest.', teenPic(17, COL.red), 17, 11, 20, 'K.CC.3'),
+    N('How many dots are there? Count the first row of 10, then the rest.', teenPic(19, COL.blue), 19, 12, 20, 'K.CC.3'),
+    N('How many dots are there? Count the first row of 10, then the rest.', teenPic(15, COL.purple), 15, 11, 20, 'K.CC.3'),
+    Q('Which number says "eighteen"?', null, 18, ['8', '80', '17'], 'K.CC.3'),
+    Q('Which number says "thirteen"?', null, 13, ['3', '30', '12'], 'K.CC.3'),
+    Q('Which word says 20?', null, 'twenty', ['twelve', 'two', 'thirteen'], 'K.CC.3'),
+    N('Count by ones. What comes next? 14, 15, 16, ?', null, 17, 13, 20, 'K.CC.1'),
+    N('Count by ones. What comes next? 17, 18, 19, ?', null, 20, 15, 20, 'K.CC.1')
+  ]);
+  def('k-m-04-final', 'Count On and One More (final)', 'K.CC.2', [
+    N('What is one more than 3?', { type: 'numberline', min: 0, max: 10, mark: 3 }, 4, 1, 8, 'K.CC.2'),
+    N('What is one more than 8?', { type: 'numberline', min: 0, max: 10, mark: 8 }, 9, 5, 10, 'K.CC.2'),
+    N('Start at 5. Count on: 5, 6, ?', null, 7, 4, 10, 'K.CC.2'),
+    N('Start at 11. Count on: 11, 12, ?', null, 13, 10, 16, 'K.CC.2'),
+    N('Start at 14. What is one more?', null, 15, 12, 19, 'K.CC.2'),
+    N('Start at 17. What is one more?', null, 18, 15, 20, 'K.CC.2'),
+    N('What is one more than 19?', null, 20, 16, 20, 'K.CC.2'),
+    N('You have 4 circles. You get one more. How many now? Count on from 4.', items(4, 'circle', COL.green), 5, 2, 8, 'K.CC.2'),
+    N('Count on from 4. Say 4, then 5, 6, 7. Where do you stop if you count on 3 more?', { type: 'numberline', min: 2, max: 10, mark: 4 }, 7, 5, 10, 'K.CC.2'),
+    N('Count on from 9: 9, 10, 11, ?', null, 12, 10, 15, 'K.CC.2')
+  ]);
+  def('k-m-08-final', 'Compare and Order Numbers (final)', 'K.CC.6-7', [
+    Q('Which number is GREATER? 15 or 11', null, 15, ['11', 'Same'], 'K.CC.7'),
+    Q('Which number is LESS? 6 or 13', null, 6, ['13', 'Same'], 'K.CC.7'),
+    Q('Which number is GREATER? 9 or 5', null, 9, ['5', 'Same'], 'K.CC.7'),
+    Q('Which number is GREATEST? 3, 8, 5', null, 8, ['3', '5', '4'], 'K.CC.7'),
+    Q('Which number is LEAST? 7, 2, 9', null, 2, ['7', '9', '3'], 'K.CC.7'),
+    ord('Which shows the numbers in order from smallest to biggest?', '1, 4, 7', ['7, 4, 1', '4, 1, 7', '1, 7, 4']),
+    ord('Which shows the numbers in order from smallest to biggest?', '3, 5, 10', ['10, 5, 3', '5, 3, 10', '3, 10, 5']),
+    Q('Which symbol goes in the circle? 9 ○ 6', null, '>', ['<', '='], 'K.CC.7'),
+    Q('Which symbol goes in the circle? 2 ○ 5', null, '<', ['>', '='], 'K.CC.7'),
+    Q('Which number is bigger? Look at the number line.', { type: 'numberline_compare', min: 0, max: 10, a: 9, b: 4 }, 9, ['4', 'Same'], 'K.CC.7')
+  ]);
+  def('k-m-09-final', 'What Is Adding? (final)', 'K.OA.1', [
+    N('Add the groups. How many in all?', twoGroups(1, 3, 'star', 'star'), 4, 1, 8, 'K.OA.1'),
+    N('Add the groups. How many in all?', twoGroups(4, 2, 'circle', 'circle'), 6, 3, 9, 'K.OA.1'),
+    N('3 and 3 together. How many in all?', twoGroups(3, 3, 'square', 'square'), 6, 3, 9, 'K.OA.1'),
+    N('Count all the dots. How many in all?', { type: 'tenframe_add', a: 5, b: 2 }, 7, 4, 10, 'K.OA.1'),
+    N('Count all the dots. How many in all?', { type: 'tenframe_add', a: 2, b: 4 }, 6, 3, 9, 'K.OA.1'),
+    N('Hold up 3 fingers on one hand and 2 on the other. How many fingers in all?', eq('3 + 2'), 5, 2, 8, 'K.OA.1'),
+    N('Which number completes it? 2 + 2 = ?', eq('2 + 2 = ?'), 4, 1, 7, 'K.OA.1'),
+    N('Which number completes it? 4 + 1 = ?', eq('4 + 1 = ?'), 5, 2, 8, 'K.OA.1'),
+    Q('Which words go with adding?', null, 'put together', ['take away', 'break apart', 'count back'], 'K.OA.1'),
+    N('Which number completes it? 1 + 5 = ?', eq('1 + 5 = ?'), 6, 3, 9, 'K.OA.1')
+  ]);
+  def('k-m-11-final', 'Addition Stories (final)', 'K.OA.2', [
+    story('There are 4 bees in a hive. 3 more bees fly in. How many bees in all?', 4, 3),
+    story('Ben has 2 balls. He finds 2 more. How many balls now?', 2, 2),
+    story('Rosa has 5 books. She gets 1 more. How many books now?', 5, 1),
+    story('There are 3 cats on a wall. 5 more cats come. How many cats in all?', 3, 5),
+    story('Jo has 6 pennies. Her sister gives her 3 more. How many pennies now?', 6, 3),
+    story('A shelf has 1 red cup and 6 blue cups. How many cups in all?', 1, 6),
+    story('There are 4 fish in a tank. 2 more fish are added. How many fish now?', 4, 2),
+    story('Ana picks 7 berries. Then she picks 3 more. How many berries in all?', 7, 3),
+    story('There are 2 girls and 6 boys at the door. How many children in all?', 2, 6),
+    story('Max has 8 blocks. He gets 2 more. How many blocks now?', 8, 2)
+  ].map(function (x) { x.standard = 'K.OA.2'; return x; }));
+  def('k-m-12-final', 'Number Bonds (final)', 'K.OA.3-4', [
+    N('How many more dots to make 5?', { type: 'tenframe', filled: 1, max: 5 }, 4, 1, 5, 'K.OA.3'),
+    N('How many more dots to make 5?', { type: 'tenframe', filled: 4, max: 5 }, 1, 0, 4, 'K.OA.3'),
+    Q('Which two numbers make 5 together?', null, '3 and 2', ['3 and 3', '4 and 2', '5 and 1'], 'K.OA.3'),
+    N('How many more dots to make 10?', { type: 'tenframe', filled: 6, max: 10 }, 4, 1, 9, 'K.OA.4'),
+    N('How many more dots to make 10?', { type: 'tenframe', filled: 2, max: 10 }, 8, 3, 10, 'K.OA.4'),
+    N('How many more dots to make 10?', { type: 'tenframe', filled: 8, max: 10 }, 2, 0, 6, 'K.OA.4'),
+    bond(10, 3, 'K.OA.4'), bond(10, 9, 'K.OA.4'), bond(10, 6, 'K.OA.4'),
+    Q('Which two numbers make 10 together?', null, '7 and 3', ['7 and 2', '6 and 3', '8 and 3'], 'K.OA.4')
+  ]);
+  def('k-m-13-final', 'What Is Subtracting? (final)', 'K.OA.1', [
+    cross(5, 3, 'triangle', COL.red), cross(7, 2, 'star', COL.blue), cross(4, 4, 'square', COL.green), cross(6, 1, 'circle', COL.purple),
+    cross(8, 5, 'triangle', COL.orange), cross(3, 1, 'star', COL.red), cross(9, 4, 'circle', COL.blue),
+    Q('Which words go with subtracting?', null, 'take away', ['put together', 'count on', 'add more'], 'K.OA.1'),
+    N('You have 5 stars. Take away 3. How many are left?', items(5, 'star', COL.orange, 5, 3), 2, 0, 6, 'K.OA.1'),
+    N('4 − 2 = ?', eq('4 − 2 = ?'), 2, 0, 5, 'K.OA.1')
+  ]);
+  def('k-m-14-final', 'Subtracting Within 5 and 10 (final)', 'K.OA.2', [
+    sub(5, 1, 'K.OA.2'), sub(4, 2, 'K.OA.2'), sub(3, 3, 'K.OA.2'), sub(5, 4, 'K.OA.2'),
+    sub(9, 3, 'K.OA.2'), sub(10, 5, 'K.OA.2'), sub(8, 6, 'K.OA.2'), sub(7, 2, 'K.OA.2'), sub(10, 9, 'K.OA.2'), sub(6, 4, 'K.OA.2')
+  ]);
+  def('k-m-15-final', 'Subtraction Stories (final)', 'K.OA.2', [
+    sstory('Dad has 9 cookies. The kids eat 5. How many are left?', 9, 5),
+    sstory('There are 7 carrots. A rabbit eats 3. How many are left?', 7, 3),
+    sstory('Ana has 6 stickers. She gives 1 away. How many are left?', 6, 1),
+    sstory('There are 10 birds on a wire. 4 fly away. How many stay?', 10, 4),
+    sstory('A bag has 8 apples. Mom uses 2. How many are left?', 8, 2),
+    sstory('There are 5 kites. 5 kites fly away. How many are left?', 5, 5),
+    sstory('Ben has 4 toy cars. He loses 3. How many are left?', 4, 3),
+    sstory('There are 9 frogs in the pond. 6 hop out. How many stay?', 9, 6),
+    sstory('A plate has 7 pancakes. Kim eats 2. How many are left?', 7, 2),
+    sstory('There are 6 ducks. 4 swim away. How many stay?', 6, 4)
+  ]);
+  def('k-m-18-final', 'Long, Short, Tall (final)', 'K.MD.1-2', [
+    longer([{ c: 'blue', v: 8 }, { c: 'red', v: 3 }], 'longer'),
+    longer([{ c: 'purple', v: 2 }, { c: 'orange', v: 6 }], 'longer'),
+    longer([{ c: 'green', v: 7 }, { c: 'red', v: 4 }], 'shorter'),
+    longer([{ c: 'blue', v: 5 }, { c: 'yellow', v: 9 }], 'shorter'),
+    longer([{ c: 'orange', v: 9 }, { c: 'green', v: 6 }], 'taller'),
+    longer([{ c: 'red', v: 3 }, { c: 'blue', v: 8 }], 'taller'),
+    longer([{ c: 'purple', v: 6 }, { c: 'orange', v: 1 }], 'shorter'),
+    longer([{ c: 'green', v: 5 }, { c: 'red', v: 8 }, { c: 'blue', v: 3 }], 'longest'),
+    longer([{ c: 'orange', v: 2 }, { c: 'purple', v: 5 }, { c: 'red', v: 7 }], 'tallest'),
+    longer([{ c: 'blue', v: 6 }, { c: 'green', v: 3 }, { c: 'yellow', v: 8 }], 'shortest')
+  ]);
+  def('k-m-19-final', 'Weight and Capacity (final)', 'K.MD.1-2', [
+    Q('Which side is heavier? The lower side is heavier.', scale('blue', 'green', 'left'), 'Blue', ['Green', 'Same'], 'K.MD.2'),
+    Q('Which side is heavier? The lower side is heavier.', scale('orange', 'purple', 'right'), 'Purple', ['Orange', 'Same'], 'K.MD.2'),
+    Q('Which side is lighter? The higher side is lighter.', scale('red', 'green', 'left'), 'Green', ['Red', 'Same'], 'K.MD.2'),
+    Q('Which side is lighter? The higher side is lighter.', scale('blue', 'orange', 'right'), 'Blue', ['Orange', 'Same'], 'K.MD.2'),
+    Q('The scale is level. What does that tell you?', scale('green', 'purple', 'same'), 'They weigh the same', ['Green is heavier', 'Purple is heavier'], 'K.MD.1'),
+    capQ('Which cup has MORE water?', [{ w: 80, h: 100, fill: 0.3, c: 'purple' }, { w: 80, h: 100, fill: 0.85, c: 'orange' }], 1),
+    capQ('Which cup has LESS water?', [{ w: 80, h: 100, fill: 0.7, c: 'green' }, { w: 80, h: 100, fill: 0.15, c: 'blue' }], 1),
+    capQ('Which container HOLDS MORE?', [{ w: 100, h: 120, fill: 0, c: 'purple' }, { w: 60, h: 60, fill: 0, c: 'orange' }], 0),
+    capQ('Which container HOLDS LESS?', [{ w: 60, h: 80, fill: 0, c: 'blue' }, { w: 90, h: 120, fill: 0, c: 'red' }], 0),
+    capQ('Which cup is almost FULL?', [{ w: 80, h: 100, fill: 0.95, c: 'red' }, { w: 80, h: 100, fill: 0.25, c: 'green' }], 0)
+  ]);
+  def('k-m-20-final', 'Measure It (final)', 'K.MD.2', [
+    N('How many blocks long is the blue bar? Count the blocks under it.', measure(2, 'bar', 'blue'), 2, 1, 7, 'K.MD.2'),
+    N('How many blocks long is the orange bar? Count the blocks under it.', measure(9, 'bar', 'orange'), 9, 5, 10, 'K.MD.2'),
+    N('How many blocks long is the purple bar? Count the blocks under it.', measure(5, 'bar', 'purple'), 5, 2, 9, 'K.MD.2'),
+    N('How many blocks long is the green bar? Count the blocks under it.', measure(7, 'bar', 'green'), 7, 3, 10, 'K.MD.2'),
+    N('How many blocks long is the red bar? Count the blocks under it.', measure(3, 'bar', 'red'), 3, 1, 8, 'K.MD.2'),
+    N('How many blocks long is the orange bar? Count the blocks under it.', measure(6, 'bar', 'orange'), 6, 3, 10, 'K.MD.2'),
+    Q('You want to know how tall a plant is. Which tool helps?', null, 'a ruler', ['a cup', 'a clock', 'a scale'], 'K.MD.1'),
+    Q('You want to know how much water a jug holds. Which tool helps?', null, 'a cup', ['a ruler', 'a clock', 'a scale'], 'K.MD.1'),
+    Q('You measure a pencil with 6 blocks. How long is the pencil?', null, '6 blocks', ['5 blocks', '7 blocks', '6 pencils'], 'K.MD.2'),
+    Q('Which way gives a good measure?', null, 'blocks touching, end to end', ['blocks with big gaps', 'blocks stacked up tall'], 'K.MD.2')
+  ]);
+  var sortC = [{ k: 'circle', c: 'blue' }, { k: 'square', c: 'red' }, { k: 'circle', c: 'blue' }, { k: 'circle', c: 'green' }, { k: 'square', c: 'red' }, { k: 'circle', c: 'blue' }, { k: 'square', c: 'green' }];
+  var sortD = [{ k: 'star', c: 'orange' }, { k: 'triangle', c: 'purple' }, { k: 'star', c: 'orange' }, { k: 'star', c: 'orange' }, { k: 'triangle', c: 'purple' }, { k: 'star', c: 'yellow' }];
+  def('k-m-21-final', 'Sorting and Counting Groups (final)', 'K.MD.3', [
+    N('Sort by color. How many are blue?', mixed(sortC), cnt(sortC, function (o) { return o.c === 'blue'; }), 1, 7, 'K.MD.3'),
+    N('Sort by color. How many are red?', mixed(sortC), cnt(sortC, function (o) { return o.c === 'red'; }), 1, 6, 'K.MD.3'),
+    N('Sort by shape. How many are circles?', mixed(sortC), cnt(sortC, function (o) { return o.k === 'circle'; }), 2, 8, 'K.MD.3'),
+    N('Sort by shape. How many are squares?', mixed(sortC), cnt(sortC, function (o) { return o.k === 'square'; }), 1, 6, 'K.MD.3'),
+    Q('Which color has the MOST?', mixed(sortC), 'Blue', ['Red', 'Green'], 'K.MD.3'),
+    N('Sort by color. How many are orange?', mixed(sortD), cnt(sortD, function (o) { return o.c === 'orange'; }), 1, 6, 'K.MD.3'),
+    N('Sort by shape. How many are stars?', mixed(sortD), cnt(sortD, function (o) { return o.k === 'star'; }), 1, 7, 'K.MD.3'),
+    Q('Which color has the FEWEST?', mixed(sortD), 'Yellow', ['Orange', 'Purple'], 'K.MD.3'),
+    N('How many shapes are there in all?', mixed(sortD), sortD.length, 3, 9, 'K.MD.3'),
+    N('Sort by shape. How many are triangles?', mixed(sortD), cnt(sortD, function (o) { return o.k === 'triangle'; }), 1, 6, 'K.MD.3')
+  ]);
+  var GR2 = { C: [{ c: 'green', v: 6 }, { c: 'red', v: 2 }, { c: 'blue', v: 4 }], D: [{ c: 'orange', v: 3 }, { c: 'yellow', v: 5 }, { c: 'purple', v: 1 }] };
+  def('k-m-22-final', 'Graphs (final)', 'K.MD.3', [
+    N('Picture graph: each square is 1. How many green?', pictureGraph(GR2.C), 6, 2, 8, 'K.MD.3'),
+    N('Picture graph: each square is 1. How many red?', pictureGraph(GR2.C), 2, 1, 6, 'K.MD.3'),
+    gq('Picture graph: which color has the MOST?', pictureGraph(GR2.C), 'Green', ['Red', 'Blue']),
+    gq('Picture graph: which color has the FEWEST?', pictureGraph(GR2.D), 'Purple', ['Orange', 'Yellow']),
+    N('Picture graph: how many orange?', pictureGraph(GR2.D, 'circle'), 3, 1, 7, 'K.MD.3'),
+    N('Bar graph: how many blue?', barGraph(GR2.C), 4, 1, 7, 'K.MD.3'),
+    N('Bar graph: how many green?', barGraph(GR2.C), 6, 2, 7, 'K.MD.3'),
+    N('Bar graph: how many yellow?', barGraph(GR2.D), 5, 2, 7, 'K.MD.3'),
+    gq('Bar graph: which bar is the TALLEST?', barGraph(GR2.D), 'Yellow', ['Orange', 'Purple']),
+    gq('Bar graph: which bar is the SHORTEST?', barGraph(GR2.D), 'Purple', ['Orange', 'Yellow'])
+  ]);
+  def('k-m-24-final', 'Solid Shapes (final)', 'K.G.2', [
+    sol('cylinder', 'Which solid shape do you see?', 'cylinder', ['cube', 'sphere', 'cone']), sol('cone', 'Which solid shape do you see?', 'cone', ['cube', 'sphere', 'cylinder']),
+    sol('sphere', 'Which solid shape do you see?', 'sphere', ['cube', 'cone', 'cylinder']), sol('cube', 'Which solid shape do you see?', 'cube', ['sphere', 'cone', 'cylinder']),
+    sol('sphere', 'Which solid shape looks like a ball?', 'sphere', ['cube', 'cone', 'cylinder']),
+    sol('cone', 'Which solid shape looks like an ice cream cone?', 'cone', ['cube', 'sphere', 'cylinder']),
+    sol('cube', 'Which solid shape is shaped like a box?', 'cube', ['sphere', 'cone', 'cylinder']),
+    sol('cylinder', 'Which solid shape has a flat circle on the top and the bottom?', 'cylinder', ['cube', 'sphere', 'cone']),
+    Q('Is this shape flat or solid?', solid('sphere'), 'solid', ['flat'], 'K.G.2'),
+    Q('Is this shape flat or solid?', { type: 'shape', name: 'triangle' }, 'flat', ['solid'], 'K.G.2')
+  ]);
+  function posB(w, other) { return Q('Look at the picture. The star is ______ the blue box.', scene(posKey[w]), w, other, 'K.G.1'); }
+  def('k-m-25-final', 'Where Is It? (final)', 'K.G.1', [
+    pos('below', ['above', 'inside', 'behind']), pos('inside', ['below', 'beside', 'in front of']), pos('above', ['beside', 'behind', 'below']),
+    pos('behind', ['inside', 'above', 'below']), pos('in front of', ['inside', 'above', 'behind']), pos('beside', ['below', 'behind', 'above']),
+    posB('inside', ['above', 'in front of', 'behind']), posB('behind', ['beside', 'in front of', 'inside']),
+    posB('above', ['in front of', 'inside', 'beside']), posB('below', ['beside', 'behind', 'in front of'])
+  ]);
+  def('k-m-26-final', 'Compare, Build and Join Shapes (final)', 'K.G.4-6', [
+    Q('Which shape has 6 sides?', { type: 'shape', name: 'hexagon' }, 'hexagon', ['square', 'triangle', 'rectangle'], 'K.G.4'),
+    Q('Which shape has no corners?', null, 'circle', ['square', 'triangle', 'hexagon'], 'K.G.4'),
+    Q('Which shape has 2 long sides and 2 short sides?', null, 'rectangle', ['square', 'circle', 'triangle'], 'K.G.4'),
+    Q('Two squares are joined side by side. What long shape do they make?', joinPic('rect2sq'), 'rectangle', ['triangle', 'circle', 'square'], 'K.G.6'),
+    Q('Cut a square from corner to corner. What shapes do you get?', joinPic('sq2tri'), 'two triangles', ['two circles', 'two hexagons', 'two squares'], 'K.G.6'),
+    Q('How many corners does a door shaped like a rectangle have?', { type: 'shape', name: 'rectangle' }, 4, ['3', '5', '6'], 'K.G.4'),
+    Q('Which shape can you make with 3 sticks?', null, 'triangle', ['square', 'rectangle', 'hexagon'], 'K.G.5'),
+    Q('Which shape needs 4 sticks that are all the same length?', null, 'square', ['triangle', 'circle', 'hexagon'], 'K.G.5'),
+    Q('Are a triangle and a square the same shape?', null, 'no, they have different numbers of sides', ['yes, they are the same', 'yes, they both have 4 sides'], 'K.G.4'),
+    Q('How many corners does a triangle have?', { type: 'shape', name: 'triangle' }, 3, ['2', '4', '6'], 'K.G.4')
+  ].map(function (x) { x.answers = x.answers.map(String); x.correct = String(x.correct); return x; }));
+  def('ex-100-final', 'Counting to 100 (final)', 'K.CC.1', [
+    seq('Count by ones. What comes next? 37, 38, ?', 39, ['30', '40', '48']),
+    seq('Count by ones. What comes next? 66, 67, ?', 68, ['60', '69', '77']),
+    seq('What number comes after 79?', 80, ['70', '78', '89']),
+    seq('Count by tens. What comes next? 20, 30, 40, ?', 50, ['41', '45', '60']),
+    seq('Count by tens. What comes next? 60, 70, ?', 80, ['71', '75', '90']),
+    seq('What number comes before 70?', 69, ['71', '60', '68']),
+    seq('Count by tens. What comes after 80?', 90, ['81', '89', '100']),
+    seq('Which number is 10 more than 30?', 40, ['31', '300', '20']),
+    seq('What number comes after 89?', 90, ['80', '88', '91']),
+    seq('Count by ones. What comes next? 94, 95, ?', 96, ['90', '99', '105'])
+  ]);
+  def('ex-skip-final', 'Counting Back and Skip Counting (final)', EX, [
+    seq('Count back. What comes next? 9, 8, 7, ?', 6, ['5', '8', '10'], EX),
+    seq('Count back. What comes next? 7, 6, 5, ?', 4, ['3', '5', '8'], EX),
+    seq('Count back from 15. 15, 14, ?', 13, ['12', '16', '5'], EX),
+    seq('Count back. What comes next? 12, 11, ?', 10, ['9', '12', '13'], EX),
+    seq('Count by 2s. What comes next? 6, 8, 10, ?', 12, ['11', '13', '14'], EX),
+    seq('Count by 2s. What comes next? 12, 14, ?', 16, ['15', '17', '18'], EX),
+    seq('Count by 5s. What comes next? 15, 20, 25, ?', 30, ['26', '35', '40'], EX),
+    seq('Count by 5s. What comes next? 35, 40, ?', 45, ['41', '50', '55'], EX),
+    seq('Count by 5s. What comes next? 25, 30, ?', 35, ['31', '40', '45'], EX),
+    seq('Count by 2s. What comes next? 10, 12, 14, ?', 16, ['15', '17', '18'], EX)
+  ]);
+  def('ex-fluency5-final', 'Add and Subtract Within 5 (final)', 'K.OA.5', [
+    fact(2, '+', 3, 5), fact(1, '+', 3, 4), fact(4, '+', 0, 4), fact(1, '+', 2, 3), fact(3, '+', 1, 4),
+    fact(4, '−', 2, 2), fact(5, '−', 1, 4), fact(3, '−', 3, 0), fact(2, '−', 1, 1), fact(5, '−', 3, 2)
+  ]);
+
 })();
