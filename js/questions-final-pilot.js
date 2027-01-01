@@ -1,4 +1,4 @@
-/* FINAL (post-test) banks: k-m-01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and ex-100, ex-skip, ex-fluency5 (each -final). Load AFTER js/questions.js. Not linked from any page.
+/* FINAL (post-test) banks: k-m-01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 and ex-100, ex-skip, ex-fluency5 (each -final); also registers the M039/M040 topics ex-before and ex-numline with their finals. Load AFTER js/questions.js. Not linked from any page.
    Helpers below are copied from questions-k.js so the pictures are identical in style. */
 /* FirstStepMath - per-topic Kindergarten quizzes (one quiz per topic page k-m-XX).
    Every question is multiple choice, picture based (SVG pictures drawn here, no emoji),
@@ -779,6 +779,39 @@
   def('ex-fluency5-final', 'Add and Subtract Within 5 (final)', 'K.OA.5', [
     fact(2, '+', 3, 5), fact(1, '+', 3, 4), fact(4, '+', 0, 4), fact(1, '+', 2, 3), fact(3, '+', 1, 4),
     fact(4, '−', 2, 2), fact(5, '−', 1, 4), fact(3, '−', 3, 0), fact(2, '−', 1, 1), fact(5, '−', 3, 2)
+  ]);
+
+
+  /* ===== New topics for lessons M039 and M040 (1 Jan 2027): quiz + final bank each ===== */
+  function reg(id, title, std, qs) { K[id] = { title: title, icon: '', difficulty: 1, standard: std, questions: qs }; }
+  function bef(n, vis) { return N('What number comes just before ' + n + '?', vis || null, n - 1, Math.max(0, n - 4), n + 3, 'K.CC.2'); }
+  function blank(a, b) { return N('Which number goes in the blank?  ___ , ' + a + ', ' + b, null, a - 1, Math.max(0, a - 4), a + 3, 'K.CC.2'); }
+  function nl(a, b) { return { type: 'numberline_compare', min: 0, max: 10, a: a, b: b }; }
+  function nbig(a, b) { return Q('Which number is bigger? Look at the number line.', nl(a, b), Math.max(a, b), [String(Math.min(a, b)), 'Same'], 'K.CC.7'); }
+  function nsmall(a, b) { return Q('Which number is smaller? Look at the number line.', nl(a, b), Math.min(a, b), [String(Math.max(a, b)), 'Same'], 'K.CC.7'); }
+  reg('ex-before', 'Which Number Comes Before?', 'K.CC.2', [
+    bef(3), bef(5), bef(8), bef(10), bef(12), bef(15), bef(19),
+    bef(7, { type: 'numberline', min: 0, max: 10, mark: 7 }), bef(4, { type: 'numberline', min: 0, max: 10, mark: 4 }),
+    blank(6, 7)
+  ]);
+  reg('ex-before-final', 'Which Number Comes Before? (final)', 'K.CC.2', [
+    bef(2), bef(6), bef(9), bef(11), bef(13), bef(16), bef(18),
+    bef(9, { type: 'numberline', min: 0, max: 10, mark: 9 }), bef(5, { type: 'numberline', min: 0, max: 10, mark: 5 }),
+    blank(13, 14)
+  ]);
+  reg('ex-numline', 'Comparing Numbers on a Number Line', 'K.CC.7', [
+    nbig(3, 8), nbig(9, 5), nbig(2, 6), nsmall(7, 1), nsmall(4, 9), nsmall(8, 3),
+    Q('On a number line, bigger numbers are farther to the ______.', null, 'right', ['left', 'down'], 'K.CC.7'),
+    Q('On a number line, smaller numbers are farther to the ______.', null, 'left', ['right', 'up'], 'K.CC.7'),
+    Q('On the number line, 7 is to the right of 4. Which number is greater?', nl(4, 7), 7, ['4', 'Same'], 'K.CC.7'),
+    nbig(6, 10)
+  ]);
+  reg('ex-numline-final', 'Comparing Numbers on a Number Line (final)', 'K.CC.7', [
+    nbig(4, 7), nbig(10, 6), nbig(1, 5), nsmall(6, 2), nsmall(3, 9), nsmall(8, 5),
+    Q('Which number is farther to the right on the number line?', nl(5, 8), 8, ['5', 'Same'], 'K.CC.7'),
+    Q('Which number is farther to the left on the number line?', nl(2, 9), 2, ['9', 'Same'], 'K.CC.7'),
+    Q('On the number line, 3 is to the left of 6. Which number is less?', nl(3, 6), 3, ['6', 'Same'], 'K.CC.7'),
+    nbig(2, 9)
   ]);
 
 })();
