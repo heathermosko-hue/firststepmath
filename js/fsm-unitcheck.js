@@ -18,7 +18,8 @@
       var d = lv - pre.level;
       growth = '<p class="uc-growth">Before: ' + pre.level + ' ' + LEV[pre.level] + ' &rarr; After: ' + lv + ' ' + LEV[lv] + (d > 0 ? ' (+' + d + (d === 1 ? ' level)' : ' levels)') : d === 0 ? ' (same level)' : '') + '</p>' + (d < 0 ? '<p>Keep practicing this skill.</p>' : '');
     }
-    var other = uc.mode === 'pre' ? '<a class="btn btn-topics" href="quiz.html?grade=kindergarten&topic=' + uc.unit + '&test=post">Show what I learned (after teaching)</a>' : '<a class="btn btn-topics" href="quiz.html?grade=kindergarten&topic=' + uc.unit + '&test=pre">Check what I know (before teaching)</a>';
+    var hasPost = !!(window.QUESTIONS && QUESTIONS.kindergarten && QUESTIONS.kindergarten[uc.unit + '-final']);
+    var other = uc.mode === 'pre' ? (hasPost ? '<a class="btn btn-topics" href="quiz.html?grade=kindergarten&topic=' + uc.unit + '&test=post">Show what I learned (after teaching)</a>' : '') : '<a class="btn btn-topics" href="quiz.html?grade=kindergarten&topic=' + uc.unit + '&test=pre">Check what I know (before teaching)</a>';
     card.innerHTML = '<div class="end-stars">&#11088;&#11088;&#11088;</div><h2 class="end-title">You did it!</h2><p class="end-score">Great thinking. Thank you for trying every question.</p>' +
       '<button type="button" class="btn btn-topics" id="ucShow" aria-expanded="false">Grown-up results</button>' +
       '<div id="ucAdult" hidden style="text-align:left;margin-top:12px;background:#eef6ff;border-radius:14px;padding:12px 16px"><h3 style="margin:0 0 6px">' + title + '</h3>' +
