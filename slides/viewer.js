@@ -47,3 +47,25 @@ st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedT
 im.addEventListener('click',function(){if(!stage.querySelector('.ob'))go(1)});
 ldJSON('interactive/INDEX.json').then(function(d){INDEX=d.slides||[]}).catch(function(){INDEX=null}).then(show);
 })();
+/* Fullscreen button for smart boards and iPads (1 Jan 2027). Fullscreens the page body (header, tip and downloads are hidden while fullscreen).
+   Hidden where the browser cannot fullscreen an element (iPhone). Undo: git revert the commit. */
+(function(){
+var b=document.body,ct=document.querySelector('.ct'),nx=document.getElementById('nx');
+var rq=b.requestFullscreen||b.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen;
+if(!ct||!nx||!rq||!ex||(document.fullscreenEnabled===false&&!document.webkitFullscreenEnabled))return;
+var st=document.createElement('style');
+st.textContent='.ct{flex-wrap:wrap}'+
+'body:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;height:100vh;overflow:hidden}'+
+'body:fullscreen .vh,body:fullscreen .tip,body:fullscreen .dl{display:none!important}'+
+'body:fullscreen #st{padding:0;width:100%}body:fullscreen #stage{max-width:none;border-radius:0;width:min(100vw,calc((100vh - 84px)*1.7778));margin:0 auto}'+
+'body:-webkit-full-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;height:100vh;overflow:hidden}'+
+'body:-webkit-full-screen .vh,body:-webkit-full-screen .tip,body:-webkit-full-screen .dl{display:none!important}'+
+'body:-webkit-full-screen #st{padding:0;width:100%}body:-webkit-full-screen #stage{max-width:none;border-radius:0;width:min(100vw,calc((100vh - 84px)*1.7778));margin:0 auto}';
+document.head.appendChild(st);
+var f=document.createElement('button');f.type='button';f.id='fsb';f.textContent='Fullscreen';f.setAttribute('aria-label','Show the slides full screen');
+nx.parentNode.insertBefore(f,nx.nextSibling);
+function on(){return document.fullscreenElement||document.webkitFullscreenElement}
+function sync(){var o=!!on();f.textContent=o?'Exit fullscreen':'Fullscreen';f.setAttribute('aria-label',o?'Leave full screen':'Show the slides full screen')}
+f.addEventListener('click',function(){try{if(on()){ex.call(document)}else{var p=rq.call(b);if(p&&p.catch)p.catch(function(){})}}catch(e){}});
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+})();
