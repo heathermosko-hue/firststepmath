@@ -158,10 +158,9 @@ body>.pgb,main:not(.hbw)>.pgb,.kv>.pgb,.mt>.pgb,.wsh .pgb,div>.pgb:not(.hb-main 
 /* 2 Jan 2027 audit: 44px tap area for lesson-row title links, no visual change (padding offset by negative margin) */
 .lr-t{padding:11px 0;margin:-11px 0 -7px}
 
-/* 2 Jan 2027: Kindergarten topic cards use Heather's picture art (3 x 3 like her mockup); art shown whole, never cropped */
+/* 2 Jan 2027: hub cards use Heather's picture art; art shown whole, never cropped. Kindergarten page = 3 x 3 like her mockup */
 .hb-cards-k{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hb-cards-k .hc-mid{gap:14px}
-.hb-cards-k .hc-art{width:44%;max-width:170px;height:auto;flex:none;object-fit:contain}
-.hb-cards-k .hc-art.wide{width:48%;max-width:180px}
-@media(max-width:899px){.hb-cards.hb-cards-k{grid-template-columns:1fr 1fr}.hb-cards-k .hc-art{width:40%}.hb-cards-k .hc-art.wide{width:44%}}
-@media(max-width:640px){.hb-cards-k .hc-mid{flex-direction:column;text-align:center;gap:6px}.hb-cards-k .hc-art{width:72%;max-width:150px}.hb-cards-k .hc-art.wide{width:92%;max-width:160px}}
+.hc-mid .hc-art{width:44%;max-width:170px;height:auto;flex:none;object-fit:contain}
+.hc-mid .hc-art.wide{width:48%;max-width:180px}
+@media(max-width:899px){.hb-cards.hb-cards-k{grid-template-columns:1fr 1fr}.hc-mid .hc-art{width:40%}.hc-mid .hc-art.wide{width:44%}}
+@media(max-width:640px){.hc-mid .hc-art{width:72%;max-width:150px}.hc-mid .hc-art.wide{width:92%;max-width:160px}}
