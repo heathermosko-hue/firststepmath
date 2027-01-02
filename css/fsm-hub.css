@@ -154,3 +154,6 @@ body>.pgb,main:not(.hbw)>.pgb,.kv>.pgb,.mt>.pgb,.wsh .pgb,div>.pgb:not(.hb-main 
 .hb-banner.hb-hero img{position:static;display:block;width:100%;max-width:100%;height:auto}
 .hb-banner.hb-hero .hb-title{order:1;width:min(640px,92%);margin:14px auto 8px}
 .hb-banner:not(.hb-hero) img[src*="cast-banner-4"]{max-width:44%}
+
+/* 2 Jan 2027 audit: 44px tap area for lesson-row title links, no visual change (padding offset by negative margin) */
+.lr-t{padding:11px 0;margin:-11px 0 -7px}
