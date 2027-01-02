@@ -1,8 +1,8 @@
-/* 2 Jan 2027: digits-only font. Every printed digit 0-9 uses Edu NSW ACT Foundation (plain 1, open 4; SIL OFL 1.1, self-hosted, see fonts/edu-nsw-act-foundation-OFL.txt).
+/* 2 Jan 2027: digits-only font. Only the digits 1 and 4 uses Edu NSW ACT Foundation (plain 1, open 4; SIL OFL 1.1, self-hosted, see fonts/edu-nsw-act-foundation-OFL.txt).
    Comic Sans stays for everything else: the family names "Comic Sans MS" and "Comic Neue" are re-declared here, so every existing font-family stack picks it up without edits. */
-@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:400;font-display:block;size-adjust:106%;unicode-range:U+0030-0039;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
-@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:700;font-display:block;size-adjust:106%;unicode-range:U+0030-0039;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
-@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:400;unicode-range:U+0000-002F,U+003A-10FFFF;src:local("Comic Sans MS"),local("ComicSansMS")}
-@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:700;unicode-range:U+0000-002F,U+003A-10FFFF;src:local("Comic Sans MS Bold"),local("ComicSansMS-Bold")}
-@font-face{font-family:"Comic Neue";font-style:normal;font-weight:400;font-display:block;size-adjust:106%;unicode-range:U+0030-0039;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
-@font-face{font-family:"Comic Neue";font-style:normal;font-weight:700;font-display:block;size-adjust:106%;unicode-range:U+0030-0039;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
+@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:400;font-display:block;size-adjust:106%;unicode-range:U+0031,U+0034;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
+@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:700;font-display:block;size-adjust:106%;unicode-range:U+0031,U+0034;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
+@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:400;unicode-range:U+0000-0030,U+0032-0033,U+0035-10FFFF;src:local("Comic Sans MS"),local("ComicSansMS")}
+@font-face{font-family:"Comic Sans MS";font-style:normal;font-weight:700;unicode-range:U+0000-0030,U+0032-0033,U+0035-10FFFF;src:local("Comic Sans MS Bold"),local("ComicSansMS-Bold")}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:400;font-display:block;size-adjust:106%;unicode-range:U+0031,U+0034;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:700;font-display:block;size-adjust:106%;unicode-range:U+0031,U+0034;src:url(/fonts/edu-nsw-act-foundation-latin.woff2) format("woff2")}
