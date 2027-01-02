@@ -19,7 +19,7 @@
 .fsm-top .kv-mt{display:none}
 .fsm-top a:focus-visible,.fsm-top summary:focus-visible{outline:4px solid #0f1e64;outline-offset:2px}
 .fsm-top .vh{position:absolute;left:-9999px}
-@media(min-width:900px){
+@media(min-width:1080px){
  .fsm-top .kv-top1{min-height:72px;gap:8px}
  .fsm-top .kv-sub{display:flex;flex:1;justify-content:center;margin-right:6px}
  .fsm-top .kv-phone{display:none}.fsm-top .kv-logo{margin-right:0}.fsm-top .kv-logo img{height:60px}
@@ -32,14 +32,14 @@
 .fsm-top nav a{box-shadow:none;text-shadow:none}
 .fsm-top .kv-mi.kv-close{display:none}
 .fsm-top .kv-mm[open] .kv-mi.kv-open{display:none}.fsm-top .kv-mm[open] .kv-mi.kv-close{display:block}
-@media(min-width:900px){.fsm-top .kv-mi{display:none!important}}
+@media(min-width:1080px){.fsm-top .kv-mi{display:none!important}}
 .crumbs ol{flex-wrap:nowrap!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none}.crumbs ol::-webkit-scrollbar{display:none}
 .crumbs{overflow:hidden}
 @media(max-width:600px){.crumbs li:not(:first-child):not(:last-child){display:none}.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;max-width:70vw}}
 
 /* 14 Dec audit items 6+10: logo size, one phone row, breadcrumbs, text size */
 .fsm-top .kv-logo img{height:44px!important;width:auto!important}
-@media(min-width:900px){.fsm-top .kv-logo img{height:52px!important}}
+@media(min-width:1080px){.fsm-top .kv-logo img{height:52px!important}}
 .fsm-top .kv-sub a.on{background:#1e6edc!important;color:#fff!important}
 .fsm-top .kv-mm nav a[aria-current],.fsm-top .kv-mm nav a.on{background:#eaf3ff;color:#1e6edc;font-weight:800;box-shadow:inset 4px 0 0 #1e6edc}
 .kv-bc,.crumb{font-size:1rem!important;margin:8px auto 0!important}
@@ -47,3 +47,10 @@
 .kv-bc [aria-current],.crumb [aria-current]{color:#0f1e64!important;font-weight:800}
 @media(max-width:600px){body{font-size:17px}.kv-bc,.crumb{font-size:1rem!important}.fsm-top .kv-mm nav a{font-size:1.05rem}}
 .crumbs{font-size:1rem!important}.crumbs a{color:#1e6edc!important;font-weight:700}.crumbs [aria-current]{color:#0f1e64!important;font-weight:800}.crumbs li+li:before{content:"\203A";color:#8a97c0}
+
+/* 2 Jan 2027: FirstStepReading Hub button at the left end of the header (real logo mark, never recolored; links to the all-subjects page) */
+.fsm-top .kv-hub{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;gap:0;width:52px;min-height:52px;padding:3px 2px;border-radius:14px;background:#fff;border:2px solid #0f1e64;color:#0f1e64;text-decoration:none;font-size:.7rem;font-weight:700;line-height:1;margin-right:2px}
+.fsm-top .kv-hub img{width:30px;height:30px;display:block;background:none;border:0;box-shadow:none;padding:0;border-radius:0}
+.fsm-top .kv-hub:hover{background:#eaf3ff}
+@media(min-width:1080px){.fsm-top .kv-top1{max-width:1300px}.fsm-top .kv-sub a{white-space:nowrap;padding:0 11px}}
+@media(max-width:380px){.fsm-top .kv-logo img{height:44px}}
