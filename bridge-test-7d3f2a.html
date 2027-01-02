@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Bridge test</title></head><body>
+<p>Temporary test page.</p><p id="s">waiting</p>
+<script src="/bridge-test-7d3f2a.js"></script>
+<script>
+function show(t){document.getElementById('s').textContent=t}
+document.addEventListener('fsmBuddy:ready',function(){show('ready role='+fsmBuddy.role()+' name='+fsmBuddy.name()+' paid='+fsmBuddy.paid())});
+document.addEventListener('fsmBuddy:failed',function(){show('failed')});
+</script></body></html>
