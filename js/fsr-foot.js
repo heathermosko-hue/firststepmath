@@ -12,8 +12,8 @@ if(FSM){
 cols=[
 ['Resources',[['Math Lessons','/topics.html'],['Worksheets','/worksheets.html'],['Math Centers','/centers.html'],['Math Tools','/math-tools.html'],['Quiz','/quiz.html']]],
 ['Teachers',[['Teacher Kit','/teacher-kit.html'],['Teacher Resources','/teachers.html'],['Common Core Standards','/common-core.html']]],
-['Contact',[['Contact Us','https://www.firststepreading.com/contact-us/'],['About FirstStepMath','/about.html'],['FirstStepReading.com','https://www.firststepreading.com/']]]];
-bot=[['About','/about.html'],['Contact us','https://www.firststepreading.com/contact-us/'],['Privacy','https://www.firststepreading.com/privacy/'],['30-day guarantee','https://www.firststepreading.com/our-guarantee/'],['FirstStepReading.com','https://www.firststepreading.com/']];
+['Contact',[['Contact Us','https://www.firststepreading.com/contact-us/'],['About FirstStepMath','/about.html'],['Learning Hub','https://firststeplearninghub.com/'],['FirstStepReading.com','https://www.firststepreading.com/']]]];
+bot=[['About','/about.html'],['Contact us','https://www.firststepreading.com/contact-us/'],['Privacy','https://www.firststepreading.com/privacy/'],['30-day guarantee','https://www.firststepreading.com/our-guarantee/'],['Learning Hub','https://firststeplearninghub.com/'],['FirstStepReading.com','https://www.firststepreading.com/']];
 }
 function u(h){return h.charAt(0)==='/'?(FSM?location.origin:W)+h:h}
 var css='.fsrf,.fsrf *{box-sizing:border-box;font-family:"Comic Sans MS","Comic Sans","Comic Neue","Trebuchet MS",Verdana,sans-serif!important;letter-spacing:0}'
